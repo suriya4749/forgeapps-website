@@ -169,7 +169,7 @@
   var watch = function (scope) {
     $$('[data-n]', scope).forEach(function (el) { if (!el.__m) { el.__m = 1; el.textContent = '0'; io.observe(el); } });
     $$('.x-tag, .x-tl, .m-stamp', scope).forEach(function (el) { if (!el.__m) { el.__m = 1; el.classList.add('m-wait'); io.observe(el); } });
-    $$('.x-k', scope).forEach(function (el) { if (!el.__m && el.textContent.trim()) { el.__m = 1; el.setAttribute('data-txt', el.textContent); el.style.minHeight = el.offsetHeight + 'px'; el.textContent = ''; io.observe(el); } });
+    $$('.x-k-off', scope).forEach(function (el) { if (!el.__m && el.textContent.trim()) { el.__m = 1; el.setAttribute('data-txt', el.textContent); el.style.minHeight = el.offsetHeight + 'px'; el.textContent = ''; io.observe(el); } });
   };
   window.forgeMotion = watch;
   watch(document);
@@ -191,8 +191,8 @@
       document.body.appendChild(s); setTimeout(function (n) { n.remove(); }, 700, s);
     }
   };
-  document.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var b = e.target.closest && e.target.closest('.btn-accent'); if (b && !b.contains(e.relatedTarget)) sparks(e.clientX, e.clientY); });
-  document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('.btn-accent'); if (b) sparks(e.clientX, e.clientY); });
+  if (0) document.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var b = e.target.closest && e.target.closest('.btn-accent'); if (b && !b.contains(e.relatedTarget)) sparks(e.clientX, e.clientY); });
+  
 })();
 
 /* ---------- hero: the "forge build" log inside the blueprint phone (home.hero.log) ----------

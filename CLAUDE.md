@@ -24,6 +24,8 @@ Showcase site for the apps made by **Forge Apps** (Suriya's app studio brand; ta
 - Apps now: `wealthon/` (in closed testing on Google Play), `noctyl/` (icon pack + widgets, hidden for now). `renewly/` (family documents + renewal reminders, Expo app in ~/Desktop/forge_apps_projects/Renewly; stage "build"): app page, privacy, terms and delete-data pages are written for how Renewly really works (on-device storage, on-device ML Kit, optional encrypted sync to the user's own Google Drive; free, no ads, no in-app purchases). The Renewly app links to these pages and to `contact/?app=renewly&topic=feedback`.
 - Note: `_tools/new_app.py` still looks for `apps: [` but apps.js is now JSON (`"apps": [`); it copies the template, then fails on the apps.js step. Add the apps.js entry and sitemap lines by hand (JSON, double quotes) until the tool is fixed.
 
+- `assets/clean.css` (loaded LAST on every page, also in `_template/`): the clean look over workshop.css/v3.css: calm colours, hairline 1px borders instead of the old 2px black outlines and offset shadows, sentence-case h2/h3, plain buttons, no sparks or typing effect. Change colours here first. Its bottom block is generated from the old outline rules.
+
 ## Rules
 - Each app's privacy page must match what the app really does (data stays on the phone, no sign-in, which AI providers get what). When an app changes data handling, update its privacy page in the same change.
 - Support email is support@forgeapps.in everywhere. Socials: instagram.com/forgeapps.in, YouTube @ForgeApps-sk, the Forge Apps Facebook page.
