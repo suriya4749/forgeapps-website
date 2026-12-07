@@ -171,8 +171,7 @@ window.FORGE = {
         "text": "#FFFFFF",
         "btnBg": "#F3EFE6",
         "btnText": "#1F2024"
-      },
-      "noDelete": true
+      }
     },
     {
       "slug": "renewly",
