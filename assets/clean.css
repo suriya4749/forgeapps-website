@@ -252,3 +252,25 @@ input,textarea,select{background:var(--sur2)!important;color:var(--tx)!important
 .ch-cat.beta{color:#9DB2FF!important}.ch-cat.feature{color:#FF8F5C!important}.ch-cat.release{color:#5FD38A!important}
 .ah-id img,.ah-shots img,.shot img,.strip .shot img,.wc-art img,.x-strip img,.tile>img,.ha-icons img,.wc-id img,.lr-main img,.updates .what img,.app-hero .facts,dl.facts{border-color:var(--line)!important;border-width:1px!important}
 .x-row,.ah-shots img,.ah-shots img:nth-child(2),.strip .shot img,.priv-art img,.wc-art img{box-shadow:none!important}
+/* --- audit fixes (logo, selected states, labels, icons) --- */
+svg [fill="#111318"],svg [fill="#111"],svg [fill="#1E1C19"]{fill:#F2F2F0}
+body *:not(h1):not(h2):not(h3):not(h4){letter-spacing:0!important}
+.chip.on,.chip[aria-pressed="true"],.tb-tab[aria-selected="true"],.cf-chip input:checked + span,.ch-row button.on,.up-tabs button.on em,.tabbar [aria-current="page"],.tabbar .on{background:var(--tx)!important;color:#111113!important;border-color:var(--tx)!important}
+.x-dot,.x-tl li .x-dot{background:var(--sur2)!important;color:var(--tx)!important;border:1px solid var(--line)!important}
+.x-tl li:first-child .x-dot{background:var(--accent)!important;color:#111113!important;border-color:var(--accent)!important}
+.ico,.mini-feats .ico{background:rgba(255,122,61,.12)!important;color:var(--accent)!important}
+.x-go,.x-go svg,.wcard .go{color:#111113!important;background:var(--accent)!important}
+.x-ok,.x-book .ok{background:rgba(95,211,138,.14)!important;color:#5FD38A!important;border-color:transparent!important}
+.dash,
+.led-i,
+.legal-help,
+.price.card .fnote,
+.st,
+.v2-pols a,
+.v2-spec-r,
+.v2-stat,
+.x-book li,
+.x-book li:nth-child(odd),
+.x-dr details,
+.x-l li,
+.x-spec-r div{border-color:var(--line)!important}
