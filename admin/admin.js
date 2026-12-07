@@ -26,7 +26,7 @@
     featured: ['Featured app', 'One app with its Get it on Google Play button, under the top section'], work: ['Meet our applications', 'App rows on desktop, app list on phones'],
     reviews: ['What people say', 'Moving strip of Google Play reviews · shows once there are reviews'], why: ['Small studio. Serious attention to detail', 'The rule book and privacy policy links'],
     how: ['How we build', 'Four-step timeline'], stats: ['Numbers', 'Play rating, reviews, updates, apps · set them in Featured app & numbers'],
-    founder: ['Built independently. Improved together', 'Founder photo and story'], early: ['Try apps before they launch', 'Tester sign-up · only shows while an app is in testing'],
+    founder: ['Built independently. Improved together', 'Founder story'], early: ['Try apps before they launch', 'Tester sign-up · only shows while an app is in testing'],
     news: ['From the workshop', 'Latest 3 updates'], faq: ['Questions, answered', 'Help desk with search'], contact: ['Have an idea worth building?', 'Closing box']
   };
   var TABS = { home: 'Home', apps: 'Apps (opens the apps sheet)', about: 'About', updates: 'Updates', approach: 'How we build', contact: 'Contact' };
