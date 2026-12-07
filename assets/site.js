@@ -146,7 +146,7 @@
     var list = a ? [a] : V;
     list.forEach(function (x) {
       var b = root + x.slug + '/';
-      out += '<a href="' + b + 'privacy/">' + esc(x.name) + ' privacy</a>' + (a ? '<a href="' + b + 'terms/">' + esc(x.name) + ' terms</a><a href="' + b + 'delete-account/">Delete ' + esc(x.name) + ' data</a>' : '');
+      out += '<a href="' + b + 'privacy/">' + esc(x.name) + ' privacy</a>' + (a ? '<a href="' + b + 'terms/">' + esc(x.name) + ' terms</a>' + (x.noDelete ? '' : '<a href="' + b + 'delete-account/">Delete ' + esc(x.name) + ' data</a>') : '');
     });
     el.innerHTML = out;
   });

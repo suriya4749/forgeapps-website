@@ -134,9 +134,11 @@ window.FORGE = {
         }
       ],
       "about": [
-        "Sixty4 compares diecast car prices across Indian online stores, so you stop checking shop after shop. Search a car, a series or a code, or scan the barcode on its card, and see where it is cheapest right now.",
-        "Watch the biggest price drops of the day, week or month, see a price history for every car, and chase the ones you want with a target price. Sixty4 tells you when a price hits it.",
-        "No account, no ads and no sign-in. Your chase list and garage stay on your phone."
+        "Sixty4 compares diecast car prices across Indian online stores, so you stop checking shop after shop. Search once and see where a car is cheapest right now.",
+        "One search, every store: search a car, a series or a code, or scan the barcode on its card. Sixty4 checks 61 Indian stores and shows each car with every store's price, cheapest first.",
+        "Price drops and history: see the biggest drops of today, this week or this month, and open any car to see its price history, so you know whether a deal is really a deal.",
+        "Chase the cars you want: set the price you want to pay, and Sixty4 sends a notification when it hits your target. A home-screen widget keeps your chase list in view.",
+        "Private and simple: no account, no sign-in and no ads. Your chase list, garage and settings stay on your phone. Prices come from the stores' public websites and can change, so check the store's page before you buy."
       ],
       "facts": [
         [
@@ -169,7 +171,8 @@ window.FORGE = {
         "text": "#FFFFFF",
         "btnBg": "#F3EFE6",
         "btnText": "#1F2024"
-      }
+      },
+      "noDelete": true
     },
     {
       "slug": "renewly",
