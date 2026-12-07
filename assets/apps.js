@@ -15,6 +15,27 @@ window.FORGE = {
   },
   "updates": [
     {
+      "date": "Dec 2026",
+      "app": "sixty4",
+      "title": "Sixty4 is in closed testing",
+      "text": "One search across 61 Indian diecast stores, price drops, price history and chase alerts. Want to try it first? Ask to join the tester list.",
+      "cat": "beta"
+    },
+    {
+      "date": "Dec 2026",
+      "app": "sixty4",
+      "title": "Barcode scan and home-screen widgets",
+      "text": "Scan the barcode on a car's card to see its prices at once, and add a widget to your home screen for your chase list or today's drops.",
+      "cat": "feature"
+    },
+    {
+      "date": "Dec 2026",
+      "app": "sixty4",
+      "title": "Price drops and your chase list",
+      "text": "See the biggest drops today, this week or this month, and chase the cars you want with a target price.",
+      "cat": "feature"
+    },
+    {
       "date": "Nov 2026",
       "app": "wealthon",
       "text": "Safe-to-spend, a due-date radar and an EMI payoff plan, all on your phone. Free to use; Pro is one payment.",
@@ -35,6 +56,20 @@ window.FORGE = {
       "cat": "studio"
     },
     {
+      "date": "Nov 2026",
+      "app": "sixty4",
+      "title": "The same car, matched across stores",
+      "text": "Sixty4 now collects prices and stock from Indian diecast stores and matches each car by its code, so one car shows every store and the cheapest first.",
+      "cat": "feature"
+    },
+    {
+      "date": "Nov 2026",
+      "app": "sixty4",
+      "title": "Work started on Sixty4",
+      "text": "A diecast price comparison for India: search once instead of checking store after store.",
+      "cat": "studio"
+    },
+    {
       "date": "Oct 2026",
       "app": "wealthon",
       "text": "The first testers could try it on Google Play before launch.",
@@ -49,6 +84,93 @@ window.FORGE = {
     }
   ],
   "apps": [
+    {
+      "slug": "sixty4",
+      "name": "Sixty4",
+      "kind": "Diecast prices",
+      "tagline": "Hunt smarter. Pay less.",
+      "points": [
+        "One search, 61 stores",
+        "Price drops and history",
+        "Chase alerts"
+      ],
+      "platform": "Android",
+      "stage": "test",
+      "stageNote": "Closed testing",
+      "icon": "sixty4/icon.png",
+      "playUrl": "",
+      "screens": [
+        {
+          "src": "sixty4/screens/1.jpg",
+          "caption": "Every store. One search."
+        },
+        {
+          "src": "sixty4/screens/2.jpg",
+          "caption": "Today's deals across every store"
+        },
+        {
+          "src": "sixty4/screens/3.jpg",
+          "caption": "Price drops: today, this week, this month"
+        },
+        {
+          "src": "sixty4/screens/4.jpg",
+          "caption": "Chase a car and set your target price"
+        },
+        {
+          "src": "sixty4/screens/5.jpg",
+          "caption": "One car, every store, cheapest first"
+        },
+        {
+          "src": "sixty4/screens/6.jpg",
+          "caption": "Price history for each car"
+        },
+        {
+          "src": "sixty4/screens/7.jpg",
+          "caption": "Scan the barcode on the card"
+        },
+        {
+          "src": "sixty4/screens/8.jpg",
+          "caption": "Home-screen widgets for your chase list"
+        }
+      ],
+      "about": [
+        "Sixty4 compares diecast car prices across Indian online stores, so you stop checking shop after shop. Search a car, a series or a code, or scan the barcode on its card, and see where it is cheapest right now.",
+        "Watch the biggest price drops of the day, week or month, see a price history for every car, and chase the ones you want with a target price. Sixty4 tells you when a price hits it.",
+        "No account, no ads and no sign-in. Your chase list and garage stay on your phone."
+      ],
+      "facts": [
+        [
+          "Price",
+          "Free"
+        ],
+        [
+          "Platform",
+          "Android"
+        ],
+        [
+          "Stores",
+          "61 Indian stores, one search"
+        ],
+        [
+          "Alerts",
+          "Price-hit alerts for the cars you chase"
+        ],
+        [
+          "Your data",
+          "Chase list and garage stay on your phone. No sign-in, no ads."
+        ]
+      ],
+      "colors": {
+        "bg": "#1F2024",
+        "bg2": "#121316",
+        "accent": "#E4572E",
+        "accent2": "#7BC96F",
+        "soft": "#F3EFE6",
+        "text": "#FFFFFF",
+        "btnBg": "#F3EFE6",
+        "btnText": "#1F2024"
+      }
+    },
     {
       "slug": "renewly",
       "name": "Renewly",
@@ -141,7 +263,7 @@ window.FORGE = {
           "title": "Renewly: Never Miss a Passport, ID or Insurance Renewal | Family Document Vault for Android"
         }
       ],
-      "featured": true,
+      "featured": false,
       "pricing": {
         "show": true,
         "title": "Free now. Plus, once.",
@@ -221,7 +343,8 @@ window.FORGE = {
             }
           ]
         }
-      }
+      },
+      "hidden": true
     },
     {
       "slug": "wealthon",
@@ -424,7 +547,8 @@ window.FORGE = {
             }
           ]
         }
-      }
+      },
+      "featured": true
     },
     {
       "slug": "noctyl",
@@ -529,6 +653,14 @@ window.FORGE = {
           "next": "renewal steps",
           "progress": 64,
           "specs": "Status: Being built\nPrice: Free, no in-app purchases\nSign-up: None\nYour data: Stays on your phone"
+        },
+        {
+          "app": "sixty4",
+          "steps": "search 61 stores\nprice drops\nprice history\nbarcode scan\nchase alerts",
+          "result": "",
+          "next": "closed testing",
+          "progress": 90,
+          "specs": "Status: Closed testing\nPrice: Free, no ads\nSign-up: None\nYour data: Chase list stays on your phone"
         }
       ]
     },
