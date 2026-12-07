@@ -276,3 +276,13 @@
 .x-fo-l em{display:block;font-style:normal;font-size:13px;color:var(--muted2);margin-top:1px}
 @media (max-width:1000px){.x-follow{grid-template-columns:1fr;gap:16px}}
 @media (max-width:640px){.x-follow{padding:18px}.x-fo-l{grid-template-columns:1fr;gap:10px}}
+
+/* founder block on the home page (no photo) */
+.fd-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(24px,4vw,48px);background:var(--paper);border:2px solid var(--ink2);border-radius:14px;box-shadow:0 5px 0 var(--ink2)}
+.fd-l{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.fd-l .h2{margin:0}
+.fd-r{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.fd-r p{margin:0;color:var(--muted2);font-size:16.5px;line-height:1.65}
+.fd-r .lead{color:var(--ink2);font-size:clamp(17px,1.4vw,20px)}
+.fd-stamp{margin-top:8px;border:3px solid var(--stamp);color:var(--stamp);background:var(--paper);padding:6px 12px;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-4deg)}
+@media (max-width:860px){.fd-card{grid-template-columns:1fr;gap:18px}.fd-stamp{font-size:11.5px}}
