@@ -77,8 +77,8 @@
     var page = document.documentElement.getAttribute('data-page') || '';
     var appNow = document.documentElement.getAttribute('data-app') || '';
     var build = function () {
-      var items = [[root || './', 'Home', page === 'home'], [root + 'apps/', 'Apps', page === 'apps']];
-      items.push([root + '#approach', 'Approach', false], [root + 'contact/', 'Contact', page === 'contact']);
+      var items = [[root || './', 'Home', page === 'home'], [root + 'ecosystem/', 'Ecosystem', page === 'ecosystem'], [root + 'products/', 'Products', page === 'products' || page === 'apps'],
+        [root + 'about/', 'About', page === 'about'], [root + 'updates/', 'Updates', page === 'updates'], [root + 'contact/', 'Contact', page === 'contact']];
       var soc = ['instagram', 'youtube', 'facebook'].filter(function (k) { return F[k]; }).map(function (k) { return '<a class="soc card" href="' + esc(F[k]) + '" target="_blank" rel="noopener" aria-label="' + k + '">' + SOC[k] + '</a>'; }).join('');
       panel.innerHTML = '<div class="wrap"><nav aria-label="Pages">' + items.map(function (it, i) {
         return '<a href="' + it[0] + '" style="--i:' + i + '"' + (it[2] ? ' aria-current="page"' : '') + '>' + esc(it[1]) + '<span>' + IC.arrow + '</span></a>';
@@ -184,7 +184,7 @@
   // ---------- home: top section, from "home.hero" in apps.js ----------
   var H = (F.home && F.home.hero) || null;
   var md = function (t) { return esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, a, h) { return '<a href="' + h + '"' + (/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '') + '>' + a + '</a>'; }); };
-  if (H && $('[data-hero="title"]')) {
+  if (H && $('.hero')) {
     var setT = function (k, v) { var el = $('[data-hero="' + k + '"]'); if (el && v) el.textContent = v; };
     setT('label', H.label); setT('text', H.text); setT('textPhone', H.textPhone || H.text);
     var lab = $('[data-hero="label"]'); if (lab && H.label === '') lab.hidden = true;
@@ -694,7 +694,7 @@
     cs.setAttribute('data-cf-beacon', JSON.stringify({ token: A.cloudflare })); document.head.appendChild(cs);
   }
   // window.forgeTrack('event-name', { any: 'details' }) — safe to call any time
-  window.forgeTrack = function (name, data) { try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data || {}); } catch (e) {} };
+  window.forgeTrack = function (name, data) { try { if (window.faGA) window.faGA(name, data); } catch (e) {} try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data || {}); } catch (e) {} };
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('a,button'); if (!el) return;
     var h = el.getAttribute('href') || '';

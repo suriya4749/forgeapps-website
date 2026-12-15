@@ -11,7 +11,8 @@ window.FORGE = {
   "formKey": "00da2d2a-9e79-4964-aa47-da2aa6d50dac",
   "analytics": {
     "umami": "a6ca8a38-2ac8-48b6-9664-91036187779d",
-    "cloudflare": ""
+    "cloudflare": "",
+    "ga4": "G-95EKPKQMH1"
   },
   "updates": [
     {
@@ -347,7 +348,8 @@ window.FORGE = {
           ]
         }
       },
-      "category": "application"
+      "category": "application",
+      "hidden": true
     },
     {
       "slug": "wealthon",
@@ -590,7 +592,7 @@ window.FORGE = {
   "faq": [
     {
       "q": "Who is behind Forge Apps?",
-      "a": "An independent studio in India that designs, builds and supports every app itself, from the first sketch to the replies in your inbox."
+      "a": "An independent product studio in India. Forge Apps builds independent digital products powered by shared engineering foundations, and Suriya Kumar designs, builds and supports each one."
     },
     {
       "q": "Are your apps free?",
@@ -615,33 +617,33 @@ window.FORGE = {
   ],
   "home": {
     "hero": {
-      "label": "Independent product studio · Made in India",
-      "title": "Useful products.\nThoughtfully *built.*",
-      "text": "Forge Apps is an independent digital product studio. We design and build useful Android products with purpose, transparent pricing and privacy built into the foundation.",
-      "textPhone": "Useful Android products, designed with purpose and built with care. Fairly priced and private by design.",
+      "label": "Independent digital products · Made in India",
+      "title": "Independent products.\nShared *foundations.*",
+      "text": "Forge Apps builds independent digital products powered by shared engineering foundations: data, automation, AI and integrations, built once and reused across every product.",
+      "textPhone": "Independent digital products on shared engineering foundations. Built for the long term.",
       "btn1": {
         "text": "Explore products",
         "href": "#work"
       },
       "btn2": {
-        "text": "Meet the studio",
-        "href": "about/"
+        "text": "See the ecosystem",
+        "href": "ecosystem/"
       },
       "screens": [
         {
           "src": "assets/hero/wealthon-start.jpg",
           "label": "WealthOn",
           "app": "wealthon",
-          "specs": "Status: Live on Google Play\nPrice: Free · Pro is one payment\nSign-up: None\nYour data: Stays on your phone"
+          "specs": "Status: Live on Google Play\nPrice: Free · Pro is one payment\nSign-up: None\nYour data: Stays on your phone\nBuilt on: AI, automation"
         },
         {
-          "src": "assets/hero/renewly-start.jpg",
-          "label": "Renewly",
-          "app": "renewly",
-          "specs": "Status: Being built\nPrice: Free, no in-app purchases\nSign-up: None\nYour data: Stays on your phone"
+          "src": "sixty4/screens/1.jpg",
+          "label": "Sixty4",
+          "app": "sixty4",
+          "specs": "Status: Closed testing\nPrice: Free, no ads\nSign-up: None\nYour data: Chase list stays on your phone\nBuilt on: Data, automation"
         }
       ],
-      "stamp": "Built in the forge",
+      "stamp": "",
       "log": [
         {
           "app": "wealthon",
@@ -649,15 +651,7 @@ window.FORGE = {
           "result": "live on Google Play",
           "next": "",
           "progress": 100,
-          "specs": "Status: Live on Google Play\nPrice: Free · Pro is one payment\nSign-up: None\nYour data: Stays on your phone"
-        },
-        {
-          "app": "renewly",
-          "steps": "family vault\nexpiry reminders",
-          "result": "",
-          "next": "renewal steps",
-          "progress": 64,
-          "specs": "Status: Being built\nPrice: Free, no in-app purchases\nSign-up: None\nYour data: Stays on your phone"
+          "specs": "Status: Live on Google Play\nPrice: Free · Pro is one payment\nSign-up: None\nYour data: Stays on your phone\nBuilt on: AI, automation"
         },
         {
           "app": "sixty4",
@@ -665,18 +659,28 @@ window.FORGE = {
           "result": "",
           "next": "closed testing",
           "progress": 90,
-          "specs": "Status: Closed testing\nPrice: Free, no ads\nSign-up: None\nYour data: Chase list stays on your phone"
+          "specs": "Status: Closed testing\nPrice: Free, no ads\nSign-up: None\nYour data: Chase list stays on your phone\nBuilt on: Data, automation"
         }
       ]
     },
     "sections": [
+      {
+        "id": "featured",
+        "desktop": true,
+        "phone": true
+      },
       {
         "id": "work",
         "desktop": true,
         "phone": true
       },
       {
-        "id": "featured",
+        "id": "ecosystem",
+        "desktop": true,
+        "phone": true
+      },
+      {
+        "id": "reviews",
         "desktop": true,
         "phone": true
       },
@@ -691,17 +695,7 @@ window.FORGE = {
         "phone": true
       },
       {
-        "id": "reviews",
-        "desktop": true,
-        "phone": true
-      },
-      {
         "id": "stats",
-        "desktop": true,
-        "phone": true
-      },
-      {
-        "id": "news",
         "desktop": true,
         "phone": true
       },
@@ -712,6 +706,11 @@ window.FORGE = {
       },
       {
         "id": "early",
+        "desktop": true,
+        "phone": true
+      },
+      {
+        "id": "news",
         "desktop": true,
         "phone": true
       },
@@ -772,6 +771,24 @@ window.FORGE = {
     ]
   },
   "theme": "soft",
+  "playName": "Forge Apps Labs",
+  "playDevUrl": "https://play.google.com/store/apps/developer?id=Forge+Apps+Labs",
+  "stats": {
+    "tiles": [
+      "rating",
+      "reviews",
+      "updates",
+      "apps"
+    ],
+    "custom": []
+  },
+  "reviews": {
+    "home": true,
+    "apps": {},
+    "hide": [],
+    "pin": [],
+    "rating": {}
+  },
   "nav": [
     {
       "label": "Home",
@@ -818,7 +835,7 @@ window.FORGE = {
     "hero": {
       "eyebrow": "Forge Apps · Independent product studio",
       "title": "Building products for a connected world.",
-      "text": "Independent digital products. Shared engineering. One growing ecosystem."
+      "text": "Forge Apps builds independent digital products powered by shared engineering foundations."
     },
     "about": {
       "statement": "We build products that are useful by design, and keep improving them after launch.",
@@ -878,10 +895,10 @@ window.FORGE = {
         "items": [
           "AI",
           "Automation",
-          "Data",
+          "Data engineering",
           "Infrastructure",
-          "Integrations",
-          "Analytics"
+          "APIs and integrations",
+          "Analytics and monitoring"
         ]
       },
       {
@@ -902,11 +919,11 @@ window.FORGE = {
         "id": "automation",
         "name": "Automation",
         "text": "Routine work is automated so products can stay small and calm.",
-        "example": "Renewly reminds you before a document expires. Sixty4 notifies you when a price hits your target."
+        "example": "Sixty4 notifies you when a price hits your target. WealthOn warns you before a bill is due."
       },
       {
         "id": "data",
-        "name": "Data",
+        "name": "Data engineering",
         "text": "Public information is collected and organised so products can show something current.",
         "example": "Sixty4 compares prices across 61 Indian online stores."
       },
@@ -918,13 +935,13 @@ window.FORGE = {
       },
       {
         "id": "integrations",
-        "name": "Integrations",
+        "name": "APIs and integrations",
         "text": "Products connect to the services people already use.",
-        "example": "Products reach people through Google Play. Renewly can optionally back up, encrypted, to your own Google Drive."
+        "example": "Products reach people through Google Play."
       },
       {
         "id": "analytics",
-        "name": "Analytics",
+        "name": "Analytics and monitoring",
         "text": "Website usage is measured in aggregate, respecting visitor consent choices, to see what people find useful.",
         "example": ""
       }
@@ -981,23 +998,5 @@ window.FORGE = {
         "text": "Once a product is out, it joins the ecosystem and is looked after continuously: updates, feedback and reviews."
       }
     ]
-  },
-  "playName": "Forge Apps Labs",
-  "playDevUrl": "https://play.google.com/store/apps/developer?id=Forge+Apps+Labs",
-  "stats": {
-    "tiles": [
-      "rating",
-      "reviews",
-      "updates",
-      "apps"
-    ],
-    "custom": []
-  },
-  "reviews": {
-    "home": true,
-    "apps": {},
-    "hide": [],
-    "pin": [],
-    "rating": {}
   }
 };

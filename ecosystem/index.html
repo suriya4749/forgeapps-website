@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Forge Apps ecosystem — products, core systems and shared capabilities</title>
-<meta name="description" content="How Forge Apps is organised: independent applications and websites, permanent internal core systems, and shared engineering capabilities.">
-<meta property="og:title" content="The Forge Apps ecosystem — products, core systems and shared capabilities">
-<meta property="og:description" content="How Forge Apps is organised: independent applications and websites, permanent internal core systems, and shared engineering capabilities.">
+<title>The Forge Apps ecosystem | Forge Apps</title>
+<meta name="description" content="How Forge Apps is organised: independent products, internal core systems and shared engineering capabilities.">
+<meta property="og:title" content="The Forge Apps ecosystem | Forge Apps">
+<meta property="og:description" content="How Forge Apps is organised: independent products, internal core systems and shared engineering capabilities.">
 <meta property="og:image" content="https://forgeapps.in/assets/og-image.png">
 <meta property="og:url" content="https://forgeapps.in/ecosystem/">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,23 +17,78 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/fa.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Archivo:wdth,wght@62..125,600..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/frost.css">
+<link rel="stylesheet" href="../assets/workshop.css">
+<link rel="stylesheet" href="../assets/about.css">
+<link rel="stylesheet" href="../assets/v3.css">
+<link rel="stylesheet" href="../assets/look.css">
 <script>document.documentElement.classList.add('js')</script>
-
 </head>
 <body>
-<div id="fa-nav"></div>
-<main id="main">
-<section class="g12 cat-head"><h1 class="display" style="grid-column:1/span 11">How Forge Apps is <span class="accent">organised.</span></h1><p class="lede" style="grid-column:1/span 6">Independent products on top, permanent internal systems beneath them, and shared engineering holding it together.</p></section>
-<div data-fa="eco"></div>
-<div data-fa="lifecycle"></div>
-<div data-fa="capabilities"></div>
-<div data-fa="core"></div>
-<div data-fa="contact"></div>
-</main>
-<div id="fa-foot"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="topbar"><div class="wrap"><header class="bar card">
+<a class="brand" href="../" aria-label="Forge Apps home"><svg width="32" height="32" viewBox="10 22 80 72" aria-hidden="true"><g transform="translate(0,3)"><path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="#111318"/><rect x="40" y="36" width="20" height="20" rx="5" fill="#FF6A2B"/><g fill="#FFFFFF"><rect x="43.5" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="43.5" y="47" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="49" width="5.5" height="1.6" rx=".8"/><rect x="52.95" y="47.05" width="1.6" height="5.5" rx=".8"/></g><g transform="translate(50,29.5) rotate(-25 0 6)" fill="#111318"><rect x="5" y="-6" width="31" height="5" rx="2.5"/><rect x="-6" y="-12" width="12" height="18" rx="2"/></g></g></svg><span><b>Forge</b> Apps</span></a>
+<nav class="navlinks" aria-label="Main"><a href="../">Home</a><a href="../ecosystem/" aria-current="page">Ecosystem</a><a href="../products/">Products</a><a href="../about/">About</a><a href="../updates/">Updates</a><a href="../contact/">Contact</a><a class="btn btn-dark cta-nav" href="../products/" data-track="nav-explore">Explore products</a></nav>
+<button class="menubtn" type="button" aria-label="Open menu" aria-expanded="false"></button>
+</header></div></div>
+<main id="main"><div class="wrap">
+<nav class="crumbs in d1" aria-label="Breadcrumb" style="margin-top:24px"><a href="../">Home</a><span>/</span><span aria-current="page">Ecosystem</span></nav>
+<section class="ab-hero ab-c" aria-labelledby="ab-title">
+<div class="ab-copy">
+<p class="ab-k in d1">Ecosystem</p>
+<h1 id="ab-title" class="in d2">How Forge Apps <span class="accent">fits together.</span></h1>
+<p class="lead in d3">Forge Apps is the parent brand that brings together independent products, websites and shared engineering capabilities. Each product stands on its own and draws on the same foundations.</p>
+<div class="btns in d4"><a class="btn btn-accent" href="../products/">See the products</a><a class="btn btn-glass card" href="../about/">About Forge Apps</a></div>
+</div>
+<div class="ab-card card in d3"><p class="mono">How Forge Apps is organised</p><ol id="eco-card"></ol></div>
+</section>
+
+<section class="sec" aria-labelledby="eco-l"><div class="head-row"><h2 class="h2" id="eco-l">The layers.</h2></div><div id="eco-layers"></div></section>
+
+<section class="sec" aria-labelledby="eco-p"><div class="head-row"><div><h2 class="h2" id="eco-p">Products.</h2></div><a class="ul-link" href="../products/">See all products →</a></div><div class="tiles" id="eco-tiles"></div></section>
+
+<section class="sec" aria-labelledby="eco-c"><div class="head-row"><div><h2 class="h2" id="eco-c">Shared capabilities.</h2><p class="lead" style="margin-top:12px">Engineering built once and reused. These support our own products; they are not services we sell.</p></div></div><div id="eco-caps"></div></section>
+
+<section class="sec" aria-labelledby="eco-s"><div class="head-row"><h2 class="h2" id="eco-s">Internal systems.</h2><p class="lead" style="max-width:28em">Private, and not public products.</p></div><div class="tiles" id="eco-core"></div></section>
+
+<section class="sec" aria-labelledby="eco-h"><div class="head-row"><h2 class="h2" id="eco-h">How a product grows.</h2></div><ol class="x-tl five" id="eco-life"></ol></section>
+
+<section class="sec"><div class="cta-card" data-zoom><h2>Questions about <span class="shine">the ecosystem?</span></h2><p>Write to us and a person will answer.</p><div class="btns"><a class="btn btn-accent" href="../contact/">Send a message</a><a class="btn btn-line" href="../products/">See the products</a></div></div></section>
+</div></main>
+<div class="wrap"><footer class="foot">
+<div class="foot-top">
+<div class="foot-brand"><a class="brand" href="../" aria-label="Forge Apps home"><svg width="38" height="38" viewBox="10 22 80 72" aria-hidden="true"><g transform="translate(0,3)"><path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="#111318"/><rect x="40" y="36" width="20" height="20" rx="5" fill="#FF6A2B"/><g fill="#FFFFFF"><rect x="43.5" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="43.5" y="47" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="49" width="5.5" height="1.6" rx=".8"/><rect x="52.95" y="47.05" width="1.6" height="5.5" rx=".8"/></g><g transform="translate(50,29.5) rotate(-25 0 6)" fill="#111318"><rect x="5" y="-6" width="31" height="5" rx="2.5"/><rect x="-6" y="-12" width="12" height="18" rx="2"/></g></g></svg><span><b>Forge</b> Apps</span></a><p>Independent digital products, powered by shared engineering foundations. Made in India.</p><div class="socials" data-socials></div></div>
+<div class="foot-col"><h3>Products</h3><div class="foot-col" data-foot-apps><a href="../wealthon/">WealthOn</a><a href="../products/">All products</a></div></div>
+<div class="foot-col"><h3>Studio</h3><a href="../ecosystem/">Ecosystem</a><a href="../about/">About</a><a href="../updates/">Updates</a><a href="../reviews/">Reviews</a><a href="../#how">How we build</a><a href="../#faq">FAQ</a><a href="../contact/">Contact</a></div>
+<div class="foot-col"><h3>Help</h3><a href="../contact/">Send feedback</a><a href="../contact/?topic=bug">Report a bug</a><a href="../contact/?topic=idea">Suggest an idea</a></div>
+<div class="foot-col"><h3>Legal</h3><div class="foot-col" data-foot-legal><a href="../privacy/">Website privacy</a></div></div>
+</div>
+<div class="foot-bottom"><span>© <span data-year>2026</span> Forge Apps · Made in India, for users everywhere</span><a data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a></div>
+</footer></div>
 <script src="../assets/apps.js"></script>
-<script src="../assets/fa.js"></script>
+<script src="../assets/consent.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/v3.js"></script>
+<script>
+(function(){var F=window.FORGE||{apps:[]},E=F.ecosystem||{},V=F.apps.filter(function(a){return!a.hidden});
+var e=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var S={live:'On Google Play',test:'In testing',build:'Being built',idea:'Idea'};
+var icon=function(a){return /^https?:/.test(a.icon)?a.icon:'../'+a.icon};
+var tile=function(a){return '<a class="tile card lift" href="../'+e(a.slug)+'/"><img src="'+e(icon(a))+'" alt=""><span class="t-body"><b>'+e(a.name)+'</b><span class="t-line">'+e(a.tagline)+'</span><span class="st st-'+e(a.stage)+'"><i></i>'+S[a.stage]+'</span></span></a>'};
+var n2=function(i){return('0'+(i+1)).slice(-2)};
+var book=function(h1,h2,rows){return '<div class="x-book"><div class="x-book-h"><span>'+e(h1)+'</span><span>'+e(h2)+'</span></div><ol>'+rows+'</ol></div>'};
+
+var L=E.layers||[];
+document.getElementById('eco-card').innerHTML='<li><b>Forge Apps</b><span>Parent brand</span></li>'+L.map(function(l){return '<li><b>'+e(l.name)+'</b><span>'+e(l.items&&l.items.length?l.items.join(', '):'Internal operating platform, private')+'</span></li>'}).join('');
+document.getElementById('eco-layers').innerHTML=book('Layers of the ecosystem','Forge Apps',L.map(function(l,i){return '<li><span class="x-rn">Layer<b>'+n2(i)+'</b></span><div><h3>'+e(l.name)+'</h3><p>'+e(l.text)+'</p></div></li>'}).join(''));
+document.getElementById('eco-tiles').innerHTML=V.map(tile).join('');
+document.getElementById('eco-caps').innerHTML=book('Capabilities','Shared by products',(E.capabilities||[]).map(function(c,i){return '<li><span class="x-rn">Capability<b>'+n2(i)+'</b></span><div><h3>'+e(c.name)+'</h3><p>'+e(c.text)+(c.example?' <em>'+e(c.example)+'</em>':'')+'</p></div></li>'}).join(''));
+var core=(E.coreSystems||[]).concat(E.console?[E.console]:[]);
+document.getElementById('eco-core').innerHTML=core.map(function(c){return '<div class="card" style="padding:22px"><span class="mono">Internal</span><h3 style="margin:6px 0">'+e(c.name)+'</h3><p style="margin:0">'+e(c.text)+'</p></div>'}).join('');
+document.getElementById('eco-life').innerHTML=(E.lifecycle||[]).map(function(s){return '<li><span class="x-dot">'+e(s.n)+'</span><h3>'+e(s.name)+'</h3><p>'+e(s.text)+'</p></li>'}).join('');
+})();
+</script>
 </body>
 </html>
