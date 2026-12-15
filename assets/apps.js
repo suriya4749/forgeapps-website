@@ -171,7 +171,8 @@ window.FORGE = {
         "text": "#FFFFFF",
         "btnBg": "#F3EFE6",
         "btnText": "#1F2024"
-      }
+      },
+      "category": "application"
     },
     {
       "slug": "renewly",
@@ -346,7 +347,7 @@ window.FORGE = {
           ]
         }
       },
-      "hidden": true
+      "category": "application"
     },
     {
       "slug": "wealthon",
@@ -550,7 +551,8 @@ window.FORGE = {
           ]
         }
       },
-      "featured": true
+      "featured": true,
+      "category": "application"
     },
     {
       "slug": "noctyl",
@@ -581,7 +583,8 @@ window.FORGE = {
         "text": "#EDEDED",
         "btnBg": "#F5A524",
         "btnText": "#0B0B0C"
-      }
+      },
+      "category": "application"
     }
   ],
   "faq": [
@@ -769,6 +772,216 @@ window.FORGE = {
     ]
   },
   "theme": "soft",
+  "nav": [
+    {
+      "label": "Home",
+      "href": ""
+    },
+    {
+      "label": "Ecosystem",
+      "href": "ecosystem/"
+    },
+    {
+      "label": "Products",
+      "href": "products/",
+      "children": [
+        {
+          "label": "Applications",
+          "href": "products/#applications",
+          "note": "Independent apps"
+        },
+        {
+          "label": "Websites",
+          "href": "products/#websites",
+          "note": "Independent web properties"
+        }
+      ]
+    },
+    {
+      "label": "About",
+      "href": "about/"
+    },
+    {
+      "label": "Updates",
+      "href": "updates/"
+    },
+    {
+      "label": "Contact",
+      "href": "contact/"
+    }
+  ],
+  "navCta": {
+    "label": "Explore products",
+    "href": "products/"
+  },
+  "story": {
+    "hero": {
+      "eyebrow": "Forge Apps · Independent product studio · Made in India",
+      "title": "Independent products.\nOne engineering *foundation.*",
+      "text": "Forge Apps develops independent digital products, supported by shared engineering for data, automation and AI. Each product stands on its own. Together they make one growing ecosystem."
+    },
+    "about": {
+      "statement": "We build products that are useful by design, and keep improving them after launch.",
+      "text": "Forge Apps is run by Suriya Kumar, who designs, builds and supports every product. There are no investors to please and no ads to sell, so every decision is about the person using the product.",
+      "principles": [
+        {
+          "name": "Useful by design",
+          "text": "Every product solves one real problem and does it properly."
+        },
+        {
+          "name": "Privacy-conscious",
+          "text": "We keep data on your phone wherever possible and never sell it. Each product's privacy policy says exactly what it does."
+        },
+        {
+          "name": "Transparent pricing",
+          "text": "Free to start. Upgrades are one payment, shown before you tap."
+        },
+        {
+          "name": "Clear permissions",
+          "text": "Each product asks only for what a feature needs, and its privacy policy says why."
+        },
+        {
+          "name": "Continuous improvement",
+          "text": "Regular updates after launch, shaped by what people tell us."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Have feedback, or an idea worth building?",
+      "text": "Write to us about a product, a bug or an idea. Every message is read and answered personally."
+    }
+  },
+  "ecosystem": {
+    "intro": "Forge Apps is organised in layers. Products are what people use. Core systems are the permanent internal technology behind them. Shared capabilities are the engineering every product can draw on, so none of them starts from zero.",
+    "layers": [
+      {
+        "id": "products",
+        "name": "Products",
+        "text": "Independent digital products that people use directly. Each has its own purpose, its own privacy policy and its own roadmap.",
+        "items": [
+          "Applications",
+          "Websites"
+        ]
+      },
+      {
+        "id": "core",
+        "name": "Core Systems",
+        "text": "Permanent internal systems that Forge Apps runs for itself. They are not products and are not for sale.",
+        "items": [
+          "Forge Scraper"
+        ]
+      },
+      {
+        "id": "capabilities",
+        "name": "Shared Capabilities",
+        "text": "Engineering that products draw on, built once and reused.",
+        "items": [
+          "AI",
+          "Automation",
+          "Data",
+          "Infrastructure",
+          "Integrations",
+          "Analytics"
+        ]
+      },
+      {
+        "id": "console",
+        "name": "Forge Apps Console",
+        "text": "The internal operating platform used to run and coordinate the ecosystem. It is private and is not a public product.",
+        "items": []
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "ai",
+        "name": "AI",
+        "text": "Used where it removes tedious work, never to replace judgement.",
+        "example": "WealthOn uses AI to sort and read bank statements."
+      },
+      {
+        "id": "automation",
+        "name": "Automation",
+        "text": "Routine work is automated so products can stay small and calm.",
+        "example": "Renewly reminds you before a document expires. Sixty4 notifies you when a price hits your target."
+      },
+      {
+        "id": "data",
+        "name": "Data",
+        "text": "Public information is collected and organised so products can show something current.",
+        "example": "Sixty4 compares prices across 61 Indian online stores."
+      },
+      {
+        "id": "infrastructure",
+        "name": "Infrastructure",
+        "text": "Where a product needs a server, it runs on managed cloud services, kept as small as the product allows.",
+        "example": ""
+      },
+      {
+        "id": "integrations",
+        "name": "Integrations",
+        "text": "Products connect to the services people already use.",
+        "example": "Products reach people through Google Play. Renewly can optionally back up, encrypted, to your own Google Drive."
+      },
+      {
+        "id": "analytics",
+        "name": "Analytics",
+        "text": "Website usage is measured in aggregate, respecting visitor consent choices, to see what people find useful.",
+        "example": ""
+      }
+    ],
+    "coreSystems": [
+      {
+        "id": "forge-scraper",
+        "name": "Forge Scraper",
+        "status": "internal",
+        "text": "An internal data-collection and extraction system. It gathers the public information some products rely on, such as store prices for Sixty4. Forge Apps uses it for itself. It is not a product and is not offered to others."
+      }
+    ],
+    "console": {
+      "name": "Forge Apps Console",
+      "status": "internal",
+      "text": "The internal operating platform Forge Apps uses to run and coordinate its ecosystem. It is private and is not a public product."
+    },
+    "lifecycle": [
+      {
+        "n": "01",
+        "name": "Discover",
+        "text": "Find a real problem worth solving."
+      },
+      {
+        "n": "02",
+        "name": "Research",
+        "text": "See how people solve it today, and what they dislike about it."
+      },
+      {
+        "n": "03",
+        "name": "Build",
+        "text": "Design and engineer it as an independent product."
+      },
+      {
+        "n": "04",
+        "name": "Launch",
+        "text": "Release in stages: a closed test first, then Google Play."
+      },
+      {
+        "n": "05",
+        "name": "Improve",
+        "text": "Keep refining from real feedback and real usage."
+      }
+    ],
+    "phases": [
+      {
+        "name": "Idea to launch",
+        "covers": "Discover, Research, Build, Launch",
+        "text": "Before launch, every idea moves through a structured path from first question to release."
+      },
+      {
+        "name": "After launch",
+        "covers": "Improve",
+        "text": "Once a product is out, it joins the ecosystem and is looked after continuously: updates, feedback and reviews."
+      }
+    ]
+  },
   "playName": "Forge Apps Labs",
   "playDevUrl": "https://play.google.com/store/apps/developer?id=Forge+Apps+Labs",
   "stats": {
