@@ -816,9 +816,9 @@ window.FORGE = {
   },
   "story": {
     "hero": {
-      "eyebrow": "Forge Apps · Independent product studio · Made in India",
-      "title": "Independent products.\nOne engineering *foundation.*",
-      "text": "Forge Apps develops independent digital products, supported by shared engineering for data, automation and AI. Each product stands on its own. Together they make one growing ecosystem."
+      "eyebrow": "Forge Apps · Independent product studio",
+      "title": "Building products for a connected world.",
+      "text": "Independent digital products. Shared engineering. One growing ecosystem."
     },
     "about": {
       "statement": "We build products that are useful by design, and keep improving them after launch.",

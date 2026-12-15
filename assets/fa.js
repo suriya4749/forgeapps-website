@@ -133,8 +133,8 @@
       return '<a href="' + R + esc(a.slug) + '/"><span class="n">' + pad(i + 1) + '</span><span class="nm">' + esc(a.name) + '</span><span class="kd">' + esc(a.kind || '') + '</span><span class="st">' + chip(a) + '</span><span class="go">' + ARROW + '</span></a>';
     }).join('') || '<p class="none">Products will be listed here.</p>';
     return '<section class="hero" aria-labelledby="h-title"><div class="g12 hero-main"><div class="hero-copy"><p class="eyebrow">' + esc(h.eyebrow) + '</p>' +
-      '<h1 class="display" id="h-title">' + accent(h.title) + '</h1><p class="lede">' + esc(h.text) + '</p>' +
-      '<div class="btns"><a class="btn" href="' + R + 'products/" data-track="hero-products">Explore products ' + ARROW + '</a><a class="btn line" href="' + R + 'ecosystem/" data-track="hero-ecosystem">How the ecosystem works</a></div></div>' +
+      '<h1 class="hero-h" id="h-title">' + accent(h.title) + '</h1><p class="lede">' + esc(h.text) + '</p>' +
+      '<div class="btns"><a class="btn" href="' + R + 'products/" data-track="hero-products">Explore products ' + ARROW + '</a><a class="btn line" href="' + R + 'ecosystem/" data-track="hero-ecosystem">Discover the ecosystem</a></div></div>' +
       '<div class="hero-art" role="img" aria-label="Screens from Forge Apps products">' + art.map(function (a, i) { var s = a.screens[0]; return '<figure class="ph"><img src="' + esc(url(shot(s))) + '" alt="' + esc(cap(s) || a.name + ' app screen') + '" width="270" height="480"' + (i ? '' : ' fetchpriority="high"') + '></figure>'; }).join('') + '</div></div>' +
       '<nav class="index" aria-label="Products">' + index + '</nav></section>';
   };
