@@ -1,0 +1,17 @@
+/* Forge Apps — look.css (loaded last on the live pages).
+   1) Pure white backgrounds. 2) The current font style: Space Grotesk headings, Inter text, sentence case.
+   Nothing else about the live design is changed here. */
+:root,html[data-theme=classic]{--bg:#FFFFFF;--paper:#FFFFFF;--bg-rgb:255,255,255;--grid:transparent;
+  --head:'Space Grotesk',system-ui,sans-serif;--body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--cond:var(--head);--mono:var(--body)}
+html,body{background:#FFFFFF!important;background-image:none!important;font-family:var(--body)}
+.orbs{display:none!important}
+body::after{display:none!important}
+body{padding-bottom:0!important}
+.foot{background:#FFFFFF}
+h1,h2,h3,h4{font-family:var(--head)!important;font-stretch:100%!important;text-transform:none!important;font-weight:600;letter-spacing:-.025em}
+.pill,.st,.updates .when,.wc-id small,.foot-col h3,.ha-labels span,.mono,.badge,.fnote,.msoc>span,.x-k{font-family:var(--body)!important;text-transform:none!important;letter-spacing:0!important}
+@media (min-width:861px){.x-tl.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.x-tl.five li:nth-child(5) .x-dot{background:var(--paper)}
+@media (max-width:1100px) and (min-width:861px){.x-tl.five{gap:14px}.x-tl.five p{font-size:14px}}
+.mo .x-tl.five.m-in li:nth-child(5) .x-dot{animation-delay:2.1s}.mo .x-tl.five::after{transition-duration:2.4s}
+.fs-menu{background:rgba(255,255,255,.94)}

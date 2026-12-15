@@ -104,3 +104,8 @@ git add . && git commit -m "Add My App" && git push
 It goes live at `https://forgeapps.in/my-app/` within a minute or two.
 
 **Preview locally:** double-click `index.html`, or run `python3 -m http.server` in this folder and open http://localhost:8000.
+
+## Google Analytics 4 and consent
+- Browser tag: Measurement ID `G-95EKPKQMH1` is `analytics.ga4` in `assets/apps.js`. `assets/consent.js` sets Consent Mode v2 to denied, shows Accept / Reject / Customise, and only loads gtag.js after analytics is allowed. "Cookie settings" in the footer reopens the choice. Umami (cookie-free) in `site.js` is separate and unchanged.
+- Events: page_view (one config), product_view, product_click, play_store_click, contact_form_start, contact_form_submit (after the send succeeds), early_access_signup (after the request succeeds), outbound_click, scroll_depth, faq_expand. No names, emails or message text are sent. No newsletter exists, so newsletter_signup is not implemented.
+- GA4 Property ID `570040459` is for server-side Analytics Data API use only (service account `forge-apps-ga4-sync@forge-apps-ga4-integration.iam.gserviceaccount.com`). Never put it, or any key, in this repo's frontend.
