@@ -32,6 +32,8 @@
     var list = (a.screens || []).slice(0, n || 3);
     return list.map(function (s, i) { return '<figure class="ph"><img src="' + esc(url(shot(s))) + '" alt="' + esc(cap(s) || a.name + ' screen ' + (i + 1)) + '" width="270" height="480"' + (eager ? '' : ' loading="lazy"') + '></figure>'; }).join('');
   };
+  var lum = function (h) { var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  var pcol = function (a) { var c = a.colors || {}; return c.bg && lum(c.bg) > .04 ? c.bg : (c.accent || '#FF6B35'); };
   var shead = function (eyebrow, title, lede, aside) {
     return '<div class="g12 shead rv"><p class="eyebrow">' + esc(eyebrow) + '</p><h2 class="h2">' + accent(title) + '</h2>' + (aside || '') + (lede ? '<p class="lede">' + esc(lede) + '</p>' : '') + '</div>';
   };
@@ -104,7 +106,11 @@
     var L = E.layers || [], cnt = { Applications: apps.length, Websites: sites.length };
     var rows = L.map(function (l) {
       var body = '';
-      if (l.id === 'products') body = (l.items || []).map(function (n) { return '<div class="node big"><b>' + esc(n) + '</b><small>' + (cnt[n] ? cnt[n] + ' in the catalogue' : 'None in the public catalogue yet') + '</small></div>'; }).join('');
+      if (l.id === 'products') body = (l.items || []).map(function (n) {
+        var list = n === 'Applications' ? apps : sites;
+        return '<div class="node big"><b>' + esc(n) + '</b><small>' + (cnt[n] ? cnt[n] + ' in the catalogue' : 'None in the public catalogue yet') + '</small>' +
+          list.map(function (a) { return '<a class="node app" style="--pc:' + pcol(a) + '" href="' + R + esc(a.slug) + '/"><img src="' + esc(url(a.icon)) + '" alt="" width="52" height="52"><span><b>' + esc(a.name) + '</b>' + chip(a) + '</span></a>'; }).join('') + '</div>';
+      }).join('');
       else if (l.id === 'core') body = (E.coreSystems || []).map(function (c) { return '<div class="node big"><b>' + esc(c.name) + ' <span class="chip internal"><i></i>Internal</span></b><small>Not a product</small></div>'; }).join('');
       else if (l.id === 'capabilities') body = (l.items || []).map(function (n) { return '<span class="pill">' + esc(n) + '</span>'; }).join('');
       else body = '<div class="node big dash"><b>' + esc((E.console || {}).name || l.name) + ' <span class="chip internal"><i></i>Internal</span></b><small>Private operating platform, not public</small></div>';
@@ -118,9 +124,9 @@
       list.map(function (a, i) {
         var acts = '<a class="btn" href="' + R + esc(a.slug) + '/" data-track="product-' + esc(a.slug) + '">View ' + esc(a.name) + ' ' + ARROW + '</a>' +
           (a.stage === 'live' && a.playUrl ? '<a class="btn line" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-' + esc(a.slug) + '">Get it on Google Play</a>' : '<a class="arrow" href="' + R + 'contact/?app=' + esc(a.slug) + '&topic=launch">Notify me at launch</a>');
-        return '<article class="g12 prod rv' + (i % 2 ? ' flip' : '') + '"><div class="txt"><span class="num">' + pad(i + 1) + ' · ' + esc(a.kind || 'Application') + '</span><h3 class="h1">' + esc(a.name) + '</h3>' + chip(a) +
+        return '<article class="g12 prod rv' + (i % 2 ? ' flip' : '') + '" style="--pc:' + pcol(a) + '"><div class="txt"><img class="pico" src="' + esc(url(a.icon)) + '" alt="" width="56" height="56"><span class="num">' + pad(i + 1) + ' · ' + esc(a.kind || 'Application') + '</span><h3 class="h1">' + esc(a.name) + '</h3>' + chip(a) +
           '<p class="lede">' + esc(a.tagline) + '</p>' + ((a.points || []).length ? '<ul class="facts">' + a.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') + '<div class="acts">' + acts + '</div></div>' +
-          '<div class="vis" role="group" aria-label="' + esc(a.name) + ' screenshots">' + phones(a, 3) + '</div></article>';
+          '<div class="vis vv' + (i % 3) + '" role="group" aria-label="' + esc(a.name) + ' screenshots">' + phones(a, 3) + '</div></article>';
       }).join('') + '</section>';
   };
   R_.lifecycle = function () {
@@ -164,9 +170,9 @@
   };
   R_.catalogue = function () {
     var card = function (a, i) {
-      return '<article class="g12 prod rv' + (i % 2 ? ' flip' : '') + '"><div class="txt"><span class="num">' + pad(i + 1) + ' · ' + esc(a.kind || '') + '</span><h3 class="h1">' + esc(a.name) + '</h3>' + chip(a) + '<p class="lede">' + esc(a.tagline) + '</p>' +
+      return '<article class="g12 prod rv' + (i % 2 ? ' flip' : '') + '" style="--pc:' + pcol(a) + '"><div class="txt"><img class="pico" src="' + esc(url(a.icon)) + '" alt="" width="56" height="56"><span class="num">' + pad(i + 1) + ' · ' + esc(a.kind || '') + '</span><h3 class="h1">' + esc(a.name) + '</h3>' + chip(a) + '<p class="lede">' + esc(a.tagline) + '</p>' +
         '<div class="acts"><a class="btn" href="' + R + esc(a.slug) + '/" data-track="product-' + esc(a.slug) + '">View ' + esc(a.name) + ' ' + ARROW + '</a>' + (a.stage === 'live' && a.playUrl ? '<a class="btn line" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-' + esc(a.slug) + '">Google Play</a>' : '') + '</div></div>' +
-        '<div class="vis" role="group" aria-label="' + esc(a.name) + ' screenshots">' + phones(a, 3) + '</div></article>';
+        '<div class="vis vv' + (i % 3) + '" role="group" aria-label="' + esc(a.name) + ' screenshots">' + phones(a, 3) + '</div></article>';
     };
     return '<section class="cat-sec" id="applications"><div class="cat-title"><h2 class="h2">Applications</h2><span class="muted">' + apps.length + ' in the catalogue</span></div>' + (apps.length ? apps.map(card).join('') : '<div class="empty"><b>No applications yet.</b></div>') + '</section>' +
       '<section class="cat-sec" id="websites"><div class="cat-title"><h2 class="h2">Websites</h2><span class="muted">' + sites.length + ' in the catalogue</span></div>' +
@@ -174,7 +180,66 @@
       '<div class="legend"><span><b>Active</b> verified and available</span><span><b>In development</b> being built or in testing, not yet public</span><span><b>Internal</b> used by Forge Apps, not a product</span></div>';
   };
 
+
+  R_.product = function (el) {
+    var a = bySlug(el.getAttribute('data-slug')); if (!a) return '';
+    var C = a.colors || {}, pc = pcol(a), live = a.stage === 'live';
+    var play = live && a.playUrl;
+    var priceNow = function () { try { var P = window.FORGE_PRICES, z = Intl.DateTimeFormat().resolvedOptions().timeZone, c = P.zones[z], m = P[a.slug]; return (c && m && m[c]) || null; } catch (e) { return null; } };
+    var acts = (play ? '<a class="btn" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-' + esc(a.slug) + '">Get it on Google Play ' + ARROW + '</a>'
+      : '<a class="btn" href="' + R + 'contact/?app=' + esc(a.slug) + '&topic=launch">Notify me at launch ' + ARROW + '</a>') +
+      '<a class="btn line" href="' + R + 'contact/?app=' + esc(a.slug) + '&topic=feedback">Send feedback</a>';
+    var hero = '<section class="g12 pp-hero" aria-labelledby="pp-title"><div class="pp-copy"><nav class="crumbs" aria-label="Breadcrumb"><a href="' + (R || './') + '">Home</a><span>/</span><a href="' + R + 'products/">Products</a><span>/</span><span aria-current="page">' + esc(a.name) + '</span></nav>' +
+      '<div class="pp-id"><img src="' + esc(url(a.icon)) + '" alt="' + esc(a.name) + ' app icon" width="72" height="72"><span>' + esc(a.kind || '') + ' · ' + esc(a.platform || 'Android') + '</span></div>' +
+      '<h1 class="display" id="pp-title">' + esc(a.name) + '</h1>' + chip(a) + '<p class="lede">' + esc(a.tagline) + '</p><div class="acts">' + acts + '</div>' +
+      (a.stageNote ? '<p class="pp-note">' + esc(a.stageNote) + (play ? '' : '. Not yet on Google Play.') + '</p>' : '') + '</div>' +
+      '<div class="pp-art" role="group" aria-label="' + esc(a.name) + ' screenshots">' + phones(a, 3, true) + '</div></section>';
+    var facts = (a.facts || []).length ? '<dl class="pp-facts rv">' + a.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '';
+    var ab = a.about || [], lead = ab[0] || '';
+    var more = ab.slice(1).map(function (t) { var m = /^([^:.]{3,44}):\s+([\s\S]+)$/.exec(t); return '<p>' + (m ? '<b>' + esc(m[1]) + '.</b> ' + esc(m[2]) : esc(t)) + '</p>'; }).join('');
+    var about = lead ? '<section class="s"><div class="g12 pp-about"><h2 class="lead rv">' + esc(lead) + '</h2><div class="more rv">' + more + '</div></div>' +
+      ((a.points || []).length ? '<ol class="pts rv">' + a.points.map(function (p, i) { return '<li><span>' + pad(i + 1) + '</span>' + esc(p) + '</li>'; }).join('') + '</ol>' : '') + '</section>' : '';
+    var shots = (a.screens || []).length ? '<section class="s" id="screens">' + shead('Screens', 'A look *inside.*', '', '<div class="arrows" aria-label="Scroll screenshots"><button type="button" data-dir="-1" aria-label="Previous screens">' + ARROW + '</button><button type="button" data-dir="1" aria-label="Next screens">' + ARROW + '</button></div>') +
+      '<div class="pp-shots rv" tabindex="0" role="region" aria-label="' + esc(a.name) + ' screenshots">' + a.screens.map(function (s, i) { return '<figure><img src="' + esc(url(shot(s))) + '" alt="' + esc(cap(s) || a.name + ' screen ' + (i + 1)) + '" loading="lazy" width="360" height="780">' + (cap(s) ? '<figcaption>' + esc(cap(s)) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>' : '';
+    var PR = a.pricing, pricing = '';
+    if (PR && PR.show !== false) {
+      var li = function (it) { return typeof it === 'string' ? '<li>' + esc(it) + '</li>' : '<li>' + esc(it.text) + (it.note ? ' <em class="fn">' + esc(it.note) + '</em>' : '') + '</li>'; };
+      var fr = PR.free || {}, pro = PR.pro, pp = priceNow();
+      pricing = '<section class="s" id="pricing">' + shead('Pricing', PR.title || 'Pricing', PR.lead || '') + '<div class="price2 rv"><div><p class="pn">' + esc(fr.name || 'Free') + '</p><p class="amt">' + esc(fr.amount || '0') + '</p><ul>' + (fr.items || []).map(li).join('') + '</ul></div>' +
+        (pro ? '<div><p class="pn">' + esc(pro.name || 'Pro') + (pro.badge ? ' <span class="chip"><i></i>' + esc(pro.badge) + '</span>' : '') + '</p><p class="amt">' + (pro.soon ? esc(pro.soonText || 'Coming later') : esc(pp || pro.fallback || 'Pay once')) + (pro.note || (!pro.soon && pp) ? '<small>' + esc(pro.note || '') + (!pro.soon && pp ? ' Price shown for your country, as on Google Play.' : '') + '</small>' : '') + '</p>' +
+          (pro.groups || []).map(function (g) { return (g.title ? '<h4>' + esc(g.title) + '</h4>' : '') + '<ul>' + (g.items || []).map(li).join('') + '</ul>'; }).join('') + '</div>' : '') + '</div></section>';
+    }
+    var vid = (a.videos || [])[0];
+    var video = vid ? '<p class="vid rv"><a class="arrow" href="' + esc(vid.youtube) + '" target="_blank" rel="noopener" data-track="video-' + esc(a.slug) + '">Watch the video on YouTube: ' + esc(vid.title || a.name) + ' ' + ARROW + '</a></p>' : '';
+    var ups = (F.updates || []).filter(function (u) { return u.app === a.slug; }).slice(0, 4);
+    var upd = ups.length ? '<section class="s"><div class="g12 split"><div class="stick rv"><p class="eyebrow">Updates</p><h2 class="h2">Progress on ' + esc(a.name) + '.</h2></div><ol class="list feed rv">' + ups.map(function (u) { return '<li><time>' + esc(u.date) + '</time><div><h3>' + esc(u.title || u.text.split(/[:;]|\.\s/)[0]) + '</h3><p>' + esc(u.text) + '</p></div></li>'; }).join('') + '</ol></div></section>' : '';
+    var rev = play ? '<section class="s" id="reviews">' + shead('Reviews', 'What people say on *Google Play.*', '') + '<div id="pp-rv"></div></section>' : '';
+    var links = '<section class="s"><div class="pp-links rv"><a href="privacy/">Privacy policy<small>What ' + esc(a.name) + ' does with data</small>' + ARROW + '</a><a href="terms/">Terms<small>Using ' + esc(a.name) + '</small>' + ARROW + '</a><a href="delete-account/">Delete your data<small>How to remove your data</small>' + ARROW + '</a><a href="' + R + 'contact/?app=' + esc(a.slug) + '">Contact about ' + esc(a.name) + '<small>' + esc(F.email) + '</small>' + ARROW + '</a></div></section>';
+    if (play) window.setTimeout(function () { loadReviews(a); }, 0);
+    return '<div class="pp" style="--pc:' + pc + '">' + hero + facts + about + shots + pricing + video + upd + rev + links + '</div>';
+  };
+  function loadReviews(a) {
+    var box = $('#pp-rv'); if (!box || !window.fetch) return;
+    var RC = F.reviews || {}, HIDE = RC.hide || [], PIN = RC.pin || [];
+    fetch(R + 'assets/reviews.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
+      var all = ((d && d.apps && d.apps[a.slug] && d.apps[a.slug].reviews) || []).filter(function (r) { return r && r.id && r.stars; });
+      var list = all.filter(function (r) { return r.text && HIDE.indexOf(r.id) === -1; });
+      list.sort(function (x, y) { var px = PIN.indexOf(x.id), py = PIN.indexOf(y.id); if (px !== py) return (px === -1 ? 99 : px) - (py === -1 ? 99 : py); return String(y.date).localeCompare(String(x.date)); });
+      var man = (RC.rating || {})[a.slug], rate = null;
+      if (man && +man.stars > 0) rate = { s: +man.stars, n: +man.count || 0, manual: 1 };
+      else if (all.length) rate = { s: all.reduce(function (t, r) { return t + r.stars; }, 0) / all.length, n: all.length };
+      var st = function (n) { return new Array(Math.round(n) + 1).join('★') + new Array(5 - Math.round(n) + 1).join('☆'); };
+      var sum = rate ? '<div class="rvsum"><b>' + rate.s.toFixed(1) + '</b><span class="muted">' + (rate.n ? rate.n + (rate.manual ? ' ratings' : (rate.n === 1 ? ' review' : ' reviews')) + ' on Google Play' : 'Rating on Google Play') + '</span></div>' : '';
+      box.innerHTML = sum + (list.length ? '<div class="rv3">' + list.slice(0, 3).map(function (r) {
+        return '<article><span class="st" aria-label="' + r.stars + ' out of 5 stars">' + st(r.stars) + '</span><p>' + esc(r.text) + '</p><small>' + esc(r.author || 'A Google Play user') + (r.date ? ' · ' + esc(new Date(r.date).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })) : '') + '</small></article>';
+      }).join('') + '</div>' : '<div class="rvempty"><b class="h3">No reviews yet.</b><p class="body">Tried ' + esc(a.name) + '? A review on Google Play helps other people find it.</p><a class="btn line" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener">Write a review on Google Play</a></div>') +
+        (list.length > 3 ? '<p style="padding:24px var(--g) 0"><a class="arrow" href="' + R + 'reviews/?app=' + esc(a.slug) + '">All ' + list.length + ' reviews ' + ARROW + '</a></p>' : '');
+    });
+  }
+
   $$('[data-fa]').forEach(function (el) { var f = R_[el.getAttribute('data-fa')]; if (f) el.outerHTML = f(el); });
+
+  document.addEventListener('click', function (e) { var b = e.target.closest('.arrows button'); if (!b) return; var sc = $('.pp-shots'); if (sc) sc.scrollBy({ left: +b.getAttribute('data-dir') * sc.clientWidth * .8, behavior: 'smooth' }); });
 
   /* ---------------- gentle reveal on scroll ---------------- */
   var rv = $$('.rv');
