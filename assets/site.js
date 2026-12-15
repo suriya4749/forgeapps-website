@@ -184,7 +184,7 @@
   // ---------- home: top section, from "home.hero" in apps.js ----------
   var H = (F.home && F.home.hero) || null;
   var md = function (t) { return esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, a, h) { return '<a href="' + h + '"' + (/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '') + '>' + a + '</a>'; }); };
-  if (H && $('.hero')) {
+  if (H && $('[data-hero="title"]')) {
     var setT = function (k, v) { var el = $('[data-hero="' + k + '"]'); if (el && v) el.textContent = v; };
     setT('label', H.label); setT('text', H.text); setT('textPhone', H.textPhone || H.text);
     var lab = $('[data-hero="label"]'); if (lab && H.label === '') lab.hidden = true;

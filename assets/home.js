@@ -1,81 +1,119 @@
-/* Home page sections built from apps.js: the on-the-bench column, app rows (desktop), rule book + timeline, and the questions help desk. */
+/* Forge Apps — home page renderers (Phase 2 redesign). Everything is built from assets/apps.js; nothing is hard-coded here.
+   Renders: hero screen showcase (#hs), product catalogue (#products), featured spotlight (#spotlight),
+   per-product privacy links (#v2-pols) and the updates feed (#news-feed).
+   Other home sections are filled by site.js / v3.js: hero text, tester band, reviews strip, numbers, FAQ, section order. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var F = window.FORGE || { apps: [] }, V = F.apps.filter(function (a) { return !a.hidden; });
-  var src = function (p) { return /^(https?:|data:)/.test(p) ? p : p; };
-  var shot = function (s) { return s ? (typeof s === 'string' ? s : s.src) : ''; };
-  var WORD = { live: 'Available', test: 'Beta', build: 'Coming soon', idea: 'Coming soon' };
-  var PCT = { idea: 20, build: 50, test: 75, live: 100 };
-  var ORDER = { live: 0, test: 1, build: 2, idea: 3 };
-  var apps = V;
-  var root = document.documentElement;
-  var go = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var F = window.FORGE || { apps: [] };
+  var V = (F.apps || []).filter(function (a) { return !a.hidden; });
+  var bySlug = function (s) { return V.filter(function (a) { return a.slug === s; })[0]; };
+  var shot = function (s) { return !s ? '' : typeof s === 'string' ? s : s.src; };
+  var cap = function (s) { return !s || typeof s === 'string' ? '' : (s.caption || ''); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STAGE_WORD = { idea: 'Idea', build: 'Being built', test: 'In testing', live: 'On Google Play' };
+  var RANK = { live: 0, test: 1, build: 2, idea: 3 };
+  var featured = V.filter(function (a) { return a.featured; })[0] || V.slice().sort(function (a, b) { return (RANK[a.stage] || 9) - (RANK[b.stage] || 9); })[0];
+  var ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var badge = function (a) { return '<span class="p-st st-' + esc(a.stage) + '"><i aria-hidden="true"></i>' + esc(STAGE_WORD[a.stage] || a.stage) + '</span>'; };
 
-    /* ---- apps B: side-by-side cards; C: spec rows ---- */
-  var wg = $('#work-grid');
-  if (wg) {
-    var rows = document.createElement('div'); rows.className = 'x-rows';
-    rows.innerHTML = apps.map(function (a, i) {
-      var c = a.colors || {};
-      return '<a class="x-row" href="' + esc(a.slug) + '/" style="--a:' + esc(c.bg || '#1E1C19') + '"><span class="x-n">' + ('0' + (i + 1)).slice(-2) + '</span>' +
-        '<div class="x-l"><div class="x-id"><img src="' + esc(a.icon) + '" alt=""><div><b>' + esc(a.name) + '</b><small>' + esc(a.kind || '') + '</small></div></div><p>' + esc(a.tagline) + '</p>' +
-        '<ul>' + (a.points || []).slice(0, 3).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' +
-        '<div class="x-strip">' + (a.screens || []).slice(0, 3).map(function (s) { return '<img src="' + esc(shot(s)) + '" alt="">'; }).join('') + '</div>' +
-        '<div class="x-r"><span class="x-tag ' + a.stage + '">' + esc(WORD[a.stage]) + '</span><span class="x-go">Explore ' + esc(a.name) + go + '</span></div></a>';
+  /* ---------- hero: screen showcase ---------- */
+  var hs = $('#hs');
+  if (hs && V.length) {
+    var items = [], seen = {};
+    var add = function (src, slug, alt) { if (!src || seen[src]) return; var a = bySlug(slug); if (!a) return; seen[src] = 1; items.push({ src: src, a: a, alt: alt || a.name + ' screen' }); };
+    ((F.home && F.home.hero && F.home.hero.screens) || []).forEach(function (x) {
+      x = typeof x === 'string' ? { src: x } : x;
+      var slug = x.app || ((String(x.src).match(/hero\/([a-z0-9-]+?)-/) || [])[1]);
+      add(x.src, slug, x.label ? x.label + ' screen' : '');
+    });
+    if (featured) (featured.screens || []).slice(0, 5).forEach(function (s) { if (items.length < 5) add(shot(s), featured.slug, cap(s) || featured.name + ' screen'); });
+    if (!items.length) V.forEach(function (a) { (a.screens || []).slice(0, 2).forEach(function (s) { add(shot(s), a.slug, cap(s)); }); });
+    if (items.length) {
+      var n = items.length, cur = 0, timer = null, held = false;
+      hs.innerHTML = '<div class="h-phones">' + items.map(function (it, i) {
+        return '<figure class="h-ph" data-i="' + i + '"><div class="h-ph-in"><img src="' + esc(it.src) + '" alt="' + esc(it.alt) + '" width="270" height="480"' + (i < 2 ? '' : ' loading="lazy"') + '></div></figure>';
+      }).join('') + '</div><div class="h-cap"><a class="h-cap-app" href="#"></a>' +
+        (n > 1 ? '<div class="h-dots" role="group" aria-label="Choose screen">' + items.map(function (it, i) { return '<button type="button" data-i="' + i + '" aria-label="Show screen ' + (i + 1) + ' of ' + n + '"></button>'; }).join('') + '</div>' : '') + '</div>';
+      var figs = $$('.h-ph', hs), dots = $$('.h-dots button', hs), capA = $('.h-cap-app', hs);
+      var show = function (i) {
+        cur = (i + n) % n;
+        figs.forEach(function (f, k) {
+          var d = (k - cur + n) % n;
+          f.className = 'h-ph' + (d === 0 ? ' is-cur' : d === 1 ? ' is-next' : (d === n - 1 && n > 2) ? ' is-prev' : '');
+          f.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+        });
+        dots.forEach(function (b, k) { b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+        var a = items[cur].a;
+        capA.href = a.slug + '/'; capA.innerHTML = '<img src="' + esc(a.icon) + '" alt="" width="28" height="28"><span><b>' + esc(a.name) + '</b><small>' + esc(a.kind || '') + ' · ' + esc(STAGE_WORD[a.stage] || '') + '</small></span>' + ARROW;
+      };
+      var stop = function () { clearInterval(timer); timer = null; };
+      var start = function () { if (reduce || n < 2 || timer || held) return; timer = setInterval(function () { show(cur + 1); }, 5000); };
+      hs.addEventListener('click', function (e) {
+        var b = e.target.closest('.h-dots button'), f = e.target.closest('.h-ph');
+        var i = b ? +b.getAttribute('data-i') : f && !f.classList.contains('is-cur') ? +f.getAttribute('data-i') : -1;
+        if (i > -1) { held = true; stop(); show(i); }
+      });
+      hs.addEventListener('mouseenter', stop); hs.addEventListener('mouseleave', start);
+      hs.addEventListener('focusin', stop); hs.addEventListener('focusout', start);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+      show(0); start();
+    } else hs.hidden = true;
+  } else if (hs) hs.hidden = true;
+
+  /* ---------- products ---------- */
+  var grid = $('#products');
+  if (grid && V.length) {
+    var list = V.slice(0, 4).sort(function (a, b) { return (b === featured) - (a === featured) || (RANK[a.stage] || 9) - (RANK[b.stage] || 9); });
+    var ordinary = list.filter(function (a) { return a !== featured; }).length;
+    grid.innerHTML = list.map(function (a) {
+      var isF = a === featured && list.length > 1;
+      var wide = isF || ordinary < 2;
+      var shots = (a.screens || []).slice(0, isF ? 3 : 2);
+      var acts = '<a class="btn btn-dark" href="' + esc(a.slug) + '/" data-track="product-' + esc(a.slug) + '">View product ' + ARROW + '</a>';
+      if (a.stage === 'live' && a.playUrl) acts += '<a class="btn btn-glass" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-' + esc(a.slug) + '">Google Play</a>';
+      else if (a.stage === 'test' && a.testUrl) acts += '<a class="btn btn-glass" href="#early" data-track="join-' + esc(a.slug) + '">Join the test</a>';
+      return '<article class="p-card' + (isF ? ' is-featured' : '') + (wide ? ' is-wide' : '') + '">' +
+        '<div class="p-body"><div class="p-id"><img src="' + esc(a.icon) + '" alt="" width="52" height="52"><div><h3><a href="' + esc(a.slug) + '/">' + esc(a.name) + '</a></h3><span class="p-kind">' + esc(a.kind || 'App') + '</span></div></div>' +
+        '<div class="p-meta">' + badge(a) + (isF ? '<span class="p-feat">Featured</span>' : '') + '</div>' +
+        '<p class="p-tag">' + esc(a.tagline) + '</p>' +
+        ((a.points || []).length ? '<ul class="p-pts">' + a.points.slice(0, 3).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
+        '<div class="p-acts">' + acts + '</div></div>' +
+        (shots.length ? '<a class="p-media" href="' + esc(a.slug) + '/" tabindex="-1" aria-hidden="true">' + shots.map(function (s) { return '<span><img src="' + esc(shot(s)) + '" alt="" width="180" height="320" loading="lazy"></span>'; }).join('') + '</a>' : '') +
+        '</article>';
     }).join('');
-    wg.parentNode.insertBefore(rows, wg.nextSibling);
   }
 
-  /* ---- rules + steps ---- */
-  var rules = $$('#approach .pcard').map(function (c) { return { h: $('h3', c).textContent, p: $('p', c).textContent, i: $('.ico', c).innerHTML }; });
-  var steps = $$('#process .pstep').map(function (c) { return { n: $('.ps-num', c).textContent, h: $('h3', c).textContent, p: $('p', c).textContent, i: $('.ps-ico', c).innerHTML }; });
-  var ap = $('#approach .grid4'), pp = $('#process .psteps');
-  if (ap && pp) {
-    // 2: rule book + timeline
-    var book = document.createElement('div'); book.className = 'x-book';
-    book.innerHTML = '<div class="x-book-h"><span>The rule book</span><span>Forge Apps · every app</span></div><ol>' + rules.map(function (r, i) { return '<li><span class="x-rn">Rule<b>0' + (i + 1) + '</b></span><div><h3>' + esc(r.h) + '</h3><p>' + esc(r.p) + '</p></div></li>'; }).join('') + '</ol>';
-    ap.parentNode.appendChild(book);
-    var tl = document.createElement('ol'); tl.className = 'x-tl';
-    tl.innerHTML = steps.map(function (s) { return '<li><span class="x-dot">' + esc(s.n) + '</span><h3>' + esc(s.h) + '</h3><p>' + esc(s.p) + '</p></li>'; }).join('');
-    pp.parentNode.appendChild(tl);
-    ap.classList.add('x-hide'); pp.classList.add('x-hide');
+  /* ---------- featured spotlight ---------- */
+  var sp = $('#spotlight');
+  if (sp && featured) {
+    var P = (F.home && F.home.pitch && F.home.pitch.app === featured.slug) ? F.home.pitch : {};
+    var facts = (featured.facts || []).slice(0, 4);
+    var shots3 = (featured.screens || []).slice(0, 3);
+    var lede = P.text || (featured.about && featured.about[0]) || featured.tagline;
+    var live = featured.stage === 'live' && featured.playUrl;
+    sp.innerHTML = '<div class="f-copy"><p class="x-k">Featured product</p><h2 class="h2">' + esc(P.title || featured.name + '. ' + featured.tagline) + '</h2>' +
+      '<p class="lead">' + esc(lede) + '</p>' +
+      (facts.length ? '<dl class="f-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+      '<div class="btns">' + (live ? '<a class="btn btn-accent" href="' + esc(featured.playUrl) + '" target="_blank" rel="noopener" data-track="spotlight-play">Get it on Google Play</a>' : '') +
+      '<a class="btn btn-line" href="' + esc(featured.slug) + '/" data-track="spotlight-page">See ' + esc(featured.name) + '</a></div></div>' +
+      (shots3.length ? '<div class="f-art" aria-hidden="false">' + shots3.map(function (s, i) { return '<span class="f-ph f-ph' + (i + 1) + '"><img src="' + esc(shot(s)) + '" alt="' + esc(cap(s) || featured.name + ' screen ' + (i + 1)) + '" width="240" height="427" loading="lazy"></span>'; }).join('') + '</div>' : '');
+    var secF = $('#featured'); if (secF && !(secF.classList.contains('sec-off-d') && secF.classList.contains('sec-off-p'))) secF.hidden = false;
   }
 
-  /* ---- FAQ ---- */
-  var fq = $('#faq');
-  if (fq) {
-    var qs = $$('#faq-list details').map(function (d) { return { q: $('summary', d).textContent, a: $('p', d).innerHTML }; });
-    var desk = document.createElement('div'); desk.className = 'x-desk';
-    desk.innerHTML = '<div class="x-dl"><h2 class="h2">Questions, answered.</h2><label class="search x-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search questions" aria-label="Search questions"></label>' +
-      '<div class="x-chips">' + [['Free?', /free|price|cost/i], ['My data', /data|collect|privacy/i], ['Testing', /tester|test/i], ['Delete data', /delete/i]].map(function (c) { var k = -1; qs.some(function (q, i) { if (c[1].test(q.q)) { k = i; return true; } return false; }); return k < 0 ? '' : '<button type="button" data-q="' + k + '">' + c[0] + '</button>'; }).join('') + '</div>' +
-      '<div class="x-stuck"><b>Still stuck?</b><p>Write to me and I will reply myself.</p><a class="btn btn-accent" href="contact/">Ask a question</a></div></div>' +
-      '<div class="x-dr">' + qs.map(function (q, i) { return '<details' + (i === 0 ? ' open' : '') + ' data-i="' + i + '"><summary>' + esc(q.q) + '</summary><p>' + q.a + '</p></details>'; }).join('') + '</div>';
-    var w = $('.wrap', fq); w.appendChild(desk); w.classList.add('x-has-desk');
-    var inp = $('input', desk);
-    inp.addEventListener('input', function () { var v = inp.value.trim().toLowerCase(); $$('.x-dr details', desk).forEach(function (d) { d.hidden = v && d.textContent.toLowerCase().indexOf(v) === -1; }); });
-    $$('.x-chips button', desk).forEach(function (b) { b.addEventListener('click', function () { var d = $('.x-dr details[data-i="' + b.getAttribute('data-q') + '"]', desk); if (d) { $$('.x-dr details', desk).forEach(function (x) { x.open = false; }); d.open = true; d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }); });
-  }
-
-})();
-
-/* V2 home: privacy links, numbers (only real ones) and the latest updates as cards */
-(function () {
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var F = window.FORGE || { apps: [], updates: [] }, V = F.apps.filter(function (a) { return !a.hidden; });
+  /* ---------- per-product privacy links ---------- */
   var pols = $('#v2-pols');
-  if (pols) pols.insertAdjacentHTML('afterbegin', V.map(function (a) { return '<a href="' + esc(a.slug) + '/privacy/"><img src="' + esc(a.icon) + '" alt="">' + esc(a.name) + ' privacy policy →</a>'; }).join(''));
-  // the numbers are drawn by v3.js (they include the Google Play rating)
-  var ul = $('#updates');
-  if (ul && ul.parentNode) {
-    var by = function (s) { return V.filter(function (a) { return a.slug === s; })[0]; };
+  if (pols) pols.insertAdjacentHTML('afterbegin', V.map(function (a) { return '<a href="' + esc(a.slug) + '/privacy/"><img src="' + esc(a.icon) + '" alt="" width="20" height="20">' + esc(a.name) + ' privacy policy →</a>'; }).join(''));
+
+  /* ---------- updates feed (newest first, as listed in apps.js) ---------- */
+  var feed = $('#news-feed');
+  if (feed) {
     var title = function (u) { if (u.title) return u.title; var m = String(u.text).split(/[:;]|\.\s/)[0]; return m.length > 64 ? m.slice(0, 61) + '…' : m; };
-    var up = (F.updates || []).filter(function (u) { return !u.app || by(u.app); }).slice(0, 3);
-    var box = document.createElement('div'); box.className = 'v2-up';
-    box.innerHTML = up.length ? up.map(function (u) { var a = by(u.app); return '<article class="v2-uc"><div class="v2-uc-h"><span class="mono">' + esc(u.date) + '</span>' + (a ? '<span class="v2-app"><img src="' + esc(a.icon) + '" alt="">' + esc(a.name) + '</span>' : '<span class="v2-app">Studio</span>') + '</div><h3>' + esc(title(u)) + '</h3><p>' + esc(u.text) + '</p><a href="updates/">Read more →</a></article>'; }).join('')
-      : '<div class="v2-empty">Nothing new on the bench yet. Check back soon.</div>';
-    ul.parentNode.replaceChild(box, ul);
+    var ups = (F.updates || []).filter(function (u) { return !u.app || bySlug(u.app); }).slice(0, 4);
+    feed.innerHTML = ups.length ? ups.map(function (u) {
+      var a = bySlug(u.app);
+      return '<li class="n-item"><time class="n-when">' + esc(u.date) + '</time><div class="n-what"><span class="n-app">' + (a ? '<img src="' + esc(a.icon) + '" alt="" width="20" height="20">' + esc(a.name) : 'Forge Apps') + '</span><h3>' + esc(title(u)) + '</h3><p>' + esc(u.text) + '</p></div></li>';
+    }).join('') : '<li class="n-empty">Nothing new yet. Check back soon.</li>';
   }
 })();

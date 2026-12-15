@@ -612,16 +612,16 @@ window.FORGE = {
   ],
   "home": {
     "hero": {
-      "label": "Independent app studio · Made in India",
-      "title": "Useful apps,\nhammered into *shape.*",
-      "text": "We build thoughtful Android applications that solve everyday problems. Simple experiences, transparent pricing and privacy built into the foundation.",
-      "textPhone": "Thoughtful Android apps for everyday problems. Simple, fairly priced and private by design.",
+      "label": "Independent product studio · Made in India",
+      "title": "Useful products.\nThoughtfully *built.*",
+      "text": "Forge Apps is an independent digital product studio. We design and build useful Android products with purpose, transparent pricing and privacy built into the foundation.",
+      "textPhone": "Useful Android products, designed with purpose and built with care. Fairly priced and private by design.",
       "btn1": {
-        "text": "Explore our apps",
+        "text": "Explore products",
         "href": "#work"
       },
       "btn2": {
-        "text": "Meet Forge Apps",
+        "text": "Meet the studio",
         "href": "about/"
       },
       "screens": [
@@ -668,17 +668,12 @@ window.FORGE = {
     },
     "sections": [
       {
-        "id": "featured",
-        "desktop": true,
-        "phone": true
-      },
-      {
         "id": "work",
         "desktop": true,
         "phone": true
       },
       {
-        "id": "reviews",
+        "id": "featured",
         "desktop": true,
         "phone": true
       },
@@ -693,7 +688,17 @@ window.FORGE = {
         "phone": true
       },
       {
+        "id": "reviews",
+        "desktop": true,
+        "phone": true
+      },
+      {
         "id": "stats",
+        "desktop": true,
+        "phone": true
+      },
+      {
+        "id": "news",
         "desktop": true,
         "phone": true
       },
@@ -704,11 +709,6 @@ window.FORGE = {
       },
       {
         "id": "early",
-        "desktop": true,
-        "phone": true
-      },
-      {
-        "id": "news",
         "desktop": true,
         "phone": true
       },
