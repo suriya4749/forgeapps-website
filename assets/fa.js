@@ -50,32 +50,68 @@
   var isCur = function (it) { var h = it.href.replace(/#.*/, ''); return (h === '' && PAGE === 'home') || (h && PAGE === h.replace(/\/$/, '').split('/')[0]); };
   var mount = $('#fa-nav');
   if (mount) {
-    var links = navItems.map(function (it) {
-      var kids = (it.children || []).map(function (c) { return '<a href="' + R + esc(c.href) + '"><b>' + esc(c.label) + '</b><small>' + esc(c.note || '') + '</small></a>'; }).join('');
-      return '<li><a class="l" href="' + R + esc(it.href) + '"' + (isCur(it) ? ' aria-current="page"' : '') + '>' + esc(it.label) + '</a>' + (kids ? '<div class="sub">' + kids + '</div>' : '') + '</li>';
+    var CHEV = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg>';
+    var inSection = function (it) { var h = it.href.replace(/#.*/, ''); return h && (PAGE === h.replace(/\/$/, '').split('/')[0] || (it.children || []).some(function (c) { return PAGE === c.href.replace(/#.*/, '').replace(/\/$/, '').split('/')[0]; })); };
+    var links = navItems.map(function (it, i) {
+      var kids = it.children || [];
+      if (!kids.length) return '<li><a class="l" href="' + R + esc(it.href) + '"' + (isCur(it) ? ' aria-current="page"' : '') + '>' + esc(it.label) + '</a></li>';
+      var id = 'sub-' + i;
+      return '<li class="has-sub"><button class="l' + (inSection(it) ? ' is-cur' : '') + '" type="button" aria-expanded="false" aria-controls="' + id + '" aria-haspopup="true">' + esc(it.label) + CHEV + '</button>' +
+        '<div class="sub" id="' + id + '"><a href="' + R + esc(it.href) + '"><b>All ' + esc(it.label.toLowerCase()) + '</b><small>The full catalogue</small></a>' +
+        kids.map(function (c) { return '<a href="' + R + esc(c.href) + '"><b>' + esc(c.label) + '</b><small>' + esc(c.note || '') + '</small></a>'; }).join('') + '</div></li>';
+    }).join('');
+    var ctaHtml = '<a class="btn sm" href="' + R + esc(cta.href) + '" data-track="nav-cta"><span class="t-lg">' + esc(cta.label) + '</span><span class="t-sm">Explore</span> ' + ARROW + '</a>';
+    var mItems = navItems.map(function (it) {
+      var kids = it.children || [];
+      if (!kids.length) return '<li><a class="m" href="' + R + esc(it.href) + '"' + (isCur(it) ? ' aria-current="page"' : '') + '>' + esc(it.label) + '</a></li>';
+      return '<li><p class="grp">' + esc(it.label) + '</p><div class="kids">' + kids.map(function (c) { return '<a class="m" href="' + R + esc(c.href) + '"><span>' + esc(c.label) + '<small>' + esc(c.note || '') + '</small></span>' + ARROW + '</a>'; }).join('') + '</div></li>';
     }).join('');
     mount.outerHTML = '<a class="skip" href="#main">Skip to content</a><header class="nav"><a class="brand" href="' + (R || './') + '" aria-label="Forge Apps home">' + LOGO + '<span>Forge Apps</span></a>' +
       '<nav aria-label="Main"><ul class="nav-links">' + links + '</ul></nav>' +
-      '<div class="nav-cta"><a class="btn sm" href="' + R + esc(cta.href) + '" data-track="nav-cta">' + esc(cta.label) + ' ' + ARROW + '</a>' +
-      '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><i aria-hidden="true"></i>Menu</button></div></header>' +
-      '<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true"><div class="dim"></div><div class="panel"><div class="top"><span class="brand">' + LOGO + '<span>Forge Apps</span></span><button class="menu-btn" type="button" data-close>Close</button></div>' +
-      '<ol>' + navItems.map(function (it) {
-        return '<li><a class="big" href="' + R + esc(it.href) + '"' + (isCur(it) ? ' aria-current="page"' : '') + '>' + esc(it.label) + '</a>' + ((it.children || []).length ? '<div class="kids">' + it.children.map(function (c) { return '<a href="' + R + esc(c.href) + '">' + esc(c.label) + '</a>'; }).join('') + '</div>' : '') + '</li>';
-      }).join('') + '</ol>' +
-      '<div class="sfoot"><a class="btn" href="' + R + esc(cta.href) + '">' + esc(cta.label) + ' ' + ARROW + '</a><a class="arrow" href="mailto:' + esc(F.email) + '" style="align-self:flex-start">' + esc(F.email) + '</a></div></div></div>';
-    var sheet = $('#sheet'), openBtn = $('.nav .menu-btn'), last = null;
-    var setOpen = function (o) {
-      sheet.classList.toggle('open', o); sheet.setAttribute('aria-hidden', String(!o)); openBtn.setAttribute('aria-expanded', String(o));
-      document.documentElement.style.overflow = o ? 'hidden' : '';
-      if (o) { last = document.activeElement; var f = $('[data-close]', sheet); f && f.focus(); } else if (last) last.focus();
-    };
-    openBtn.addEventListener('click', function () { setOpen(true); });
-    sheet.addEventListener('click', function (e) { if (e.target.classList.contains('dim') || e.target.closest('[data-close]') || e.target.closest('a')) setOpen(false); });
-    document.addEventListener('keydown', function (e) {
-      if (!sheet.classList.contains('open')) return;
-      if (e.key === 'Escape') setOpen(false);
-      if (e.key === 'Tab') { var f = $$('a,button', $('.panel', sheet)); var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      '<div class="nav-cta">' + ctaHtml + '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">' +
+      '<svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>' +
+      '<svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header>' +
+      '<div class="mnav" id="mnav"><div class="dim"></div><nav class="panel" aria-label="Mobile"><ul>' + mItems + '</ul><a class="btn mcta" href="' + R + esc(cta.href) + '" data-track="nav-cta-mobile">' + esc(cta.label) + ' ' + ARROW + '</a></nav></div>';
+
+    /* desktop dropdowns: hover + click + keyboard */
+    var hoverOK = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches, timer;
+    var subs = $$('.has-sub');
+    var setSub = function (li, o) { li.classList.toggle('open', o); $('.l', li).setAttribute('aria-expanded', String(o)); };
+    var closeSubs = function (except) { subs.forEach(function (li) { if (li !== except) setSub(li, false); }); };
+    subs.forEach(function (li) {
+      var btn = $('.l', li), items = $$('.sub a', li);
+      btn.addEventListener('click', function () { clearTimeout(timer); var o = !li.classList.contains('open'); closeSubs(li); setSub(li, o); });
+      btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); closeSubs(li); setSub(li, true); items[0].focus(); } });
+      if (hoverOK) {
+        li.addEventListener('mouseenter', function () { clearTimeout(timer); closeSubs(li); setSub(li, true); });
+        li.addEventListener('mouseleave', function () { timer = setTimeout(function () { setSub(li, false); }, 140); });
+      }
+      li.addEventListener('keydown', function (e) {
+        var k = e.key, i = items.indexOf(document.activeElement);
+        if (k === 'Escape' && li.classList.contains('open')) { e.preventDefault(); setSub(li, false); btn.focus(); }
+        else if (k === 'ArrowDown' && i > -1) { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+        else if (k === 'ArrowUp' && i > -1) { e.preventDefault(); (i === 0 ? btn : items[i - 1]).focus(); }
+      });
+      li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) setSub(li, false); });
+      $('.sub', li).addEventListener('click', function (e) { if (e.target.closest('a')) setSub(li, false); });
     });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.has-sub')) closeSubs(); });
+
+    /* mobile panel */
+    var mnav = $('#mnav'), mbtn = $('.menu-btn'), mq = window.matchMedia('(max-width:960px)');
+    var setM = function (o) {
+      mnav.classList.toggle('open', o); mbtn.setAttribute('aria-expanded', String(o)); mbtn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+      document.documentElement.style.overflow = o ? 'hidden' : '';
+      if (o) closeSubs();
+    };
+    mbtn.addEventListener('click', function () { setM(!mnav.classList.contains('open')); });
+    mnav.addEventListener('click', function (e) { if (e.target.classList.contains('dim') || e.target.closest('a')) setM(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mnav.classList.contains('open')) { setM(false); mbtn.focus(); } });
+    var leave = function () { if (!mq.matches) setM(false); };
+    mq.addEventListener ? mq.addEventListener('change', leave) : mq.addListener(leave);
+    $$('a', mnav).forEach(function (a) { a.tabIndex = 0; });
+    mnav.setAttribute('inert', ''); // inert while closed, so hidden links never take focus
+    new MutationObserver(function () { mnav.classList.contains('open') ? mnav.removeAttribute('inert') : mnav.setAttribute('inert', ''); }).observe(mnav, { attributes: true, attributeFilter: ['class'] });
   }
   var fm = $('#fa-foot');
   if (fm) {
