@@ -54,9 +54,9 @@
     var inSection = function (it) { var h = it.href.replace(/#.*/, ''); return h && (PAGE === h.replace(/\/$/, '').split('/')[0] || (it.children || []).some(function (c) { return PAGE === c.href.replace(/#.*/, '').replace(/\/$/, '').split('/')[0]; })); };
     var links = navItems.map(function (it, i) {
       var kids = it.children || [];
-      if (!kids.length) return '<li><a class="l" href="' + R + esc(it.href) + '"' + (isCur(it) ? ' aria-current="page"' : '') + '>' + esc(it.label) + '</a></li>';
+      if (!kids.length) return '<li><a class="l" href="' + R + esc(it.href) + '"' + (isCur(it) ? ' aria-current="page"' : '') + '><span class="lt">' + esc(it.label) + '</span></a></li>';
       var id = 'sub-' + i;
-      return '<li class="has-sub"><button class="l' + (inSection(it) ? ' is-cur' : '') + '" type="button" aria-expanded="false" aria-controls="' + id + '" aria-haspopup="true">' + esc(it.label) + CHEV + '</button>' +
+      return '<li class="has-sub"><button class="l' + (inSection(it) ? ' is-cur' : '') + '" type="button" aria-expanded="false" aria-controls="' + id + '" aria-haspopup="true"><span class="lt">' + esc(it.label) + '</span>' + CHEV + '</button>' +
         '<div class="sub" id="' + id + '"><a href="' + R + esc(it.href) + '"><b>All ' + esc(it.label.toLowerCase()) + '</b><small>The full catalogue</small></a>' +
         kids.map(function (c) { return '<a href="' + R + esc(c.href) + '"><b>' + esc(c.label) + '</b><small>' + esc(c.note || '') + '</small></a>'; }).join('') + '</div></li>';
     }).join('');
