@@ -76,7 +76,8 @@ ul,ol{list-style:none}
 /* ---------- navigation (full width, sticky) ---------- */
 .nav{position:sticky;top:0;z-index:100;height:var(--nav-h);background:#fff;border-bottom:1px solid var(--fa-line);display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:var(--g)}
 .brand{display:flex;align-items:center;gap:12px;font-family:var(--fa-head);font-weight:600;font-size:21px;letter-spacing:-.02em;white-space:nowrap}
-.brand svg{width:34px;height:34px;flex:none}
+.brand svg{width:38px;height:auto;flex:none}
+.brand .wm i{font-style:normal;color:#FF6A2B}
 .nav-links{display:flex;align-items:center;gap:clamp(6px,1.6vw,30px);height:var(--nav-h)}
 .nav-links>li{position:relative;height:100%;display:flex;align-items:center}
 .nav-links .l{display:flex;align-items:center;gap:7px;height:100%;padding:0 4px;border:0;background:none;font:inherit;font-size:15px;font-weight:500;color:var(--fa-ink-2);position:relative;white-space:nowrap;transition:color .2s}

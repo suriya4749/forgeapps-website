@@ -39,7 +39,7 @@
   };
 
   /* ---------------- shell ---------------- */
-  var LOGO = '<svg viewBox="10 22 80 72" aria-hidden="true"><g transform="translate(0,3)"><path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="#14161B"/><rect x="40" y="36" width="20" height="20" rx="5" fill="#FF6B35"/><g transform="translate(50,29.5) rotate(-25 0 6)" fill="#14161B"><rect x="5" y="-6" width="31" height="5" rx="2.5"/><rect x="-6" y="-12" width="12" height="18" rx="2"/></g></g></svg>';
+  var LOGO = '<svg viewBox="12 12 76 82" aria-hidden="true"><g transform="translate(0,3)"><path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="#111318"/><rect x="40" y="36" width="20" height="20" rx="5" fill="#FF6A2B"/><g fill="#111318"><rect x="43.5" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="43.5" y="47" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="49" width="5.5" height="1.6" rx="0.8"/><rect x="52.95" y="47.05" width="1.6" height="5.5" rx="0.8"/></g><g transform="translate(50,29.5) rotate(-25 0 6)" fill="#111318"><rect x="5" y="-6" width="31" height="5" rx="2.5"/><rect x="-6" y="-12" width="12" height="18" rx="2"/></g><path d="M35 44 L27 40 M34 52 L25 52 M65 46 L73 43 M66 53 L75 53" stroke="#FF6A2B" stroke-width="3" stroke-linecap="round" fill="none"/></g></svg>';
   var SOC = {
     instagram: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
     youtube: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg>',
@@ -66,7 +66,7 @@
       if (!kids.length) return '<li><a class="m" href="' + R + esc(it.href) + '"' + (isCur(it) ? ' aria-current="page"' : '') + '>' + esc(it.label) + '</a></li>';
       return '<li><p class="grp">' + esc(it.label) + '</p><div class="kids">' + kids.map(function (c) { return '<a class="m" href="' + R + esc(c.href) + '"><span>' + esc(c.label) + '<small>' + esc(c.note || '') + '</small></span>' + ARROW + '</a>'; }).join('') + '</div></li>';
     }).join('');
-    mount.outerHTML = '<a class="skip" href="#main">Skip to content</a><header class="nav"><a class="brand" href="' + (R || './') + '" aria-label="Forge Apps home">' + LOGO + '<span>Forge Apps</span></a>' +
+    mount.outerHTML = '<a class="skip" href="#main">Skip to content</a><header class="nav"><a class="brand" href="' + (R || './') + '" aria-label="Forge Apps home">' + LOGO + '<span class="wm"><i>Forge</i> Apps</span></a>' +
       '<nav aria-label="Main"><ul class="nav-links">' + links + '</ul></nav>' +
       '<div class="nav-cta">' + ctaHtml + '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">' +
       '<svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>' +
@@ -116,7 +116,7 @@
   var fm = $('#fa-foot');
   if (fm) {
     var soc = ['instagram', 'youtube', 'facebook'].filter(function (k) { return F[k]; }).map(function (k) { return '<a href="' + esc(F[k]) + '" target="_blank" rel="noopener" aria-label="Forge Apps on ' + k.charAt(0).toUpperCase() + k.slice(1) + '">' + SOC[k] + '</a>'; }).join('');
-    fm.outerHTML = '<footer class="foot"><div class="foot-top"><div class="foot-brand"><a class="brand" href="' + (R || './') + '">' + LOGO + '<span>Forge Apps</span></a>' +
+    fm.outerHTML = '<footer class="foot"><div class="foot-top"><div class="foot-brand"><a class="brand" href="' + (R || './') + '">' + LOGO + '<span class="wm"><i>Forge</i> Apps</span></a>' +
       '<p>An independent product studio building digital products on a shared engineering foundation. Made in India.</p><div class="socials">' + soc + '</div></div>' +
       '<div class="foot-col c1"><h4>Explore</h4>' + navItems.map(function (it) { return '<a href="' + R + esc(it.href) + '">' + esc(it.label) + '</a>'; }).join('') + '</div>' +
       '<div class="foot-col c2"><h4>Products</h4>' + apps.concat(sites).map(function (a) { return '<a href="' + R + esc(a.slug) + '/">' + esc(a.name) + '</a>'; }).join('') + '<a href="' + R + 'products/">All products</a></div>' +
