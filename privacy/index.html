@@ -10,78 +10,77 @@
 <meta property="og:image" content="https://forgeapps.in/assets/og-image.png">
 <meta property="og:url" content="https://forgeapps.in/privacy/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F8FAFC">
 <link rel="canonical" href="https://forgeapps.in/privacy/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Archivo:wdth,wght@62..125,600..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/frost.css">
-<link rel="stylesheet" href="../assets/workshop.css">
-<link rel="stylesheet" href="../assets/v3.css">
-<link rel="stylesheet" href="../assets/look.css">
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/design-system.css">
+<link rel="stylesheet" href="../assets/pages.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="topbar"><div class="wrap"><header class="bar card">
-<a class="brand" href="../" aria-label="Forge Apps home"><svg width="32" height="32" viewBox="10 22 80 72" aria-hidden="true"><g transform="translate(0,3)"><path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="#111318"/><rect x="40" y="36" width="20" height="20" rx="5" fill="#FF6A2B"/><g fill="#FFFFFF"><rect x="43.5" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="43.5" y="47" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="49" width="5.5" height="1.6" rx=".8"/><rect x="52.95" y="47.05" width="1.6" height="5.5" rx=".8"/></g><g transform="translate(50,29.5) rotate(-25 0 6)" fill="#111318"><rect x="5" y="-6" width="31" height="5" rx="2.5"/><rect x="-6" y="-12" width="12" height="18" rx="2"/></g></g></svg><span><b>Forge</b> Apps</span></a>
-<nav class="navlinks" aria-label="Main"><a href="../">Home</a><a href="../ecosystem/">Ecosystem</a><a href="../products/">Products</a><a href="../about/">About</a><a href="../updates/">Updates</a><a href="../contact/">Contact</a><a class="btn btn-dark cta-nav" href="../products/" data-track="nav-explore">Explore products</a></nav>
-<button class="menubtn" type="button" aria-label="Open menu" aria-expanded="false"></button>
-</header></div></div>
-<main id="main"><div class="wrap">
-<section class="page-head" style="gap:18px">
-<nav class="crumbs in d1" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><span aria-current="page">Website privacy</span></nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="site-header-host"></div>
 
-<h1 class="in d2" style="font-size:clamp(40px,6vw,80px)">Website privacy</h1>
-<p class="lead in d3">How forgeapps.in handles your data. Each app has its own privacy policy on its page.</p>
-<p class="updated in d3">Last updated: November 2026</p>
-</section>
-<div class="legal-wrap">
-<nav class="toc card" id="toc" aria-label="On this page"></nav>
-<article class="legal in d4">
-<h2>The short version</h2>
-<p>This website uses no cookies and no ads. It counts visits anonymously so we can see what is useful, and if you write to us through the contact form, your message is emailed to us so we can reply. That's all.</p>
+<main id="main">
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../">Home</a><span class="sep">/</span><span aria-current="page">Website privacy</span>
+      </nav>
+      <div class="page-header-grid">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Legal</span>
+          <h1 class="page-title">Website privacy</h1>
+          <p class="page-lead">How forgeapps.in handles your data. Each app has its own privacy policy on its page.</p>
+        </div>
+        <div class="page-meta-note">Last updated: November 2026</div>
+      </div>
+    </div>
+  </section>
 
-<h2>Visit statistics</h2>
-<p>We use <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, a privacy-friendly analytics tool, and may also use Cloudflare Web Analytics. They record things like:</p>
-<ul>
-<li>which pages are viewed and which buttons are pressed (for example "Open on Google Play" or "Send feedback")</li>
-<li>the site that linked you here, your country, and your device and browser type</li>
-</ul>
-<p>They don't use cookies, don't store your IP address, and don't build a profile of you or follow you to other sites. The numbers are only seen in aggregate.</p>
+  <section class="page-section canvas">
+    <div class="container legal-layout">
+      <nav class="legal-toc" id="toc" aria-label="On this page"></nav>
+      <article class="legal-article">
+        <h2>The short version</h2>
+        <p>This website uses no cookies and no ads. It counts visits anonymously so we can see what is useful, and if you write to us through the contact form, your message is emailed to us so we can reply. That's all.</p>
 
-<h2>The contact form</h2>
-<p>When you send a message, the form sends your name (if given), email, the app and topic you chose, your message, the page you were on and your browser type to <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a>, which emails it to <a data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a>. We use it only to reply to you, or to tell you when an app launches if you asked for that. We never sell it or add you to a mailing list. Web3Forms keeps a copy for a limited time under its own privacy policy.</p>
+        <h2>Visit statistics</h2>
+        <p>We use <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, a privacy-friendly analytics tool, and may also use Cloudflare Web Analytics. They record things like:</p>
+        <ul>
+          <li>which pages are viewed and which buttons are pressed (for example "Open on Google Play" or "Send feedback")</li>
+          <li>the site that linked you here, your country, and your device and browser type</li>
+        </ul>
+        <p>They don't use cookies, don't store your IP address, and don't build a profile of you or follow you to other sites. The numbers are only seen in aggregate.</p>
 
-<h2>Videos and fonts</h2>
-<p>YouTube videos load from youtube-nocookie.com, and only after you press play. Fonts load from Google Fonts, which sees your browser's request like any website you visit.</p>
+        <h2>The contact form</h2>
+        <p>When you send a message, the form sends your name (if given), email, the app and topic you chose, your message, the page you were on and your browser type to <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a>, which emails it to <a data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a>. We use it only to reply to you, or to tell you when an app launches if you asked for that. We never sell it or add you to a mailing list. Web3Forms keeps a copy for a limited time under its own privacy policy.</p>
 
-<h2>Your choices</h2>
-<p>To have a message you sent deleted, or for any question about this page, email <a data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a>.</p>
+        <h2>Videos and fonts</h2>
+        <p>YouTube videos load from youtube-nocookie.com, and only after you press play. Fonts load from Google Fonts, which sees your browser's request like any website you visit.</p>
 
-<h2>The apps</h2>
-<p>Each app has its own privacy policy, terms and data-deletion steps. You'll find them on the app's page under Support.</p>
-<div class="legal-help"><span>Questions about this page?</span><a class="btn btn-dark" data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a></div>
-</article>
-</div>
-</div></main>
-<div class="wrap"><footer class="foot">
-<div class="foot-top">
-<div class="foot-brand"><a class="brand" href="../" aria-label="Forge Apps home"><svg width="38" height="38" viewBox="10 22 80 72" aria-hidden="true"><g transform="translate(0,3)"><path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="#111318"/><rect x="40" y="36" width="20" height="20" rx="5" fill="#FF6A2B"/><g fill="#FFFFFF"><rect x="43.5" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="43.5" y="47" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="49" width="5.5" height="1.6" rx=".8"/><rect x="52.95" y="47.05" width="1.6" height="5.5" rx=".8"/></g><g transform="translate(50,29.5) rotate(-25 0 6)" fill="#111318"><rect x="5" y="-6" width="31" height="5" rx="2.5"/><rect x="-6" y="-12" width="12" height="18" rx="2"/></g></g></svg><span><b>Forge</b> Apps</span></a><p>Independent digital products, powered by shared engineering foundations. Made in India.</p><div class="socials" data-socials></div></div>
-<div class="foot-col"><h3>Products</h3><div class="foot-col" data-foot-apps><a href="../wealthon/">WealthOn</a><a href="../products/">All products</a></div></div>
-<div class="foot-col"><h3>Studio</h3><a href="../ecosystem/">Ecosystem</a><a href="../about/">About</a><a href="../updates/">Updates</a><a href="../reviews/">Reviews</a><a href="../#how">How we build</a><a href="../#faq">FAQ</a><a href="../contact/">Contact</a></div>
-<div class="foot-col"><h3>Help</h3><a href="../contact/">Send feedback</a><a href="../contact/?topic=bug">Report a bug</a><a href="../contact/?topic=idea">Suggest an idea</a></div>
-<div class="foot-col"><h3>Legal</h3><div class="foot-col" data-foot-legal><a href="../privacy/">Website privacy</a></div></div>
-</div>
-<div class="foot-bottom"><span>© <span data-year>2026</span> Forge Apps · Made in India, for users everywhere</span><a data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a></div>
-</footer></div>
+        <h2>Your choices</h2>
+        <p>To have a message you sent deleted, or for any question about this page, email <a data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a>.</p>
+
+        <h2>The apps</h2>
+        <p>Each app has its own privacy policy, terms and data-deletion steps. You'll find them on the app's page under Support.</p>
+        <div class="legal-help">
+          <span>Questions about this page?</span>
+          <a class="btn btn-primary btn-sm" data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer-host"></div>
 <script src="../assets/apps.js"></script>
-<script src="../assets/consent.js"></script>
-<script src="../assets/site.js"></script>
-<script src="../assets/v3.js"></script>
+<script src="../assets/public.js"></script>
 </body>
 </html>

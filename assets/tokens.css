@@ -1,0 +1,86 @@
+/* ==========================================================================
+   FORGE APPS — DESIGN SYSTEM TOKENS
+   Single source of truth for brand colours, typography, spacing, and layout.
+   ========================================================================== */
+
+:root {
+  /* Primary brand colours */
+  --color-navy: #101828;
+  --color-navy-elevated: #1D2939;
+  --color-navy-border: #283548;
+  --color-blue: #2563EB;
+  --color-blue-hover: #1D4ED8;
+  --color-blue-tint: rgba(37, 99, 235, 0.08);
+  --color-orange: #F97316;
+  --color-orange-tint: rgba(249, 115, 22, 0.1);
+
+  /* Neutral colours */
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+  --color-ink: #101828;
+  --color-slate: #475569;
+  --color-muted: #64748B;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  /* Supporting semantic colours */
+  --color-success: #16A34A;
+  --color-success-bg: #F0FDF4;
+  --color-success-border: #BBF7D0;
+  --color-warning: #D97706;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: #FDE68A;
+  --color-error: #DC2626;
+  --color-error-bg: #FEF2F2;
+  --color-error-border: #FECACA;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale */
+  --text-hero: clamp(2.375rem, 4.1vw, 3.75rem);      /* 38px -> 60px */
+  --text-h2: clamp(1.875rem, 2.5vw, 2.375rem);       /* 30px -> 38px */
+  --text-h3: clamp(1.25rem, 1.5vw, 1.5rem);          /* 20px -> 24px */
+  --text-body-lg: clamp(1rem, 1.15vw, 1.125rem);     /* 16px -> 18px */
+  --text-body: 1rem;                                 /* 16px */
+  --text-support: 0.875rem;                          /* 14px */
+  --text-nav: 0.875rem;                              /* 14px */
+  --text-meta: 0.75rem;                              /* 12px */
+
+  /* Layout & spatial grid */
+  --container-max: 1440px;
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --container-width: min(calc(100vw - (var(--gutter) * 2)), var(--container-max));
+  --nav-height: 68px;
+
+  /* Spacing rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --section-py: clamp(56px, 7vw, 104px);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Shadows (restrained, crisp depth) */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.05), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 12px 32px -8px rgba(16, 24, 40, 0.1), 0 2px 6px rgba(16, 24, 40, 0.04);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+}

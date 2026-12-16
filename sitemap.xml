@@ -2,7 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://forgeapps.in/</loc></url>
   <url><loc>https://forgeapps.in/apps/</loc></url>
+  <url><loc>https://forgeapps.in/ecosystem/</loc></url>
   <url><loc>https://forgeapps.in/about/</loc></url>
+  <url><loc>https://forgeapps.in/insights/</loc></url>
   <url><loc>https://forgeapps.in/updates/</loc></url>
   <url><loc>https://forgeapps.in/reviews/</loc></url>
   <url><loc>https://forgeapps.in/contact/</loc></url>
@@ -15,6 +17,4 @@
   <url><loc>https://forgeapps.in/wealthon/privacy/</loc></url>
   <url><loc>https://forgeapps.in/wealthon/terms/</loc></url>
   <url><loc>https://forgeapps.in/wealthon/delete-account/</loc></url>
-  <url><loc>https://forgeapps.in/ecosystem/</loc></url>
-  <url><loc>https://forgeapps.in/products/</loc></url>
 </urlset>
