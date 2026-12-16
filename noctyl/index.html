@@ -10,89 +10,127 @@
 <meta property="og:image" content="https://forgeapps.in/assets/og-image.png">
 <meta property="og:url" content="https://forgeapps.in/noctyl/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#101828">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../assets/favicon.png" type="image/svg+xml">
+<link rel="canonical" href="https://forgeapps.in/noctyl/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Archivo:wdth,wght@62..125,600..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/frost.css">
-<link rel="stylesheet" href="../assets/workshop.css">
-<link rel="stylesheet" href="../assets/v3.css">
-<link rel="stylesheet" href="../assets/look.css">
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/design-system.css">
+<link rel="stylesheet" href="../assets/pages.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="topbar"><div class="wrap"><header class="bar card">
-<a class="brand" href="../" aria-label="Forge Apps home"><svg width="32" height="32" viewBox="10 22 80 72" aria-hidden="true"><g transform="translate(0,3)"><path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="#111318"/><rect x="40" y="36" width="20" height="20" rx="5" fill="#FF6A2B"/><g fill="#FFFFFF"><rect x="43.5" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="43.5" y="47" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="49" width="5.5" height="1.6" rx=".8"/><rect x="52.95" y="47.05" width="1.6" height="5.5" rx=".8"/></g><g transform="translate(50,29.5) rotate(-25 0 6)" fill="#111318"><rect x="5" y="-6" width="31" height="5" rx="2.5"/><rect x="-6" y="-12" width="12" height="18" rx="2"/></g></g></svg><span><b>Forge</b> Apps</span></a>
-<nav class="navlinks" aria-label="Main"><a href="../">Home</a><a href="../ecosystem/">Ecosystem</a><a href="../products/">Products</a><a href="../about/">About</a><a href="../updates/">Updates</a><a href="../contact/">Contact</a><a class="btn btn-dark cta-nav" href="../products/" data-track="nav-explore">Explore products</a></nav>
-<button class="menubtn" type="button" aria-label="Open menu" aria-expanded="false"></button>
-</header></div></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="site-header-host"></div>
+
 <main id="main">
-<div class="wrap">
-<nav class="crumbs in d1" style="padding-top:34px" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><a href="../apps/">Apps</a><span>/</span><span aria-current="page">Noctyl</span></nav>
-<section class="app-hero" aria-labelledby="app-title" data-zoom>
-<span class="glow a" aria-hidden="true"></span><span class="glow b" aria-hidden="true"></span>
-<div class="ah-grid">
-<div class="ah-copy">
-<div class="ah-id in d1"><img src="icon.png" alt="Noctyl app icon" width="76" height="76"><span class="on-dark"><span class="live-dot"></span><span data-stage-word>In testing</span></span></div>
-<h1 id="app-title" class="in d2">Noctyl</h1>
-<p class="tag in d3">Dark, minimal icons and useful home-screen widgets.</p>
-<div class="btns in d4"><a class="btn btn-white" data-play aria-disabled="true"><span>Coming soon to Google Play</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" data-notify href="../contact/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Tell me at launch</a></div>
-<p class="play-note in d5" data-play-note hidden></p>
-</div>
-<div class="ah-shots in d3"><div id="ah-shots" data-parallax="0.05" style="display:flex;justify-content:center;align-items:flex-end;width:100%"></div></div>
-</div>
-<dl class="facts" id="app-facts"></dl>
-</section>
-</div>
+  <section class="product-hero" aria-labelledby="app-title">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../">Home</a><span class="sep">/</span><a href="../apps/">Products</a><span class="sep">/</span><span aria-current="page">Noctyl</span>
+      </nav>
+      <div class="product-hero-grid">
+        <div class="product-hero-copy">
+          <div class="product-hero-id">
+            <img src="icon.png" alt="Noctyl app icon" width="64" height="64">
+            <div>
+              <span class="product-hero-kind">Icons &amp; widgets · Android</span>
+              <div style="margin-top:6px"><span class="status-badge" data-stage="build"><span data-stage-word>In development</span></span></div>
+            </div>
+          </div>
+          <h1 class="product-hero-title" id="app-title">Noctyl</h1>
+          <p class="product-hero-tag">Dark, minimal icons and useful home-screen widgets.</p>
+          <div class="product-hero-actions">
+            <a class="btn btn-primary" data-play aria-disabled="true"><span>Coming soon to Google Play</span></a>
+            <a class="btn btn-dark-ghost" data-notify href="../contact/?app=noctyl&topic=launch">Request launch note</a>
+          </div>
+          <p class="product-hero-note" data-play-note hidden></p>
+        </div>
 
-<section class="sec" id="screens" data-needs="screens" hidden aria-labelledby="screens-title"><div class="wrap">
-<div class="shots-head" data-reveal><div><h2 class="h2" id="screens-title">Take a look inside.</h2></div><div class="arrows"><button type="button" class="card press" data-shots-dir="-1" aria-label="Previous screens" style="transform:scaleX(-1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="card press" data-shots-dir="1" aria-label="Next screens"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
-<div class="strip" id="app-screens" data-reveal></div>
-</div></section>
+        <div class="product-hero-stage" id="ah-shots"></div>
+      </div>
+    </div>
+  </section>
 
-<section class="sec" id="about-app" data-needs="about" hidden aria-labelledby="about-title"><div class="wrap two-col">
-<div data-reveal><h2 class="h2 sm" id="about-title">About Noctyl</h2></div>
-<div class="about-text" id="app-about" data-reveal></div>
-</div></section>
-<section class="sec" id="features" aria-labelledby="features-title"><div class="wrap">
-<div data-reveal style="margin-bottom:26px"><h2 class="h2" id="features-title">[Headline about the app]</h2></div>
-<div class="mini-feats" data-stagger><div class="card lift"><div class="top"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span></div><h3>[Feature 1]</h3><p>[What it does]</p></div><div class="card lift"><div class="top"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><h3>[Feature 2]</h3><p>[What it does]</p></div><div class="card lift"><div class="top"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span></div><h3>[Feature 3]</h3><p>[What it does]</p></div></div>
-</div></section>
-<section class="sec" id="video" data-needs="videos" hidden aria-labelledby="video-title"><div class="wrap vid-sec">
-<div data-reveal><h2 class="h2" id="video-title">See it in action.</h2><p class="lead" style="margin:16px 0 24px">Short videos of Noctyl being built and used. New ones go up on YouTube first.</p><a class="btn btn-glass card" data-social="youtube" href="#" target="_blank" rel="noopener" hidden>More on YouTube <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-<div class="vids" id="app-videos" data-zoom></div>
-</div></section>
+  <section class="facts-band" aria-label="Product specifications">
+    <div class="container">
+      <dl class="facts-grid" id="app-facts"></dl>
+    </div>
+  </section>
 
-<section class="sec" id="join" data-early hidden><div class="wrap">
+  <section class="page-section canvas" id="screens" data-needs="screens" hidden aria-labelledby="screens-title">
+    <div class="container">
+      <div class="section-header-row" style="margin-bottom:24px">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Product Interface</span>
+          <h2 class="section-title" id="screens-title" style="margin-top:8px">Inside Noctyl.</h2>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="icon-btn" data-shots-dir="-1" aria-label="Previous screenshots">←</button>
+          <button type="button" class="icon-btn" data-shots-dir="1" aria-label="Next screenshots">→</button>
+        </div>
+      </div>
+      <div class="shots-strip" id="app-screens"></div>
+    </div>
+  </section>
 
-<div class="dark" data-zoom><div id="tester-band" data-only="noctyl"></div></div>
-</div></section>
+  <section class="page-section surface" id="about-app" data-needs="about" hidden aria-labelledby="about-title">
+    <div class="container editorial-split">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Overview</span>
+        <h2 class="section-title" id="about-title" style="margin-top:8px">About Noctyl.</h2>
+        <div style="margin-top:24px" data-stage-tracker></div>
+      </div>
+      <div class="prose-stack" id="app-about"></div>
+    </div>
+  </section>
 
-<section class="sec" id="support" aria-labelledby="support-title"><div class="wrap">
-<div data-reveal style="margin-bottom:22px"><h2 class="h2 sm" id="support-title">Support</h2><p class="lead" style="margin-top:14px">Questions, bugs or feedback? Email <a class="ul-link" data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a> and mention Noctyl.</p></div>
-<div class="links-row" data-stagger><a class="card lift press" href="privacy/"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/></svg>Privacy policy</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="card lift press" href="terms/"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Terms of use</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="card lift press" href="delete-account/"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete your data</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="card lift press" href="../contact/" data-feedback><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Send feedback</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-</div></section>
+  <section class="page-section canvas" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div style="max-width:60ch;margin-bottom:28px">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Planned Scope</span>
+        <h2 class="section-title" id="features-title" style="margin-top:8px">Calm customization for Android.</h2>
+      </div>
+      <div class="feature-columns">
+        <div class="feature-cell"><h3>Dark icon set</h3><p>Minimal icons applied directly from the app without requiring an extra launcher.</p></div>
+        <div class="feature-cell"><h3>Home-screen widgets</h3><p>Practical utilities including clocks and media controls tailored to dark themes.</p></div>
+        <div class="feature-cell"><h3>Configurable accents</h3><p>Adjust accent colour, icon sizing, and geometry to match your device setup.</p></div>
+      </div>
+    </div>
+  </section>
 
+  <section class="page-section surface" id="video" data-needs="videos" hidden aria-labelledby="video-title">
+    <div class="container editorial-split">
+      <div><h2 class="section-title" id="video-title">See it in action.</h2></div>
+      <div class="videos-grid" id="app-videos"></div>
+    </div>
+  </section>
+
+  <section class="page-section surface" id="join" data-early hidden><div class="container"><div id="tester-band"></div></div></section>
+
+  <section class="page-section surface" id="support" aria-labelledby="support-title">
+    <div class="container">
+      <div style="margin-bottom:24px">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Support &amp; Legal</span>
+        <h2 class="section-title" id="support-title" style="margin-top:8px">Noctyl resources.</h2>
+        <p class="section-lead" style="margin-top:8px">Questions, bugs or feedback? Email <a class="text-link" data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a> and mention Noctyl.</p>
+      </div>
+      <div class="support-links">
+        <a class="support-link-card" href="../privacy/"><span>Website privacy policy</span><span>→</span></a>
+        <a class="support-link-card" href="../contact/?app=noctyl" data-feedback><span>Send feedback</span><span>→</span></a>
+      </div>
+    </div>
+  </section>
 </main>
-<div class="wrap"><footer class="foot">
-<div class="foot-top">
-<div class="foot-brand"><a class="brand" href="../" aria-label="Forge Apps home"><svg width="38" height="38" viewBox="10 22 80 72" aria-hidden="true"><g transform="translate(0,3)"><path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="#111318"/><rect x="40" y="36" width="20" height="20" rx="5" fill="#FF6A2B"/><g fill="#FFFFFF"><rect x="43.5" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="43.5" y="47" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="49" width="5.5" height="1.6" rx=".8"/><rect x="52.95" y="47.05" width="1.6" height="5.5" rx=".8"/></g><g transform="translate(50,29.5) rotate(-25 0 6)" fill="#111318"><rect x="5" y="-6" width="31" height="5" rx="2.5"/><rect x="-6" y="-12" width="12" height="18" rx="2"/></g></g></svg><span><b>Forge</b> Apps</span></a><p>Independent digital products, powered by shared engineering foundations. Made in India.</p><div class="socials" data-socials></div></div>
-<div class="foot-col"><h3>Products</h3><div class="foot-col" data-foot-apps><a href="../wealthon/">WealthOn</a><a href="../products/">All products</a></div></div>
-<div class="foot-col"><h3>Studio</h3><a href="../ecosystem/">Ecosystem</a><a href="../about/">About</a><a href="../updates/">Updates</a><a href="../reviews/">Reviews</a><a href="../#how">How we build</a><a href="../#faq">FAQ</a><a href="../contact/">Contact</a></div>
-<div class="foot-col"><h3>Help</h3><a href="../contact/">Send feedback</a><a href="../contact/?topic=bug">Report a bug</a><a href="../contact/?topic=idea">Suggest an idea</a></div>
-<div class="foot-col"><h3>Legal</h3><div class="foot-col" data-foot-legal><a href="../privacy/">Website privacy</a></div></div>
-</div>
-<div class="foot-bottom"><span>© <span data-year>2026</span> Forge Apps · Made in India, for users everywhere</span><a data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a></div>
-</footer></div>
+
+<div id="site-footer-host"></div>
 <script src="../assets/apps.js"></script>
-<script src="../assets/consent.js"></script>
-<script src="../assets/site.js"></script>
-<script src="../assets/v3.js"></script>
+<script src="../assets/public.js"></script>
+<script src="../assets/product.js"></script>
 </body>
 </html>
