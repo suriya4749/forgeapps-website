@@ -61,21 +61,23 @@
   var dir = $('#apps-directory');
   if (dir) {
     var renderApps = function () {
-      dir.innerHTML = VIS.map(function (a) {
+      dir.innerHTML = VIS.map(function (a, idx) {
         var screens = a.slug === 'wealthon'
           ? ['assets/hero/wealthon-safe-to-spend.jpg', 'assets/hero/wealthon-debt-free.jpg']
           : (a.screens || []).slice(0, 2).map(shotSrc);
         var desc = (a.about && a.about[0]) || a.tagline || '';
-        var isDarkMedia = a.slug === 'wealthon';
+        var isDarkMedia = true;
         var facts = (a.facts || []).slice(0, 3).map(function (f) {
-          return '<div class="product-fact"><dt>' + esc(f[0]) + '</dt><dd>' + esc(localPrice(f[1])) + '</dd></div>';
+          var fk = Array.isArray(f) ? f[0] : (f.k || f.label || '');
+          var fv = Array.isArray(f) ? f[1] : (f.v || f.value || '');
+          return '<div class="product-fact"><dt>' + esc(fk) + '</dt><dd>' + esc(localPrice(fv)) + '</dd></div>';
         }).join('');
         var primaryCta = '<a class="btn btn-primary" href="' + root + esc(a.slug) + '/">View Product ' + ICONS.arrow + '</a>';
         var secondaryCta = a.stage === 'live' && a.playUrl
           ? '<a class="btn btn-secondary" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener">Get it on Google Play</a>'
           : (a.stage === 'test' ? '<a class="btn btn-secondary" href="' + root + 'contact/?app=' + esc(a.slug) + '&topic=launch">Request launch note</a>' : '');
 
-        return '<article class="app-showcase-row" data-slug="' + esc(a.slug) + '" data-stage="' + esc(a.stage) + '" data-cat="' + esc((a.kind || '').toLowerCase()) + '" data-search="' + esc((a.name + ' ' + (a.kind || '') + ' ' + a.tagline + ' ' + desc).toLowerCase()) + '">' +
+        return '<article class="app-showcase-row' + (idx % 2 === 1 ? ' is-reversed' : '') + '" data-slug="' + esc(a.slug) + '" data-stage="' + esc(a.stage) + '" data-cat="' + esc((a.kind || '').toLowerCase()) + '" data-search="' + esc((a.name + ' ' + (a.kind || '') + ' ' + a.tagline + ' ' + desc).toLowerCase()) + '">' +
           '<div class="app-showcase-row-body">' +
             '<div>' +
               '<div class="product-header">' +
@@ -108,7 +110,7 @@
     };
     renderApps();
 
-    var fbar = $('#apps-filter'), search = $('#apps-search'), empty = $('#apps-empty');
+    var fbar = $('#apps-filter'), search = $('#apps-search'), empty = $('#apps-empty'), countEl = $('#apps-count');
     if (fbar) {
       var present = STAGES.slice().reverse().filter(function (s) { return VIS.some(function (a) { return a.stage === s; }); });
       var opts = [['all', 'All products · ' + VIS.length]].concat(present.map(function (s) { return [s, FILTER_LABEL[s]]; }));
@@ -123,6 +125,7 @@
           row.hidden = !ok;
           if (ok) shown++;
         });
+        if (countEl) countEl.textContent = shown + (shown === 1 ? ' product' : ' products');
         if (empty) empty.hidden = shown > 0;
       };
       fbar.addEventListener('click', function (e) {

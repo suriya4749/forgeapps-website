@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Forge Apps — Independent products. Shared foundations.</title>
-<meta name="description" content="Forge Apps builds focused digital products backed by thoughtful engineering, reusable systems and reliable technology.">
+<meta name="description" content="Forge Apps builds independent digital products on thoughtfully engineered foundations — combining practical design, reliable systems and focused technology.">
 <meta property="og:title" content="Forge Apps — Independent products. Shared foundations.">
-<meta property="og:description" content="Forge Apps builds focused digital products backed by thoughtful engineering, reusable systems and reliable technology.">
+<meta property="og:description" content="Forge Apps builds independent digital products on thoughtfully engineered foundations — combining practical design, reliable systems and focused technology.">
 <meta property="og:image" content="https://forgeapps.in/assets/og-image.png">
 <meta property="og:url" content="https://forgeapps.in/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F8FAFC">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://forgeapps.in/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
@@ -29,7 +29,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="container site-header-inner">
     <a class="brand-lockup" href="./" aria-label="Forge Apps home">
       <svg width="28" height="28" viewBox="10 22 80 72" aria-hidden="true">
@@ -87,287 +87,351 @@
 </div>
 
 <main id="main">
-  <!-- SECTION 01: HERO -->
-  <section class="hero-section" aria-labelledby="hero-title">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>TECHNOLOGY / PRODUCT ENGINEERING</span>
-        <h1 class="hero-title" id="hero-title">Independent products.<br>Shared foundations.</h1>
-        <p class="hero-lead">Forge Apps builds focused digital products backed by thoughtful engineering, reusable systems and reliable technology.</p>
-        <div class="hero-actions">
+  <!-- HERO -->
+  <section class="hero-v2" aria-labelledby="hero-title">
+    <div class="hero-v2-glow" aria-hidden="true"></div>
+    <div class="container hero-v2-grid">
+      <div class="hero-v2-copy">
+        <span class="eyebrow hero-stagger" style="--stagger:0"><span class="eyebrow-dot" aria-hidden="true"></span>PRODUCT ENGINEERING / BUILT WITH PURPOSE</span>
+        <h1 class="hero-v2-title hero-stagger" id="hero-title" style="--stagger:1">Technology that solves real problems.</h1>
+        <p class="hero-v2-lead hero-stagger" style="--stagger:2">Forge Apps builds independent digital products on thoughtfully engineered foundations — combining practical design, reliable systems and focused technology.</p>
+        <div class="hero-v2-actions hero-stagger" style="--stagger:3">
           <a class="btn btn-primary" href="#products" data-track="hero-explore">
             Explore Products
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-secondary" href="#foundations" data-track="hero-approach">Discover Our Approach</a>
+          <a class="btn btn-secondary" href="#ecosystem" data-track="hero-approach">Our Engineering Approach</a>
         </div>
-        <div class="hero-meta-strip">
-          <span class="hero-meta-label">Portfolio</span>
-          <div class="hero-meta-items" id="hero-meta-items">
-            <a class="hero-meta-item" href="wealthon/"><img src="wealthon/icon.png" alt="" width="20" height="20"><strong>WealthOn</strong><span>On Google Play</span></a>
-            <a class="hero-meta-item" href="sixty4/"><img src="sixty4/icon.png" alt="" width="20" height="20"><strong>Sixty4</strong><span>Closed testing</span></a>
-          </div>
+        <div class="hero-positioning hero-stagger" style="--stagger:4" aria-label="Company positioning">
+          <span>INDEPENDENT PRODUCTS</span>
+          <i aria-hidden="true"></i>
+          <span>SHARED ENGINEERING</span>
+          <i aria-hidden="true"></i>
+          <span>BUILT IN INDIA</span>
         </div>
       </div>
 
-      <div class="hero-showcase" aria-label="Forge Apps product ecosystem preview">
-        <div class="showcase-bar">
-          <span class="showcase-kicker">Product Ecosystem</span>
-          <div class="showcase-tabs" id="showcase-tabs" role="tablist" aria-label="Select product preview">
-            <button type="button" class="showcase-tab" role="tab" data-slug="wealthon" aria-selected="true">
-              <img src="wealthon/icon.png" alt="" width="18" height="18">WealthOn
-            </button>
-            <button type="button" class="showcase-tab" role="tab" data-slug="sixty4" aria-selected="false">
-              <img src="sixty4/icon.png" alt="" width="18" height="18">Sixty4
-            </button>
+      <!-- ECOSYSTEM ARCHITECTURE VISUALIZATION -->
+      <div class="hero-v2-stage hero-core hero-stagger" style="--stagger:2" aria-label="Forge Apps Engineering Core ecosystem visualization">
+        <div class="core-header">
+          <span class="core-dot" aria-hidden="true"></span>
+          <span class="core-kicker">ENGINEERING CORE</span>
+          <span class="core-sub">Shared Architecture</span>
+        </div>
+
+        <div class="core-canvas">
+          <svg class="core-svg" viewBox="0 0 560 360" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="48%" r="48%">
+                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
+                <stop offset="55%" stop-color="#F97316" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#101828" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="560" height="360" fill="url(#coreGlow)"/>
+            <circle cx="280" cy="170" r="96" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 5"/>
+            <circle cx="280" cy="170" r="154" stroke="rgba(148,163,184,0.08)"/>
+
+            <path class="core-line" data-core-line="eng" d="M236 142 C185 118, 150 96, 118 76"/>
+            <path class="core-line" data-core-line="data" d="M324 142 C375 118, 410 96, 442 76"/>
+            <path class="core-line" data-core-line="auto" d="M218 170 L96 170"/>
+            <path class="core-line" data-core-line="infra" d="M342 170 L464 170"/>
+            <path class="core-line" data-core-line="priv" d="M236 198 C185 222, 150 244, 118 264"/>
+            <path class="core-line" data-core-line="ai" d="M324 198 C375 222, 410 244, 442 264"/>
+            <path class="core-line core-line-trunk" d="M280 218 L280 302"/>
+
+            <circle r="2.6" fill="#3B82F6" class="core-particle">
+              <animateMotion dur="4.2s" repeatCount="indefinite" path="M236 142 C185 118, 150 96, 118 76"/>
+            </circle>
+            <circle r="2.6" fill="#3B82F6" class="core-particle">
+              <animateMotion dur="4.8s" begin="1.1s" repeatCount="indefinite" path="M324 142 C375 118, 410 96, 442 76"/>
+            </circle>
+            <circle r="2.4" fill="#F97316" class="core-particle">
+              <animateMotion dur="4.5s" begin="0.6s" repeatCount="indefinite" path="M324 198 C375 222, 410 244, 442 264"/>
+            </circle>
+            <circle r="2.6" fill="#3B82F6" class="core-particle">
+              <animateMotion dur="3.6s" begin="0.3s" repeatCount="indefinite" path="M280 218 L280 302"/>
+            </circle>
+          </svg>
+
+          <div class="core-center">
+            <span class="core-center-badge">FORGE APPS</span>
+            <strong>Shared Engineering Foundations</strong>
+          </div>
+
+          <button type="button" class="core-node core-node-tl" data-core="eng" aria-pressed="true">
+            <span class="core-num">01</span><span>Product Engineering</span>
+          </button>
+          <button type="button" class="core-node core-node-tr" data-core="data" aria-pressed="false">
+            <span class="core-num">02</span><span>Data Systems</span>
+          </button>
+          <button type="button" class="core-node core-node-ml" data-core="auto" aria-pressed="false">
+            <span class="core-num">03</span><span>Automation</span>
+          </button>
+          <button type="button" class="core-node core-node-mr" data-core="infra" aria-pressed="false">
+            <span class="core-num">04</span><span>Infrastructure</span>
+          </button>
+          <button type="button" class="core-node core-node-bl" data-core="priv" aria-pressed="false">
+            <span class="core-num">05</span><span>Privacy &amp; Security</span>
+          </button>
+          <button type="button" class="core-node core-node-br" data-core="ai" aria-pressed="false">
+            <span class="core-num">06</span><span>AI Integration</span>
+          </button>
+
+          <div class="core-output">
+            <span class="core-output-dot" aria-hidden="true"></span>
+            <span>Independent Digital Products</span>
           </div>
         </div>
-        <div class="showcase-stage" id="showcase-stage">
-          <div class="showcase-info">
-            <div class="showcase-identity">
-              <img src="wealthon/icon.png" alt="" width="44" height="44">
-              <div><strong>WealthOn</strong><small>Personal finance</small></div>
-            </div>
-            <p class="showcase-tagline">Know what's safe to spend. Get out of EMIs sooner.</p>
-            <dl class="showcase-specs">
-              <div><dt>Status</dt><dd>Live on Google Play</dd></div>
-              <div><dt>Platform</dt><dd>Android</dd></div>
-              <div><dt>Pricing</dt><dd>Free · Pro one-time</dd></div>
-              <div><dt>Data model</dt><dd>On-device · No sign-up</dd></div>
-            </dl>
-            <a class="showcase-link" href="wealthon/">View WealthOn
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-          <div class="showcase-screens">
-            <div class="screen-frame"><img src="assets/hero/wealthon-safe-to-spend.jpg" alt="WealthOn safe-to-spend overview screen" width="440" height="860"></div>
-            <div class="screen-frame screen-frame-secondary"><img src="assets/hero/wealthon-debt-free.jpg" alt="WealthOn debt-free payoff timeline screen" width="440" height="740"></div>
-          </div>
+
+        <div class="core-readout" aria-live="polite">
+          <span class="core-readout-label">Capability</span>
+          <p id="core-readout-text">Focused applications structured around clear daily tasks and zero unnecessary friction.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 02: COMPANY INTRODUCTION -->
-  <section class="intro-section" aria-labelledby="intro-title">
-    <div class="container intro-grid">
-      <div class="intro-left" data-reveal>
-        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>01 / Company</span>
-        <h2 class="section-title" id="intro-title">Practical software built on deliberate engineering.</h2>
-        <a class="text-link" href="about/">
-          About Forge Apps
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="intro-right" data-reveal>
-        <p class="intro-emphasis">Forge Apps builds focused digital products designed to solve concrete everyday problems without accounts, intrusive advertising, or unnecessary complexity.</p>
-        <p>Each application in the portfolio serves a distinct audience with its own visual identity and domain workflow. Behind the scenes, shared engineering foundations—local-first storage patterns, structured data pipelines, automated release workflows, and consistent privacy standards—ensure every product is reliable from its first test build onward.</p>
-        <div class="intro-pillars">
-          <div class="intro-pillar">
-            <strong>Independent utility</strong>
-            <span>Each product is built around one clear workflow and stays free of ad clutter.</span>
-          </div>
-          <div class="intro-pillar">
-            <strong>Local-first privacy</strong>
-            <span>User records remain on-device by default, with explicit consent for any cloud processing.</span>
-          </div>
-          <div class="intro-pillar">
-            <strong>Shared architecture</strong>
-            <span>Reusable modules and consistent quality standards accelerate every new release.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 03: PRODUCT PORTFOLIO -->
-  <section class="portfolio-section" id="products" aria-labelledby="portfolio-title">
+  <!-- 01 / THE COMPANY -->
+  <section class="section-editorial section-company" id="company" aria-labelledby="company-title">
     <div class="container">
-      <div class="section-header-row" data-reveal>
-        <div class="section-header-copy">
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>02 / Product Portfolio</span>
-          <h2 class="section-title" id="portfolio-title">Products from Forge Apps.</h2>
-          <p class="section-lead">Active Android applications across personal finance and collector price intelligence, shown with genuine screenshots and current release status.</p>
+      <div class="company-split">
+        <div class="company-left">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>01 / THE COMPANY</span>
+          <h2 class="company-headline" id="company-title">Software should solve problems. Engineering should make it last.</h2>
         </div>
-        <a class="text-link" href="apps/">
-          View all products
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        <div class="company-right">
+          <p class="company-narrative">Forge Apps develops focused digital products designed around real-world needs. Each product has its own identity and purpose, supported by shared engineering principles that improve reliability, maintainability and continuous development.</p>
+          <div class="company-meta-line">
+            <span>ARCHITECTURE · LOCAL-FIRST</span>
+            <span>DELIVERY · CONTINUOUS</span>
+          </div>
+        </div>
       </div>
 
-      <div class="portfolio-stack" id="portfolio-stack">
-        <noscript>
-          <article class="product-featured">
-            <div class="product-featured-body">
-              <div>
-                <div class="product-header">
-                  <div class="product-id">
-                    <img src="wealthon/icon.png" alt="WealthOn icon" width="52" height="52">
-                    <div><h3>WealthOn</h3><span class="product-category">Personal finance</span></div>
-                  </div>
-                  <span class="status-badge" data-stage="live">On Google Play</span>
-                </div>
-                <p class="product-tagline" style="margin-top:22px">Know what's safe to spend. Get out of EMIs sooner.</p>
-                <p class="product-desc">WealthOn is a personal finance app for people juggling a salary, bills and EMIs, giving you one clear safe-to-spend number after loans, bills and savings are set aside.</p>
-              </div>
-              <div class="product-actions">
-                <a class="btn btn-primary" href="wealthon/">View Product</a>
-                <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.suriya.wealthon" target="_blank" rel="noopener">Get it on Google Play</a>
-              </div>
-            </div>
-            <div class="product-featured-media">
-              <div class="media-phone-shot"><img src="assets/hero/wealthon-safe-to-spend.jpg" alt="WealthOn safe to spend screen" width="440" height="810"></div>
-              <div class="media-phone-shot offset"><img src="assets/hero/wealthon-whats-due.jpg" alt="WealthOn due radar screen" width="440" height="710"></div>
-            </div>
-          </article>
-        </noscript>
+      <div class="company-divider" aria-hidden="true"><span></span></div>
+
+      <div class="company-principles-row">
+        <article class="company-principle">
+          <span class="principle-tag">01</span>
+          <h3>Independent thinking</h3>
+          <p>Every product is designed around a clear purpose.</p>
+        </article>
+        <article class="company-principle">
+          <span class="principle-tag">02</span>
+          <h3>Thoughtful engineering</h3>
+          <p>Technology is selected to solve problems, not add complexity.</p>
+        </article>
+        <article class="company-principle">
+          <span class="principle-tag">03</span>
+          <h3>Shared foundations</h3>
+          <p>Reusable systems support reliable product development.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 04: SHARED FOUNDATIONS -->
-  <section class="foundations-section" id="foundations" aria-labelledby="foundations-title">
+  <!-- 02 / OUR PRODUCTS -->
+  <section class="section-editorial section-surface" id="products" aria-labelledby="products-title">
     <div class="container">
-      <div class="foundations-header" data-reveal>
+      <div class="section-header-split">
         <div>
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>03 / Shared Foundations</span>
-          <h2 class="section-title" id="foundations-title">One engineering foundation supporting every product.</h2>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>02 / OUR PRODUCTS</span>
+          <h2 class="section-heading" id="products-title">Independent products. Built for everyday use.</h2>
         </div>
-        <div class="foundations-intro">
-          <p>Rather than building isolated throwaway apps, Forge Apps invests in repeatable technical foundations that carry across the entire portfolio—improving reliability, privacy posture, and release velocity over time.</p>
-          <a class="text-link" href="ecosystem/">
-            Explore the ecosystem
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+        <div class="section-header-aside">
+          <p class="section-lead">Each application serves a distinct audience with its own purpose, visual identity and product experience.</p>
+          <a class="text-link" href="apps/">View all products →</a>
         </div>
       </div>
 
-      <div class="foundations-matrix" data-reveal>
-        <div class="foundation-cell">
-          <span class="foundation-num">01</span>
-          <h3>Product engineering</h3>
-          <p>Focused Android applications structured around clear daily tasks, responsive layouts, and zero unnecessary onboarding friction.</p>
+      <div class="product-editorial-stack" id="product-showcase-grid">
+        <!-- Populated from assets/apps.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / SHARED ENGINEERING (SIGNATURE FULL-WIDTH DARK NAVY SECTION) -->
+  <section class="section-dark ecosystem-signature" id="ecosystem" aria-labelledby="ecosystem-title">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <span class="eyebrow eyebrow-light"><span class="eyebrow-dot" aria-hidden="true"></span>03 / SHARED ENGINEERING</span>
+          <h2 class="section-heading section-heading-light" id="ecosystem-title">One engineering foundation. Multiple independent products.</h2>
         </div>
-        <div class="foundation-cell">
-          <span class="foundation-num">02</span>
-          <h3>Local-first privacy</h3>
-          <p>Core user records remain stored on the user's device, with transparent plain-language privacy policies and clear data-deletion controls.</p>
+        <div class="section-header-aside">
+          <p class="section-lead section-lead-light">Shared capabilities connect directly to independently developed product applications.</p>
+          <a class="text-link text-link-light" href="ecosystem/">Explore ecosystem →</a>
         </div>
-        <div class="foundation-cell">
-          <span class="foundation-num">03</span>
-          <h3>Data &amp; automation</h3>
-          <p>Structured ingestion and matching pipelines—from multi-store catalog matching in Sixty4 to automated Google Play review syncing.</p>
+      </div>
+
+      <div class="eco-arch-board">
+        <div class="eco-arch-col">
+          <span class="eco-arch-label">CORE FOUNDATION</span>
+          <div class="eco-arch-nodes" role="list">
+            <button type="button" class="eco-arch-btn" data-eco="arch" aria-pressed="true"><span>01</span><strong>Architecture</strong></button>
+            <button type="button" class="eco-arch-btn" data-eco="data" aria-pressed="false"><span>02</span><strong>Data management</strong></button>
+            <button type="button" class="eco-arch-btn" data-eco="auto" aria-pressed="false"><span>03</span><strong>Automation</strong></button>
+            <button type="button" class="eco-arch-btn" data-eco="infra" aria-pressed="false"><span>04</span><strong>Infrastructure</strong></button>
+            <button type="button" class="eco-arch-btn" data-eco="sec" aria-pressed="false"><span>05</span><strong>Security</strong></button>
+            <button type="button" class="eco-arch-btn" data-eco="ai" aria-pressed="false"><span>06</span><strong>AI integration</strong></button>
+          </div>
         </div>
-        <div class="foundation-cell">
-          <span class="foundation-num">04</span>
-          <h3>Reusable systems</h3>
-          <p>Shared UI architecture, localized currency/timezone pricing resolution, and standardized release and legal documentation templates.</p>
+
+        <div class="eco-arch-bridge" aria-hidden="true">
+          <svg viewBox="0 0 180 260" fill="none">
+            <path class="eco-bridge-line" data-bridge="arch" d="M0 24 C75 24, 105 130, 180 130"/>
+            <path class="eco-bridge-line" data-bridge="data" d="M0 66 C75 66, 105 130, 180 130"/>
+            <path class="eco-bridge-line" data-bridge="auto" d="M0 108 C75 108, 105 130, 180 130"/>
+            <path class="eco-bridge-line" data-bridge="infra" d="M0 150 C75 150, 105 130, 180 130"/>
+            <path class="eco-bridge-line" data-bridge="sec" d="M0 192 C75 192, 105 130, 180 130"/>
+            <path class="eco-bridge-line" data-bridge="ai" d="M0 234 C75 234, 105 130, 180 130"/>
+            <circle r="3" fill="#3B82F6">
+              <animateMotion dur="3.4s" repeatCount="indefinite" path="M0 24 C75 24, 105 130, 180 130"/>
+            </circle>
+            <circle r="3" fill="#F97316">
+              <animateMotion dur="3.8s" begin="1s" repeatCount="indefinite" path="M0 234 C75 234, 105 130, 180 130"/>
+            </circle>
+          </svg>
         </div>
-        <div class="foundation-cell">
-          <span class="foundation-num">05</span>
-          <h3>Transparent pricing</h3>
-          <p>Free core functionality across products, with clear one-time upgrades where offered instead of opaque recurring subscriptions.</p>
-        </div>
-        <div class="foundation-cell">
-          <span class="foundation-num">06</span>
-          <h3>Continuous improvement</h3>
-          <p>Closed testing cycles, structured release logs, and post-launch updates shaped directly by user reports and Play feedback.</p>
+
+        <div class="eco-arch-col eco-arch-apps">
+          <span class="eco-arch-label">PRODUCT APPLICATIONS</span>
+          <div class="eco-app-cards">
+            <div class="eco-app-item">
+              <h4>Independent product experiences</h4>
+              <p>Each application maintains its own interface, domain model, and user workflow.</p>
+            </div>
+            <div class="eco-app-item">
+              <h4>Product-specific workflows</h4>
+              <p>Tailored interactions built around real daily tasks without bloated templates.</p>
+            </div>
+            <div class="eco-app-item">
+              <h4>Reusable components</h4>
+              <p>Shared UI, pricing localization, and data pipelines accelerate every release.</p>
+            </div>
+            <div class="eco-app-item">
+              <h4>Consistent engineering standards</h4>
+              <p>Local-first storage, clear privacy controls, and predictable release quality.</p>
+            </div>
+          </div>
+          <p class="eco-arch-readout" id="eco-arch-readout" aria-live="polite">Architecture — Modular app structure enabling fast iteration and long-term maintainability.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 05: HOW WE BUILD -->
-  <section class="process-section" id="how-we-build" aria-labelledby="process-title">
+  <!-- 04 / ENGINEERING PRINCIPLES -->
+  <section class="section-editorial" id="principles" aria-labelledby="principles-title">
     <div class="container">
-      <div class="section-header-row" data-reveal>
-        <div class="section-header-copy">
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>04 / Process</span>
-          <h2 class="section-title" id="process-title">How we build.</h2>
-          <p class="section-lead">Every Forge Apps product follows a consistent six-stage cycle from problem discovery to ongoing iteration.</p>
+      <div class="section-header-split">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>04 / ENGINEERING PRINCIPLES</span>
+          <h2 class="section-heading" id="principles-title">Built with intention. Improved continuously.</h2>
         </div>
       </div>
 
-      <ol class="process-timeline" data-reveal>
-        <li class="process-step">
-          <span class="process-num">01</span>
-          <h3>Discover</h3>
-          <p>Identify real friction in everyday workflows and define the single problem worth solving.</p>
-        </li>
-        <li class="process-step">
-          <span class="process-num">02</span>
-          <h3>Design</h3>
-          <p>Structure clear information hierarchy, calm interfaces, and transparent permissions before coding.</p>
-        </li>
-        <li class="process-step">
-          <span class="process-num">03</span>
-          <h3>Build</h3>
-          <p>Engineer reliable software backed by local-first storage and reusable company foundations.</p>
-        </li>
-        <li class="process-step">
-          <span class="process-num">04</span>
-          <h3>Validate</h3>
-          <p>Run closed testing on Google Play to catch edge cases and verify real-world usability.</p>
-        </li>
-        <li class="process-step">
-          <span class="process-num">05</span>
-          <h3>Release</h3>
-          <p>Ship clean builds with complete documentation, clear pricing, and dedicated support pages.</p>
-        </li>
-        <li class="process-step">
-          <span class="process-num">06</span>
-          <h3>Improve</h3>
-          <p>Monitor reviews and support messages to refine workflows and publish steady updates.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- SECTION 06: LATEST UPDATES -->
-  <section class="updates-section" id="updates" aria-labelledby="updates-title">
-    <div class="container">
-      <div class="section-header-row" data-reveal>
-        <div class="section-header-copy">
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>05 / Release Log</span>
-          <h2 class="section-title" id="updates-title">Latest updates.</h2>
-        </div>
-        <a class="text-link" href="updates/">
-          View all updates
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-
-      <div class="updates-ledger" id="updates-ledger" data-reveal>
-        <div class="updates-empty">Loading recent product updates…</div>
+      <div class="principles-list">
+        <article class="principle-row is-accent">
+          <span class="principle-num">01</span>
+          <h3 class="principle-name">Product engineering</h3>
+          <p class="principle-desc">Build applications around clear workflows and genuine user needs.</p>
+        </article>
+        <article class="principle-row">
+          <span class="principle-num">02</span>
+          <h3 class="principle-name">Privacy by design</h3>
+          <p class="principle-desc">Respect user data and provide transparent privacy practices.</p>
+        </article>
+        <article class="principle-row">
+          <span class="principle-num">03</span>
+          <h3 class="principle-name">Reliable data systems</h3>
+          <p class="principle-desc">Build structured ingestion, processing and data management workflows.</p>
+        </article>
+        <article class="principle-row is-accent">
+          <span class="principle-num">04</span>
+          <h3 class="principle-name">Reusable architecture</h3>
+          <p class="principle-desc">Develop foundations that support multiple independent products.</p>
+        </article>
+        <article class="principle-row">
+          <span class="principle-num">05</span>
+          <h3 class="principle-name">Transparent experiences</h3>
+          <p class="principle-desc">Communicate product capabilities, pricing and availability clearly.</p>
+        </article>
+        <article class="principle-row">
+          <span class="principle-num">06</span>
+          <h3 class="principle-name">Continuous improvement</h3>
+          <p class="principle-desc">Improve products through testing, feedback and iterative releases.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 07: FINAL CTA -->
-  <section class="cta-section" aria-labelledby="cta-title">
+  <!-- 05 / HOW WE BUILD (VERTICAL PROGRESS JOURNEY) -->
+  <section class="section-editorial section-surface" id="process" aria-labelledby="process-title">
+    <div class="container process-split">
+      <div class="process-intro">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>05 / HOW WE BUILD</span>
+        <h2 class="section-heading" id="process-title">From a real problem to a reliable product.</h2>
+        <p class="section-lead">Every product moves through six disciplined stages from initial problem discovery to ongoing refinement.</p>
+      </div>
+
+      <div class="process-vertical" id="process-journey">
+        <div class="process-vline" aria-hidden="true"><div class="process-vline-fill" id="process-track-fill"></div></div>
+        <ol class="process-vlist">
+          <li class="process-vstep is-active"><span class="pv-num">01</span><div><h3>Discover</h3><p>Understand user problems and identify opportunities.</p></div></li>
+          <li class="process-vstep"><span class="pv-num">02</span><div><h3>Design</h3><p>Create clear workflows and intuitive experiences.</p></div></li>
+          <li class="process-vstep"><span class="pv-num">03</span><div><h3>Build</h3><p>Engineer the application and supporting infrastructure.</p></div></li>
+          <li class="process-vstep"><span class="pv-num">04</span><div><h3>Validate</h3><p>Test functionality, performance and usability.</p></div></li>
+          <li class="process-vstep"><span class="pv-num">05</span><div><h3>Release</h3><p>Prepare documentation, distribution and launch.</p></div></li>
+          <li class="process-vstep"><span class="pv-num">06</span><div><h3>Improve</h3><p>Monitor feedback and continuously refine the product.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / PRODUCT UPDATES -->
+  <section class="section-editorial" id="updates" aria-labelledby="updates-title">
     <div class="container">
-      <div class="cta-panel" data-reveal>
-        <div class="cta-copy">
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Forge Apps</span>
-          <h2 id="cta-title">Building useful technology, one product at a time.</h2>
-          <p>Explore the current product portfolio, follow development updates, or contact Forge Apps directly with product feedback and enquiries.</p>
+      <div class="section-header-split">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>06 / PRODUCT UPDATES</span>
+          <h2 class="section-heading" id="updates-title">Progress, releases and what's new.</h2>
         </div>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="apps/" data-track="footer-cta-explore">Explore Products</a>
-          <a class="btn btn-secondary" href="contact/" data-track="footer-cta-contact">Contact Forge Apps</a>
+        <div class="section-header-aside">
+          <a class="text-link" href="updates/">View All Updates →</a>
+        </div>
+      </div>
+
+      <div class="updates-timeline" id="updates-list">
+        <!-- Populated from assets/apps.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CALL TO ACTION -->
+  <section class="section-closing" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="closing-panel">
+        <div class="closing-copy">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>FORGE APPS</span>
+          <h2 class="closing-title" id="cta-title">Building useful technology, one product at a time.</h2>
+          <p class="closing-lead">Explore our products, follow the engineering journey or get in touch with Forge Apps.</p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn btn-primary" href="apps/" data-track="closing-explore">Explore Products</a>
+          <a class="btn btn-secondary" href="contact/" data-track="closing-contact">Contact Forge Apps</a>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<!-- SECTION 08: FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand-lockup" href="./" aria-label="Forge Apps home">
-          <svg width="28" height="28" viewBox="10 22 80 72" aria-hidden="true">
+          <svg width="26" height="26" viewBox="10 22 80 72" aria-hidden="true">
             <g transform="translate(0,3)">
               <path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="#FFFFFF"/>
               <rect x="40" y="36" width="20" height="20" rx="5" fill="#F97316"/>
@@ -386,16 +450,16 @@
           </svg>
           <span class="brand-wordmark">Forge <span>Apps</span></span>
         </a>
-        <p class="footer-desc">Independent products. Shared foundations. Focused digital tools engineered in India.</p>
+        <p class="footer-tagline">Independent products. Shared foundations.<br>Focused digital tools engineered in India.</p>
         <div class="footer-socials" data-socials></div>
       </div>
 
       <div class="footer-col">
         <h3>Products</h3>
         <div class="footer-links" data-foot-apps>
+          <a href="sixty4/">Sixty4 <em>Closed testing</em></a>
           <a href="wealthon/">WealthOn</a>
-          <a href="sixty4/">Sixty4</a>
-          <a href="apps/">All products</a>
+          <a href="apps/">All Products</a>
         </div>
       </div>
 
@@ -414,15 +478,15 @@
       <div class="footer-col">
         <h3>Legal &amp; Support</h3>
         <div class="footer-links" data-foot-legal>
-          <a href="privacy/">Website privacy</a>
-          <a href="wealthon/privacy/">WealthOn privacy</a>
-          <a href="sixty4/privacy/">Sixty4 privacy</a>
+          <a href="privacy/">Website Privacy</a>
+          <a href="sixty4/privacy/">Sixty4 Privacy</a>
+          <a href="wealthon/privacy/">WealthOn Privacy</a>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Forge Apps · Made in India</span>
+      <p>© <span id="foot-year">2026</span> Forge Apps · Made in India</p>
       <a data-email href="mailto:support@forgeapps.in">support@forgeapps.in</a>
     </div>
   </div>
