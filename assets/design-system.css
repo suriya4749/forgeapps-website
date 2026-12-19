@@ -452,10 +452,33 @@ p {
   flex: none;
 }
 
-.brand-lockup svg {
-  width: 28px;
-  height: 28px;
-  flex: none;
+.brand-logo {
+  --logo-h: 34px;
+  display: block;
+  height: var(--logo-h);
+  width: auto;
+  max-width: none;
+  /* the SVG carries its own clear space; pull it back so the mark aligns to the container edge */
+  margin-left: calc(var(--logo-h) * -0.14);
+}
+
+.brand-logo-compact {
+  display: none;
+}
+
+.footer-brand .brand-logo {
+  --logo-h: 32px;
+}
+
+/* below 560px the compact cut (wider letter spacing) replaces the full logo */
+@media (max-width: 560px) {
+  .brand-logo-full {
+    display: none;
+  }
+  .brand-logo-compact {
+    display: block;
+    --logo-h: 28px;
+  }
 }
 
 .brand-wordmark {
