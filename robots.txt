@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /brand/
 Disallow: /_template/
 Disallow: /_tools/
 Sitemap: https://forgeapps.in/sitemap.xml

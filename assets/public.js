@@ -53,15 +53,12 @@
     facebook: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3.1h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H7.9v3.1h2.6V21z"/></svg>'
   };
 
-  var LOGO_SVG = function (darkMark) {
-    var mainFill = darkMark ? '#101828' : '#FFFFFF';
-    var cutFill = darkMark ? '#FFFFFF' : '#101828';
-    return '<svg width="28" height="28" viewBox="10 22 80 72" aria-hidden="true"><g transform="translate(0,3)">' +
-      '<path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="' + mainFill + '"/>' +
-      '<rect x="40" y="36" width="20" height="20" rx="5" fill="#F97316"/>' +
-      '<g fill="' + cutFill + '"><rect x="43.5" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="43.5" y="47" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="49" width="5.5" height="1.6" rx=".8"/><rect x="52.95" y="47.05" width="1.6" height="5.5" rx=".8"/></g>' +
-      '<g transform="translate(50,29.5) rotate(-25 0 6)" fill="' + mainFill + '"><rect x="5" y="-6" width="31" height="5" rx="2.5"/><rect x="-6" y="-12" width="12" height="18" rx="2"/></g>' +
-      '</g></svg>';
+  // Brand logo (Forge Apps Brand Kit v2.1): full horizontal logo, swapped for the compact cut on small screens (CSS).
+  // theme 'light' = for light backgrounds, 'dark' = for dark backgrounds. SVGs include their own clear space.
+  var LOGO = function (theme, h) {
+    var dir = root + 'assets/brand/forgeapps-logo-horizontal-';
+    return '<img class="brand-logo brand-logo-full" src="' + dir + theme + '.svg" alt="" width="' + Math.round(h * 4.298) + '" height="' + h + '">' +
+      '<img class="brand-logo brand-logo-compact" src="' + dir + 'compact-' + theme + '.svg" alt="" width="' + Math.round(h * 4.424) + '" height="' + h + '">';
   };
 
   // file:// support for local previews
@@ -100,7 +97,7 @@
     headerHost.innerHTML =
       '<header class="site-header">' +
         '<div class="container site-header-inner">' +
-          '<a class="brand-lockup" href="' + (root || './') + '" aria-label="Forge Apps home">' + LOGO_SVG(true) + '<span class="brand-wordmark">Forge <span>Apps</span></span></a>' +
+          '<a class="brand-lockup" href="' + (root || './') + '" aria-label="Forge Apps home">' + LOGO('light', 34) + '</a>' +
           '<nav class="site-nav" aria-label="Primary navigation">' +
             navItems.map(function (it) {
               return '<a class="site-nav-link" href="' + it.href + '"' + (isCurrent(it.id) ? ' aria-current="page"' : '') + '>' + esc(it.label) + '</a>';
@@ -215,7 +212,7 @@
         '<div class="container">' +
           '<div class="footer-grid">' +
             '<div class="footer-brand">' +
-              '<a class="brand-lockup" href="' + (root || './') + '" aria-label="Forge Apps home">' + LOGO_SVG(false) + '<span class="brand-wordmark">Forge <span>Apps</span></span></a>' +
+              '<a class="brand-lockup" href="' + (root || './') + '" aria-label="Forge Apps home">' + LOGO('dark', 32) + '</a>' +
               '<p class="footer-desc">Independent products. Shared foundations. Focused digital tools engineered in India.</p>' +
               '<div class="footer-socials" data-socials></div>' +
             '</div>' +
