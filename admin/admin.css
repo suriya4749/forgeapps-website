@@ -216,7 +216,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  color: var(--color-orange);
+  color: var(--color-blue);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -320,7 +320,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .inner .rw { padding: 8px 12px; gap: 8px; }
 .grip { display: grid; grid-template-columns: repeat(2, 4px); gap: 3px; cursor: grab; padding: 4px; flex: none; }
 .grip i { width: 4px; height: 4px; border-radius: 1px; background: var(--color-border-strong); }
-.num { font-family: var(--font-mono); font-size: 12px; color: var(--color-orange); font-weight: 600; width: 22px; flex: none; }
+.num { font-family: var(--font-mono); font-size: 12px; color: var(--color-blue); font-weight: 600; width: 22px; flex: none; }
 .lock { font-family: var(--font-mono); font-size: 10px; color: var(--color-muted); width: 38px; }
 
 .tg {
@@ -445,7 +445,7 @@ details.help summary { cursor: pointer; font-size: 13px; color: var(--color-slat
 details.help ol { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6; color: var(--color-slate); }
 
 /* Dialogs & toast */
-.ov { position: fixed; inset: 0; z-index: 50; background: rgba(16, 24, 40, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.ov { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .dlg { width: min(640px, 100%); max-height: 90vh; overflow: auto; padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; margin: 0; }
 .dlg h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin: 0; }
 .chl div { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--color-border); font-size: 13.5px; }

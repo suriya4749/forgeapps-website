@@ -298,7 +298,7 @@
   var REVEAL_SELECTORS = [
     '.section-header-split', '.section-header-row', '.company-principle', '.pr-card',
     '.flow-card', '.update-row', '.eco-point', '.closing-panel',
-    '.product-row', '.products-head', '.app-showcase-row', '.plan-card', '.rvc', '.insight-entry',
+    '.product-card', '.products-head', '.app-showcase-row', '.plan-card', '.rvc', '.insight-entry',
     '.eco-node-card', '.eco-life-step', '.eco-p-row', '.ab-belief-row', '.ab-snap-item',
     '.feature-cell', '.support-link-card'
   ].join(',');

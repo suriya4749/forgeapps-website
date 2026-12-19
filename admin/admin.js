@@ -18,7 +18,7 @@
   var b64Buf = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
 
   var STAGES = [['idea', 'Idea'], ['build', 'Build'], ['test', 'Test'], ['live', 'Live']];
-  var DEFAULT_COLORS = { bg: '#101828', bg2: '#0B1120', accent: '#2563EB', accent2: '#F97316', soft: '#E2E8F0', text: '#FFFFFF', btnBg: '#2563EB', btnText: '#FFFFFF' };
+  var DEFAULT_COLORS = { bg: '#0F172A', bg2: '#0B1120', accent: '#2563EB', accent2: '#2563EB', soft: '#E2E8F0', text: '#FFFFFF', btnBg: '#2563EB', btnText: '#FFFFFF' };
   var I = {
     home: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
@@ -38,10 +38,10 @@
   };
   var ico = function (n, s) { return '<svg width="' + (s || 16) + '" height="' + (s || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || I.grid) + '</svg>'; };
   var LOGO = function (light) {
-    var mainFill = light ? '#FFFFFF' : '#101828', cutFill = light ? '#101828' : '#FFFFFF';
+    var mainFill = light ? '#FFFFFF' : '#0F172A', cutFill = light ? '#0F172A' : '#FFFFFF';
     return '<svg width="26" height="26" viewBox="10 22 80 72" aria-hidden="true"><g transform="translate(0,3)">' +
       '<path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="' + mainFill + '"/>' +
-      '<rect x="40" y="36" width="20" height="20" rx="5" fill="#F97316"/>' +
+      '<rect x="40" y="36" width="20" height="20" rx="5" fill="#2563EB"/>' +
       '<g fill="' + cutFill + '"><rect x="43.5" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="43.5" y="47" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="49" width="5.5" height="1.6" rx=".8"/><rect x="52.95" y="47.05" width="1.6" height="5.5" rx=".8"/></g>' +
       '<g transform="translate(50,29.5) rotate(-25 0 6)" fill="' + mainFill + '"><rect x="5" y="-6" width="31" height="5" rx="2.5"/><rect x="-6" y="-12" width="12" height="18" rx="2"/></g>' +
       '</g></svg>';
@@ -151,7 +151,7 @@
       img.onload = function () {
         var s = Math.min(1, maxW / img.width, maxH / img.height), w = Math.round(img.width * s), h = Math.round(img.height * s);
         var c = document.createElement('canvas'); c.width = w; c.height = h;
-        var g = c.getContext('2d'); if (type === 'image/jpeg') { g.fillStyle = '#101828'; g.fillRect(0, 0, w, h); }
+        var g = c.getContext('2d'); if (type === 'image/jpeg') { g.fillStyle = '#0F172A'; g.fillRect(0, 0, w, h); }
         g.drawImage(img, 0, 0, w, h);
         var data = c.toDataURL(type, 0.86); URL.revokeObjectURL(u);
         res({ b64: data.split(',')[1], url: data });
@@ -576,12 +576,12 @@
 
   function vAnalytics() {
     shell(
-      H('Management', 'Analytics &amp; Performance', 'Cookie-free visitor measurement configuration. Analytics only runs on forgeapps.in outside ?preview=1.') +
+      H('Management', 'Analytics &amp; Performance', 'Visitor measurement configuration. Analytics only runs on forgeapps.in outside ?preview=1.') +
       '<div class="box pad"><h3>Telemetry Configuration</h3>' +
         fld('Umami Website ID', 'analytics.umami', state.analytics.umami || '', { note: 'Cookie-free analytics script loaded on production domain only.' }) +
         fld('Cloudflare Web Analytics Token (optional)', 'analytics.cloudflare', state.analytics.cloudflare || '') +
       '</div>' +
-      '<div class="box pad"><h3>Privacy Posture</h3><p class="hint" style="margin:0">No advertising pixels or tracking cookies are installed. Any analytics change is reflected in <a href="../privacy/" target="_blank" rel="noopener">/privacy/</a>.</p></div>'
+      '<div class="box pad"><h3>Privacy Posture</h3><p class="hint" style="margin:0">Umami uses no cookies. Google Analytics sets cookies only after a visitor accepts. No advertising pixels are installed. Any analytics change is reflected in <a href="../privacy/" target="_blank" rel="noopener">/privacy/</a>.</p></div>'
     );
   }
 
@@ -602,12 +602,10 @@
 
   function vBrand() {
     var swatches = [
-      ['Midnight Navy', '#101828', 'Headings, dark bands, footer'],
-      ['Forge Blue', '#2563EB', 'Primary interactive & links'],
-      ['Forge Orange', '#F97316', 'Brand accent & index markers'],
-      ['Cloud White', '#F8FAFC', 'Main page background'],
-      ['Pure White', '#FFFFFF', 'Cards & navigation'],
-      ['Slate', '#475569', 'Secondary body copy']
+      ['Deep Navy', '#0F172A', 'Primary brand colour'],
+      ['Electric Blue', '#2563EB', 'Primary accent'],
+      ['Light Blue', '#60A5FA', 'Secondary accent'],
+      ['White', '#FFFFFF', 'Primary light background']
     ];
     shell(
       H('Management', 'Brand &amp; Design', 'Design system tokens defined in assets/tokens.css.') +

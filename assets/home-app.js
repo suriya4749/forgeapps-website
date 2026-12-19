@@ -101,22 +101,24 @@
       return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
     });
     showcaseGrid.innerHTML = ordered.map(function (a) {
-      var secondary = (a.stage === 'live' && a.playUrl)
-        ? '<a class="btn btn-secondary" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-store-click">Get it on Google Play</a>'
-        : '<a class="btn btn-secondary" href="' + esc(url('contact/?app=' + encodeURIComponent(a.slug) + '&topic=launch')) + '">Request launch note</a>';
-      return '<article class="product-row" data-slug="' + esc(a.slug) + '" data-reveal>' +
-        '<div class="product-row-body">' +
-          '<div class="product-row-head">' +
-            '<h3 class="product-row-title">' + esc(a.name) + '</h3>' +
+      var shot = a.screens && a.screens[0];
+      var play = (a.stage === 'live' && a.playUrl)
+        ? '<a class="text-link" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-store-click">Get it on Google Play</a>'
+        : '';
+      return '<article class="product-card" data-slug="' + esc(a.slug) + '" data-reveal>' +
+        (shot ? '<div class="product-card-media"><img src="' + esc(url(shot.src || shot)) + '" alt="' + esc(a.name) + ' app screen" width="540" height="960" loading="lazy"></div>' : '') +
+        '<div class="product-card-body">' +
+          '<div class="product-card-head">' +
+            '<img src="' + esc(url(a.icon)) + '" alt="" width="44" height="44">' +
+            '<div><h3 class="product-card-title">' + esc(a.name) + '</h3>' +
+            '<span class="product-card-cat">' + esc(a.kind) + ' · ' + esc(a.platform) + '</span></div>' +
             '<span class="status-badge" data-stage="' + esc(a.stage) + '">' + esc(STAGE_LABEL[a.stage] || a.stage) + '</span>' +
-            '<span class="product-row-cat">' + esc(a.kind) + '</span>' +
           '</div>' +
-          '<p class="product-row-tagline">' + esc(a.tagline) + '</p>' +
-          '<p class="product-row-desc">' + esc((a.about && a.about[0]) || a.tagline) + '</p>' +
-        '</div>' +
-        '<div class="product-row-actions">' +
-          secondary +
-          '<a class="btn btn-primary" href="' + esc(url(a.slug + '/')) + '" aria-label="View ' + esc(a.name) + '"><span>View<span class="product-row-name-sm"> ' + esc(a.name) + '</span></span> →</a>' +
+          '<p class="product-card-tagline">' + esc(a.tagline) + '</p>' +
+          '<p class="product-card-desc">' + esc((a.about && a.about[0]) || a.tagline) + '</p>' +
+          '<div class="product-card-actions">' +
+            '<a class="btn btn-primary" href="' + esc(url(a.slug + '/')) + '">View ' + esc(a.name) + ' →</a>' + play +
+          '</div>' +
         '</div>' +
       '</article>';
     }).join('');
