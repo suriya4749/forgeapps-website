@@ -854,7 +854,7 @@ p {
 }
 
 /* ==========================================================================
-   NAVIGATION: centred tabs, two-column phone menu, smooth page changes
+   NAVIGATION: centred desktop tabs, smooth page changes
    ========================================================================== */
 .site-nav { flex: 1; justify-content: flex-end; gap: 0; }
 .site-nav .site-nav-link { margin: 0; padding: 8px 14px; background: #F1F5F9; border-radius: 0; }
@@ -862,9 +862,6 @@ p {
 .site-nav .site-nav-link:first-child { margin-left: auto; padding-left: 18px; border-radius: 99px 0 0 99px; }
 .site-nav .site-nav-link:nth-last-child(2) { margin-right: auto; padding-right: 18px; border-radius: 0 99px 99px 0; }
 .site-nav .site-nav-link[aria-current="page"] { background: #2563EB; color: #FFFFFF; border-radius: 99px; }
-.mobile-drawer .mobile-drawer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.mobile-drawer .mobile-drawer-links a { margin: 0; padding: 18px 14px; border: 1px solid #E2E8F0; border-radius: 14px; }
-.mobile-drawer .mobile-drawer-links a[aria-current="page"] { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
 
 /* Browsers with cross-page view transitions slide the blue pill and bring the page in.
    Others simply load the next page as before. */
