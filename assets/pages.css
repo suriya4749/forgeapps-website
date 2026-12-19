@@ -2618,7 +2618,7 @@ dialog.lightbox figcaption {
 .eco-node-num {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   color: #60A5FA;
   margin-bottom: 6px;
 }
@@ -2994,7 +2994,7 @@ dialog.lightbox figcaption {
 .ab-vis-center span {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   color: #60A5FA;
   letter-spacing: 0.1em;
 }
@@ -3339,3 +3339,5 @@ dialog.lightbox figcaption {
     transform: none;
   }
 }
+
+.eco-arch-section .eyebrow-light { color: #94A3B8; }
