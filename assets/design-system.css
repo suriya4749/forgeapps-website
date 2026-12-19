@@ -18,8 +18,10 @@ html {
   }
 }
 
-html.no-scroll {
+html.no-scroll,
+html.no-scroll body {
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 body {
@@ -156,14 +158,28 @@ p {
   line-height: 1;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color var(--dur-fast) var(--ease-out),
-              border-color var(--dur-fast) var(--ease-out),
-              color var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-hover) var(--ease-out),
+              border-color var(--dur-hover) var(--ease-out),
+              color var(--dur-hover) var(--ease-out),
+              box-shadow var(--dur-hover) var(--ease-out),
+              transform var(--dur-press) var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
 }
 
 .btn:active {
   transform: translateY(1px);
+  transition-duration: 80ms;
+}
+
+.btn svg {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.btn:hover svg {
+  transform: translateX(2px);
 }
 
 .btn-primary {
@@ -217,7 +233,7 @@ p {
   font-size: var(--text-support);
   font-weight: 600;
   color: var(--color-blue);
-  transition: color var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-hover) var(--ease-out);
 }
 
 .text-link:hover {
@@ -225,7 +241,7 @@ p {
 }
 
 .text-link svg {
-  transition: transform var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-hover) var(--ease-out);
 }
 
 .text-link:hover svg {
@@ -408,6 +424,12 @@ p {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
+  transition: box-shadow var(--dur-nav) var(--ease-out), background-color var(--dur-nav) var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 8px 24px -12px rgba(16, 24, 40, 0.12);
 }
 
 .site-header-inner {
@@ -521,7 +543,7 @@ p {
   height: 1.75px;
   background: currentColor;
   border-radius: 2px;
-  transition: transform var(--dur-fast) var(--ease-out), top var(--dur-fast) var(--ease-out), opacity var(--dur-fast);
+  transition: transform var(--dur-nav) var(--ease-out), opacity var(--dur-press) var(--ease-out);
 }
 
 .nav-toggle-lines i:nth-child(1) { top: 1px; }
@@ -529,15 +551,13 @@ p {
 .nav-toggle-lines i:nth-child(3) { top: 11px; }
 
 .nav-toggle[aria-expanded="true"] .nav-toggle-lines i:nth-child(1) {
-  top: 6px;
-  transform: rotate(45deg);
+  transform: translateY(5px) rotate(45deg);
 }
 .nav-toggle[aria-expanded="true"] .nav-toggle-lines i:nth-child(2) {
   opacity: 0;
 }
 .nav-toggle[aria-expanded="true"] .nav-toggle-lines i:nth-child(3) {
-  top: 6px;
-  transform: rotate(-45deg);
+  transform: translateY(-5px) rotate(-45deg);
 }
 
 /* Mobile navigation drawer */
@@ -555,6 +575,15 @@ p {
   flex-direction: column;
   justify-content: space-between;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity var(--dur-nav) var(--ease-out), transform var(--dur-nav) var(--ease-out);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  transform: none;
 }
 
 .mobile-drawer-links {
@@ -746,26 +775,57 @@ p {
 }
 
 /* ==========================================================================
-   SCROLL REVEAL (Always visible; subtle transition when entered)
+   SCROLL REVEAL
+   Content is visible by default. It is only hidden once public.js has set up
+   its IntersectionObserver and added `reveal-ready` to <html>, so no-JS,
+   no-IntersectionObserver, script errors, print and reduced-motion all show
+   everything. Only opacity and transform animate (no layout changes).
    ========================================================================== */
-.js [data-reveal] {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+.reveal-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
 }
 
-.js [data-reveal].is-visible {
+.reveal-ready [data-reveal] {
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * var(--stagger-step));
+}
+
+.reveal-ready [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
 
+/* public.js removes data-reveal once the transition has finished, so hover
+   transitions on revealed cards are never delayed or overridden. */
+
+@media print {
+  .reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — remove non-essential motion, keep every interaction working
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal]:not(.is-visible) {
     opacity: 1;
     transform: none;
-    transition: none;
   }
-  .btn, .text-link, .site-nav-link {
-    transition: none;
+  .btn:hover, .btn:hover svg, .text-link:hover svg {
+    transform: none;
   }
 }

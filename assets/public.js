@@ -26,7 +26,19 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   };
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mqReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = !!(mqReduce && mqReduce.matches);
+  if (mqReduce && mqReduce.addEventListener) mqReduce.addEventListener('change', function (e) { reduce = e.matches; });
+  // One rAF-throttled wrapper for anything that must follow scrolling.
+  var rafThrottle = function (fn) {
+    var queued = false;
+    return function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; fn(); });
+    };
+  };
+  window.forgeRaf = rafThrottle;
 
   var STAGE_LABEL = {
     live: 'On Google Play',
@@ -113,31 +125,87 @@
       '</div>';
   }
 
-  var navToggle = $('#nav-toggle');
-  var drawer = $('#mobile-drawer');
-  if (navToggle && drawer) {
-    var setMenu = function (open) {
-      drawer.hidden = !open;
-      navToggle.setAttribute('aria-expanded', String(open));
-      navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  // ---------- Mobile navigation (shared by every page, including the home page) ----------
+  // Behaviour: focus moves into the menu, Tab is trapped between the toggle and the menu links,
+  // the page behind is inert, Escape / link / logo / outside click / desktop width all close it,
+  // focus returns to the toggle after Escape, and scrolling is locked while open.
+  function initNav() {
+    var toggle = $('#nav-toggle'), drawer = $('#mobile-drawer');
+    if (!toggle || !drawer || toggle.getAttribute('data-nav-ready')) return;
+    toggle.setAttribute('data-nav-ready', '1');
+    var header = toggle.closest('.site-header');
+    var isOpen = !drawer.hidden, hideTimer = 0;
+    var behind = function () { return $$('#main, .site-footer'); };
+    var focusables = function () {
+      return [toggle].concat($$('a[href], button:not([disabled])', drawer)).filter(function (el) { return el.offsetParent !== null || el === toggle; });
+    };
+
+    function setMenu(open, restoreFocus) {
+      if (open === isOpen) return;
+      isOpen = open;
+      clearTimeout(hideTimer);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
       document.documentElement.classList.toggle('no-scroll', open);
+      behind().forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
       if (open) {
+        drawer.hidden = false;
+        void drawer.offsetWidth;                    // commit the closed state so the transition runs
+        drawer.classList.add('is-open');
         var first = drawer.querySelector('a');
         if (first) first.focus({ preventScroll: true });
+      } else {
+        drawer.classList.remove('is-open');
+        if (reduce) drawer.hidden = true;
+        else hideTimer = setTimeout(function () { if (!isOpen) drawer.hidden = true; }, 260);
+        if (restoreFocus) toggle.focus({ preventScroll: true });
       }
-    };
-    navToggle.addEventListener('click', function () { setMenu(drawer.hidden); });
+    }
+    toggle.addEventListener('click', function () { setMenu(!isOpen); });
     drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    if (header) header.addEventListener('click', function (e) { if (isOpen && e.target.closest('.brand-lockup')) setMenu(false); });
+    document.addEventListener('click', function (e) {          // outside: the header strip next to the toggle
+      if (isOpen && !drawer.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+    });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !drawer.hidden) { setMenu(false); navToggle.focus(); }
+      if (!isOpen) return;
+      if (e.key === 'Escape') { setMenu(false, true); return; }
+      if (e.key !== 'Tab') return;
+      var list = focusables(), i = list.indexOf(document.activeElement);
+      if (!list.length) return;
+      if (i === -1) { e.preventDefault(); list[1 % list.length].focus(); }
+      else if (e.shiftKey && i === 0) { e.preventDefault(); list[list.length - 1].focus(); }
+      else if (!e.shiftKey && i === list.length - 1) { e.preventDefault(); list[0].focus(); }
     });
     if (window.matchMedia) {
       var mq = window.matchMedia('(min-width: 961px)');
-      var onMq = function () { if (mq.matches && !drawer.hidden) setMenu(false); };
+      var onMq = function () { if (mq.matches && isOpen) setMenu(false); };
       if (mq.addEventListener) mq.addEventListener('change', onMq);
       else if (mq.addListener) mq.addListener(onMq);
     }
+    // Back/forward cache: never come back to a page with the menu stuck open.
+    window.addEventListener('pageshow', function (e) { if (e.persisted && isOpen) setMenu(false); });
   }
+  initNav();
+
+  // ---------- Header scroll state (IntersectionObserver sentinel: no scroll listener) ----------
+  (function () {
+    var h = $('.site-header');
+    if (!h) return;
+    if ('IntersectionObserver' in window) {
+      var s = document.createElement('div');
+      s.setAttribute('aria-hidden', 'true');
+      s.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:12px;pointer-events:none;visibility:hidden';
+      document.body.insertBefore(s, document.body.firstChild);
+      new IntersectionObserver(function (en) {
+        h.classList.toggle('is-scrolled', !en[en.length - 1].isIntersecting);
+      }).observe(s);
+    } else {
+      var upd = rafThrottle(function () { h.classList.toggle('is-scrolled', window.pageYOffset > 12); });
+      window.addEventListener('scroll', upd, { passive: true });
+      upd();
+    }
+  })();
 
   // ---------- Inject / Sync Footer ----------
   var footerHost = $('#site-footer-host');
@@ -226,30 +294,93 @@
     }
   }
 
-  // Scroll reveals
+  // ---------- Scroll reveals ----------
+  // One shared observer. Elements are tagged with data-reveal (by markup or by the selector list
+  // below), revealed once, then the attribute is removed so normal hover transitions take over.
+  // `reveal-ready` is added only after everything is wired, so content can never stay hidden.
+  var REVEAL_SELECTORS = [
+    '.section-header-split', '.section-header-row', '.company-principle', '.principle-row',
+    '.process-vstep', '.update-row', '.eco-arch-board', '.closing-panel',
+    '.product-editorial-row', '.app-showcase-row', '.plan-card', '.rvc', '.insight-entry',
+    '.eco-node-card', '.eco-life-step', '.eco-p-row', '.ab-belief-row', '.ab-snap-item',
+    '.feature-cell', '.support-link-card'
+  ].join(',');
+  var revealIO = null;
+  var release = function (el) {
+    el.__revealDone = true;
+    el.removeAttribute('data-reveal');
+    el.classList.remove('is-visible');
+    el.style.removeProperty('--reveal-i');
+  };
+  var showNow = function (el) { el.classList.add('is-visible'); setTimeout(function () { release(el); }, 700); };
+
   window.forgeObserveReveals = function () {
+    var de = document.documentElement;
+    $$(REVEAL_SELECTORS).forEach(function (el) { if (!el.hasAttribute('data-reveal') && !el.__revealDone) { el.setAttribute('data-reveal', ''); } });
     var els = $$('[data-reveal]:not(.is-visible)');
     if (!els.length) return;
-    if (reduce || !('IntersectionObserver' in window)) {
-      els.forEach(function (el) { el.classList.add('is-visible'); });
+    if (reduce || !('IntersectionObserver' in window)) {   // nothing is ever hidden in these cases
+      els.forEach(release);
       return;
     }
-    var vh = window.innerHeight || 900;
+    // Stagger siblings that enter together (max 5 steps).
+    var counts = new Map();
     els.forEach(function (el) {
-      if (el.getBoundingClientRect().top < vh * 1.05) el.classList.add('is-visible');
+      var n = counts.get(el.parentNode) || 0;
+      counts.set(el.parentNode, n + 1);
+      el.style.setProperty('--reveal-i', Math.min(n, 5));
     });
-    var rem = $$('[data-reveal]:not(.is-visible)');
-    if (!rem.length) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('is-visible');
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.04 });
-    rem.forEach(function (el) { io.observe(el); });
+    var vh = window.innerHeight || 900, first = !de.classList.contains('reveal-ready');
+    var rest = [];
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (first && r.top < vh * 0.92) release(el);   // already on screen at load: no animation
+      else rest.push(el);
+    });
+    de.classList.add('reveal-ready');
+    if (!rest.length) return;
+    if (!revealIO) {
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          revealIO.unobserve(e.target);
+          showNow(e.target);
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    }
+    rest.forEach(function (el) { revealIO.observe(el); });
   };
   window.forgeObserveReveals();
+
+  // ---------- Selector groups (architecture diagrams) ----------
+  // hover (mouse only) previews, click / Enter / Space commits, leaving the group reverts to the
+  // committed item. Touch and keyboard never rely on hover, so the three input types cannot
+  // fight over the state.
+  window.forgeBindSelector = function (opts) {
+    var items = opts.items, attr = opts.attr, group = opts.group || (items[0] && items[0].parentNode);
+    if (!items.length) return null;
+    var committed = opts.initial || items[0].getAttribute(attr), shown = null;
+    function show(key, isPreview) {
+      shown = key;
+      items.forEach(function (it) {
+        var k = it.getAttribute(attr);
+        it.classList.toggle('is-active', k === key);
+        it.setAttribute('aria-pressed', String(k === committed));
+      });
+      if (opts.onChange) opts.onChange(key, !!isPreview, committed);
+    }
+    function commit(key) { committed = key; show(key, false); }
+    items.forEach(function (it) {
+      var k = it.getAttribute(attr);
+      it.addEventListener('click', function () { commit(k); });
+      it.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && k !== shown) show(k, k !== committed); });
+    });
+    if (group) group.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse' && shown !== committed) show(committed, false);
+    });
+    commit(committed);
+    return { select: commit };
+  };
 
   // Analytics (cookie-free Umami)
   var A = F.analytics || {};

@@ -1,16 +1,11 @@
 /* ==========================================================================
-   FORGE APPS — HOMEPAGE 2.0 INTERACTIONS, DATA & ANALYTICS
-   Preserves assets/apps.js, assets/prices.js, ?preview=1, Umami, GA4 consent.
+   FORGE APPS — HOMEPAGE: product showcase, architecture diagrams, process
+   progress and updates. Shared behaviour (navigation, header state, scroll
+   reveals, analytics, footer data, Play-store links) lives in assets/public.js,
+   which index.html loads first.
    ========================================================================== */
 (function () {
   'use strict';
-
-  if (/[?&]preview=1/.test(location.search)) {
-    try {
-      var pv = JSON.parse(localStorage.getItem('forge-preview') || 'null');
-      if (pv && pv.apps) window.FORGE = pv;
-    } catch (e) {}
-  }
 
   var F = window.FORGE || { apps: [], updates: [] };
   var VIS = (F.apps || []).filter(function (a) { return !a.hidden; });
@@ -24,7 +19,9 @@
   };
   var url = function (p) { return !p ? '' : /^(data:|https?:|\/)/.test(p) ? p : root + p; };
   var bySlug = function (s) { return (F.apps || []).filter(function (a) { return a.slug === s; })[0]; };
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mqReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = function () { return !!(mqReduce && mqReduce.matches); };
+  var raf = window.forgeRaf || function (fn) { return fn; };
 
   var STAGE_LABEL = {
     live: 'On Google Play',
@@ -34,12 +31,6 @@
   };
 
   var CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-
-  var ICONS = {
-    instagram: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
-    youtube: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8zM9.8 15.1V8.9l5.7 3.1z"/></svg>',
-    facebook: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3.1h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H7.9v3.1h2.6V21z"/></svg>'
-  };
 
   var PRO_PRICE = (function () {
     try {
@@ -58,40 +49,6 @@
     return String(t).replace(/\s*₹[\d,]+\s*/g, PRO_PRICE ? ' ' + PRO_PRICE + ' ' : ' ').replace(/\s{2,}/g, ' ').trim();
   };
 
-  // Sticky header scroll state
-  var siteHeader = $('#site-header');
-  if (siteHeader) {
-    var onScrollHeader = function () {
-      siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
-    };
-    window.addEventListener('scroll', onScrollHeader, { passive: true });
-    onScrollHeader();
-  }
-
-  // Mobile navigation drawer
-  var navToggle = $('#nav-toggle');
-  var drawer = $('#mobile-drawer');
-  if (navToggle && drawer) {
-    var setMenu = function (open) {
-      drawer.hidden = !open;
-      navToggle.setAttribute('aria-expanded', String(open));
-      navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-      document.documentElement.classList.toggle('no-scroll', open);
-      if (open) {
-        var firstLink = drawer.querySelector('a');
-        if (firstLink) firstLink.focus({ preventScroll: true });
-      }
-    };
-    navToggle.addEventListener('click', function () { setMenu(drawer.hidden); });
-    drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !drawer.hidden) {
-        setMenu(false);
-        navToggle.focus();
-      }
-    });
-  }
-
   // Hero Engineering Core interactive capability nodes
   var CORE_DESC = {
     eng: 'Focused applications structured around clear daily tasks and zero unnecessary friction.',
@@ -103,21 +60,36 @@
   };
   var coreNodes = $$('[data-core]');
   var coreReadout = $('#core-readout-text');
-  if (coreNodes.length && coreReadout) {
-    var setCore = function (key) {
-      coreNodes.forEach(function (n) {
-        n.setAttribute('aria-pressed', String(n.getAttribute('data-core') === key));
-      });
+  var coreBox = $('#core-readout');
+  var coreLabel = $('#core-readout-label');
+  var coreStage = $('.hero-core');
+  if (coreNodes.length && coreReadout && window.forgeBindSelector) {
+    var CORE_NAME = {};
+    coreNodes.forEach(function (n) {
+      var parts = $$('span', n).map(function (x) { return x.textContent.trim(); });
+      CORE_NAME[n.getAttribute('data-core')] = parts.join(' · ');
+    });
+    var setCoreLines = function (key) {
       $$('[data-core-line]').forEach(function (l) {
         l.classList.toggle('is-active', l.getAttribute('data-core-line') === key);
       });
-      if (CORE_DESC[key]) coreReadout.textContent = CORE_DESC[key];
+      $$('[data-core-flow]').forEach(function (l) {
+        var k = l.getAttribute('data-core-flow');
+        l.classList.toggle('is-active', k === key || k === 'out');
+      });
     };
-    setCore('eng');
-    coreNodes.forEach(function (node) {
-      var k = node.getAttribute('data-core');
-      node.addEventListener('click', function () { setCore(k); });
-      node.addEventListener('mouseenter', function () { setCore(k); });
+    window.forgeBindSelector({
+      items: coreNodes,
+      attr: 'data-core',
+      group: coreStage,
+      initial: 'eng',
+      onChange: function (key, isPreview) {
+        setCoreLines(key);
+        // Only a committed choice is announced; hovering never talks to screen readers.
+        if (coreBox) coreBox.setAttribute('aria-live', isPreview ? 'off' : 'polite');
+        if (CORE_DESC[key]) coreReadout.textContent = CORE_DESC[key];
+        if (coreLabel && CORE_NAME[key]) coreLabel.textContent = CORE_NAME[key];
+      }
     });
   }
 
@@ -136,7 +108,7 @@
         '</figure>';
       }).join('');
 
-      var feats = (a.features || []).slice(0, 4).map(function (f) {
+      var feats = (a.features || a.points || []).slice(0, 4).map(function (f) {
         return '<span class="product-ed-feat">' + CHECK_SVG + esc(f) + '</span>';
       }).join('');
 
@@ -144,8 +116,12 @@
         ? '<a class="btn btn-secondary" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-store-click">Get it on Google Play</a>'
         : '<a class="btn btn-secondary" href="' + esc(url('contact/?app=' + encodeURIComponent(a.slug) + '&topic=launch')) + '">Request launch note</a>';
 
+      // facts are stored as ["Label", "Value"] pairs in apps.js; objects are accepted too
       var facts = (a.facts || []).slice(0, 3).map(function (fc) {
-        return '<div class="product-ed-meta-item"><dt>' + esc(fc.k || fc.label || '') + '</dt><dd>' + esc(localPrice(fc.v || fc.value || '')) + '</dd></div>';
+        var fk = Array.isArray(fc) ? fc[0] : (fc.k || fc.label || '');
+        var fv = Array.isArray(fc) ? fc[1] : (fc.v || fc.value || '');
+        if (!fk && !fv) return '';
+        return '<div class="product-ed-meta-item"><dt>' + esc(fk) + '</dt><dd>' + esc(localPrice(fv)) + '</dd></div>';
       }).join('');
 
       return '<article class="product-editorial-row' + (idx % 2 === 1 ? ' is-reversed' : '') + '" data-slug="' + esc(a.slug) + '" data-reveal>' +
@@ -167,36 +143,7 @@
         '<div class="product-ed-media">' + shotsHtml + '</div>' +
       '</article>';
     }).join('');
-  }
-
-  // Interactive Ecosystem Visualization
-  var CAP_DETAILS = {
-    eng: 'Product Engineering — Focused Android applications structured around clear daily tasks, responsive layouts, and zero unnecessary onboarding friction.',
-    data: 'Data Systems — Structured ingestion and matching pipelines, such as multi-store catalog matching in Sixty4.',
-    auto: 'Automation — Routine checks and alerts automated so products stay calm and responsive, like price-hit and due-date reminders.',
-    infra: 'Infrastructure — Managed cloud services kept as small as each product requires, prioritizing predictable behavior.',
-    ai: 'AI Integration — Used selectively where it removes tedious manual work, such as statement parsing in WealthOn.',
-    qual: 'Quality & Reliability — Closed testing cycles, plain-language privacy controls, and steady post-launch updates.'
-  };
-  var capNodes = $$('.eco-cap-node');
-  var ecoDetail = $('#eco-detail-text');
-  if (capNodes.length && ecoDetail) {
-    var setCap = function (key) {
-      capNodes.forEach(function (n) {
-        n.setAttribute('aria-pressed', String(n.getAttribute('data-cap') === key));
-      });
-      $$('.eco-line').forEach(function (l) {
-        var lineKey = l.getAttribute('data-eco-line');
-        l.classList.toggle('is-highlighted', lineKey === key || lineKey === 'root');
-      });
-      if (CAP_DETAILS[key]) ecoDetail.textContent = CAP_DETAILS[key];
-    };
-    setCap('eng');
-    capNodes.forEach(function (node) {
-      var key = node.getAttribute('data-cap');
-      node.addEventListener('click', function () { setCap(key); });
-      node.addEventListener('mouseenter', function () { setCap(key); });
-    });
+    if (window.forgeObserveReveals) window.forgeObserveReveals();
   }
 
   // Signature Shared Engineering interactive architecture
@@ -210,38 +157,66 @@
   };
   var ecoArchBtns = $$('[data-eco]');
   var ecoArchReadout = $('#eco-arch-readout');
-  if (ecoArchBtns.length && ecoArchReadout) {
-    var setEcoArch = function (key) {
-      ecoArchBtns.forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-eco') === key));
-      });
-      $$('[data-bridge]').forEach(function (l) {
-        l.classList.toggle('is-active', l.getAttribute('data-bridge') === key);
-      });
-      if (ECO_ARCH[key]) ecoArchReadout.textContent = ECO_ARCH[key];
-    };
-    setEcoArch('arch');
-    ecoArchBtns.forEach(function (btn) {
-      var k = btn.getAttribute('data-eco');
-      btn.addEventListener('click', function () { setEcoArch(k); });
-      btn.addEventListener('mouseenter', function () { setEcoArch(k); });
+  if (ecoArchBtns.length && ecoArchReadout && window.forgeBindSelector) {
+    window.forgeBindSelector({
+      items: ecoArchBtns,
+      attr: 'data-eco',
+      group: $('.eco-arch-board'),
+      initial: 'arch',
+      onChange: function (key, isPreview) {
+        $$('[data-bridge], [data-bridge-flow]').forEach(function (l) {
+          l.classList.toggle('is-active', (l.getAttribute('data-bridge') || l.getAttribute('data-bridge-flow')) === key);
+        });
+        ecoArchReadout.setAttribute('aria-live', isPreview ? 'off' : 'polite');
+        if (ECO_ARCH[key]) ecoArchReadout.textContent = ECO_ARCH[key];
+      }
     });
   }
 
-  // Scroll-linked Vertical Development Process progress fill
+  // Development process: the line fills as the section scrolls through the viewport.
+  // The scroll listener exists only while the section is on screen, runs at most once per
+  // frame, and animates transform (no layout).
   var processJourney = $('#process-journey');
   var processFill = $('#process-track-fill');
-  if (processJourney && processFill && !reduce) {
-    var updateProcess = function () {
-      var r = processJourney.getBoundingClientRect();
-      var vh = window.innerHeight || 900;
-      var pct = Math.max(0.18, Math.min(1, (vh - r.top) / (vh * 0.75)));
-      processFill.style.height = Math.round(pct * 100) + '%';
+  if (processJourney && processFill) {
+    var steps = $$('.process-vstep', processJourney);
+    var setStep = function (n) {
+      steps.forEach(function (st, i) { st.classList.toggle('is-active', i === n); st.classList.toggle('is-done', i < n); });
     };
-    window.addEventListener('scroll', updateProcess, { passive: true });
-    updateProcess();
-  } else if (processFill) {
-    processFill.style.height = '100%';
+    if (reduce() || !('IntersectionObserver' in window)) {
+      processFill.style.transform = 'scaleY(1)';
+      setStep(steps.length - 1);
+    } else {
+      var lastPct = -1;
+      var updateProcess = raf(function () {
+        var r = processJourney.getBoundingClientRect();
+        var vh = window.innerHeight || 900;
+        // 0 when the list top reaches 85% of the viewport height, 1 once it has scrolled through
+        var pct = (vh * 0.85 - r.top) / Math.max(1, r.height + vh * 0.25);
+        pct = Math.max(0.04, Math.min(1, pct));
+        if (Math.abs(pct - lastPct) < 0.002) return;
+        lastPct = pct;
+        processFill.style.transform = 'scaleY(' + pct.toFixed(3) + ')';
+        setStep(Math.min(steps.length - 1, Math.floor(pct * steps.length - 0.0001)));
+      });
+      processFill.style.transform = 'scaleY(0.04)';
+      setStep(0);
+      var listening = false;
+      new IntersectionObserver(function (en) {
+        var on = en[en.length - 1].isIntersecting;
+        if (on && !listening) {
+          window.addEventListener('scroll', updateProcess, { passive: true });
+          window.addEventListener('resize', updateProcess);
+          listening = true;
+          updateProcess();
+        } else if (!on && listening) {
+          window.removeEventListener('scroll', updateProcess);
+          window.removeEventListener('resize', updateProcess);
+          listening = false;
+          updateProcess();
+        }
+      }, { rootMargin: '10% 0px 10% 0px' }).observe(processJourney);
+    }
   }
 
   // Latest Updates Timeline
@@ -259,84 +234,18 @@
         '<span class="update-cat">' + esc(u.cat || 'Update') + '</span>' +
       '</div>';
     }).join('');
+    if (window.forgeObserveReveals) window.forgeObserveReveals();
   }
 
-  // Footer hydration
+  // Footer year (email, socials and product links are filled in by public.js)
   var footYear = $('#foot-year');
   if (footYear) footYear.textContent = String(new Date().getFullYear());
-  $$('[data-email]').forEach(function (el) {
-    if (!F.email) return;
-    el.textContent = F.email;
-    if (el.tagName === 'A') el.href = 'mailto:' + F.email;
-  });
-  $$('[data-socials]').forEach(function (el) {
-    el.innerHTML = ['instagram', 'youtube', 'facebook'].filter(function (k) { return F[k]; }).map(function (k) {
-      var names = { instagram: 'Instagram', youtube: 'YouTube', facebook: 'Facebook' };
-      return '<a href="' + esc(F[k]) + '" target="_blank" rel="noopener" aria-label="Forge Apps on ' + names[k] + '" title="' + names[k] + '">' + ICONS[k] + '</a>';
-    }).join('');
-  });
-  $$('[data-foot-apps]').forEach(function (el) {
-    el.innerHTML = VIS.map(function (a) {
-      return '<a href="' + esc(url(a.slug + '/')) + '">' + esc(a.name) + (a.stage !== 'live' ? ' <em>' + esc(STAGE_LABEL[a.stage] || a.stage) + '</em>' : '') + '</a>';
-    }).join('') + '<a href="' + esc(url('apps/')) + '">All Products</a>';
-  });
-  $$('[data-foot-legal]').forEach(function (el) {
-    el.innerHTML = '<a href="' + esc(url('privacy/')) + '">Website Privacy</a>' + VIS.map(function (a) {
-      return '<a href="' + esc(url(a.slug + '/privacy/')) + '">' + esc(a.name) + ' Privacy</a>';
-    }).join('');
-  });
 
-  // Analytics (cookie-free Umami + consent-gated GA4)
-  var A = F.analytics || {};
-  var isLiveHost = /(^|\.)forgeapps\.in$/.test(location.hostname) && !/[?&]preview=1/.test(location.search);
-  if (isLiveHost && A.umami && !$('script[data-website-id]')) {
-    var us = document.createElement('script');
-    us.defer = true;
-    us.src = 'https://cloud.umami.is/script.js';
-    us.setAttribute('data-website-id', A.umami);
-    us.setAttribute('data-domains', 'forgeapps.in,www.forgeapps.in');
-    document.head.appendChild(us);
-  }
-  if (isLiveHost && A.cloudflare && !$('script[data-cf-beacon]')) {
-    var cs = document.createElement('script');
-    cs.defer = true;
-    cs.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-    cs.setAttribute('data-cf-beacon', JSON.stringify({ token: A.cloudflare }));
-    document.head.appendChild(cs);
-  }
-  if (A.ga4 && !$('script[src*="consent.js"]')) {
-    var gs = document.createElement('script');
-    gs.defer = true;
-    gs.src = 'assets/consent.js';
-    document.head.appendChild(gs);
-  }
-
-  window.forgeTrack = function (name, data) {
-    try {
-      if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data || {});
-      if (typeof window.faGA === 'function') window.faGA(name, data || {});
-    } catch (e) {}
-  };
-
-  document.addEventListener('click', function (e) {
-    var el = e.target.closest && e.target.closest('a,button');
-    if (!el) return;
-    var h = el.getAttribute('href') || '';
-    var slugEl = el.closest('[data-slug]');
-    var appSlug = slugEl ? slugEl.getAttribute('data-slug') : '';
-    if (el.hasAttribute('data-track')) window.forgeTrack(el.getAttribute('data-track'), { app: appSlug });
-    else if (/play\.google\.com\/store/.test(h)) window.forgeTrack('play-store-click', { app: appSlug });
-  }, true);
-
-  // Android Play Store direct intent handler
-  if (/Android/i.test(navigator.userAgent)) {
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href*="play.google.com/store/apps/details"]');
-      if (!a) return;
-      var m = a.href.match(/[?&]id=([^&]+)/);
-      if (!m) return;
-      e.preventDefault();
-      location.href = 'market://details?id=' + m[1];
+  // Pause looping diagram animation while the diagrams are offscreen
+  if ('IntersectionObserver' in window) {
+    var loopIO = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { x.target.classList.toggle('is-offscreen', !x.isIntersecting); });
     });
+    $$('.hero-core, .eco-arch-board').forEach(function (el) { loopIO.observe(el); });
   }
 })();

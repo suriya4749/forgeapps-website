@@ -340,20 +340,18 @@
     deploy: 'Deployment environments — Controlled release pipelines for web and mobile builds.',
     ops: 'Operational monitoring — Aggregate, consent-respecting site analytics and reliability checks.'
   };
-  var btns = document.querySelectorAll('[data-layer-node]');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-layer-node]'));
   var out = document.getElementById('eco-layer-detail');
-  if (btns.length && out) {
-    btns.forEach(function (b) {
-      var activate = function () {
-        btns.forEach(function (x) {
-          x.classList.toggle('is-active', x === b);
-          x.setAttribute('aria-pressed', String(x === b));
-        });
-        var k = b.getAttribute('data-layer-node');
-        if (DETAILS[k]) out.textContent = DETAILS[k];
-      };
-      b.addEventListener('click', activate);
-      b.addEventListener('mouseenter', activate);
+  if (btns.length && out && window.forgeBindSelector) {
+    window.forgeBindSelector({
+      items: btns,
+      attr: 'data-layer-node',
+      group: btns[0].closest('section') || btns[0].parentNode,
+      initial: (btns.filter(function (b) { return b.classList.contains('is-active'); })[0] || btns[0]).getAttribute('data-layer-node'),
+      onChange: function (key, isPreview) {
+        out.setAttribute('aria-live', isPreview ? 'off' : 'polite');
+        if (DETAILS[key]) out.textContent = DETAILS[key];
+      }
     });
   }
 })();
