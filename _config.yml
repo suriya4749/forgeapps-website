@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll): keep internal notes and source files off forgeapps.in
+exclude:
+  - docs
+  - brand
+  - CLAUDE.md
+  - README.md

@@ -78,7 +78,8 @@
         l.classList.toggle('is-active', k === key);
       });
     };
-    window.forgeBindSelector({
+    var autoStep = false;
+    var selector = window.forgeBindSelector({
       items: coreNodes,
       attr: 'data-core',
       group: coreStage,
@@ -87,11 +88,27 @@
         setCoreLines(key);
         if (coreStage) coreStage.style.setProperty('--core-idx', String(coreNodes.findIndex(function (n) { return n.getAttribute('data-core') === key; })));
         // Only a committed choice is announced; hovering never talks to screen readers.
-        if (coreBox) coreBox.setAttribute('aria-live', isPreview ? 'off' : 'polite');
+        if (coreBox) coreBox.setAttribute('aria-live', isPreview || autoStep ? 'off' : 'polite');
         if (CORE_DESC[key]) coreReadout.textContent = CORE_DESC[key];
         if (coreLabel && CORE_NAME[key]) coreLabel.textContent = CORE_NAME[key];
+        if (coreBox) { coreBox.classList.remove('is-swap'); void coreBox.offsetWidth; coreBox.classList.add('is-swap'); }
       }
     });
+
+    // Steps through the six areas by itself; the visitor's first click or key press ends it for good.
+    if (selector && coreStage && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var step = 0;
+      var timer = setInterval(function () {
+        if (document.hidden || coreStage.matches(':hover, :focus-within, .is-offscreen')) return;
+        step = (step + 1) % coreNodes.length;
+        autoStep = true;
+        selector.select(coreNodes[step].getAttribute('data-core'));
+        autoStep = false;
+      }, 3200);
+      var stop = function () { clearInterval(timer); };
+      coreStage.addEventListener('pointerdown', stop);
+      coreStage.addEventListener('keydown', stop);
+    }
   }
 
   // Editorial Product Showcase
@@ -101,22 +118,24 @@
       return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
     });
     showcaseGrid.innerHTML = ordered.map(function (a) {
-      var secondary = (a.stage === 'live' && a.playUrl)
-        ? '<a class="btn btn-secondary" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-store-click">Get it on Google Play</a>'
-        : '<a class="btn btn-secondary" href="' + esc(url('contact/?app=' + encodeURIComponent(a.slug) + '&topic=launch')) + '">Request launch note</a>';
-      return '<article class="product-row" data-slug="' + esc(a.slug) + '" data-reveal>' +
-        '<div class="product-row-body">' +
-          '<div class="product-row-head">' +
-            '<h3 class="product-row-title">' + esc(a.name) + '</h3>' +
+      var shot = a.screens && a.screens[0];
+      var play = (a.stage === 'live' && a.playUrl)
+        ? '<a class="text-link play-link" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-store-click">Get it on Google Play</a>'
+        : '';
+      return '<article class="product-card" data-slug="' + esc(a.slug) + '" data-reveal>' +
+        (shot ? '<div class="product-card-media"><img src="' + esc(url(shot.src || shot)) + '" alt="' + esc(a.name) + ' app screen" width="540" height="960" loading="lazy"></div>' : '') +
+        '<div class="product-card-body">' +
+          '<div class="product-card-head">' +
+            '<img src="' + esc(url(a.icon)) + '" alt="" width="44" height="44">' +
+            '<div><h3 class="product-card-title">' + esc(a.name) + '</h3>' +
+            '<span class="product-card-cat">' + esc(a.kind) + ' · ' + esc(a.platform) + '</span></div>' +
             '<span class="status-badge" data-stage="' + esc(a.stage) + '">' + esc(STAGE_LABEL[a.stage] || a.stage) + '</span>' +
-            '<span class="product-row-cat">' + esc(a.kind) + '</span>' +
           '</div>' +
-          '<p class="product-row-tagline">' + esc(a.tagline) + '</p>' +
-          '<p class="product-row-desc">' + esc((a.about && a.about[0]) || a.tagline) + '</p>' +
-        '</div>' +
-        '<div class="product-row-actions">' +
-          secondary +
-          '<a class="btn btn-primary" href="' + esc(url(a.slug + '/')) + '" aria-label="View ' + esc(a.name) + '"><span>View<span class="product-row-name-sm"> ' + esc(a.name) + '</span></span> →</a>' +
+          '<p class="product-card-tagline">' + esc(a.tagline) + '</p>' +
+          '<p class="product-card-desc">' + esc((a.about && a.about[0]) || a.tagline) + '</p>' +
+          '<div class="product-card-actions">' +
+            '<a class="btn btn-primary" href="' + esc(url(a.slug + '/')) + '">View ' + esc(a.name) + ' →</a>' + play +
+          '</div>' +
         '</div>' +
       '</article>';
     }).join('');

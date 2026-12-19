@@ -18,25 +18,7 @@
   var b64Buf = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
 
   var STAGES = [['idea', 'Idea'], ['build', 'Build'], ['test', 'Test'], ['live', 'Live']];
-  var DEFAULT_COLORS = { bg: '#101828', bg2: '#0B1120', accent: '#2563EB', accent2: '#F97316', soft: '#E2E8F0', text: '#FFFFFF', btnBg: '#2563EB', btnText: '#FFFFFF' };
-  var COLOR_LABELS = { bg: 'Panel background', bg2: 'Secondary background', accent: 'Primary accent', accent2: 'Secondary accent', soft: 'Soft tint', text: 'Text on panel', btnBg: 'Button background', btnText: 'Button text' };
-  var SEC = {
-    featured: ['Featured product', 'Spotlight product configuration'],
-    work: ['Product portfolio', 'Portfolio display order and visibility'],
-    reviews: ['Google Play reviews', 'Display verified reviews from assets/reviews.json'],
-    why: ['Company positioning', 'Editorial positioning and shared foundations'],
-    how: ['Build process', 'Six-stage development sequence'],
-    stats: ['Portfolio metrics', 'Factual counts derived from live products and reviews'],
-    founder: ['Company story', 'About Forge Apps summary'],
-    early: ['Closed testing', 'Tester opt-in section (shown when testUrl is configured)'],
-    news: ['Latest updates', 'Three most recent release log items'],
-    faq: ['Questions', 'FAQ entries managed in Website Content'],
-    contact: ['Closing CTA', 'Final call-to-action panel']
-  };
-  var TABS = { home: 'Home', apps: 'Products', about: 'About', updates: 'Updates', approach: 'Ecosystem', contact: 'Contact' };
-  var STAT_TILES = { rating: ['Play rating', 'Average stars from Reviews'], reviews: ['Reviews on Google Play', 'Verified ratings or reviews'], updates: ['Updates shipped', 'Counted from Updates & Insights'], apps: ['Active products', 'Visible products in portfolio'] };
-  var LINKS = ['#products', '#foundations', '#how-we-build', '#updates', 'apps/', 'ecosystem/', 'about/', 'insights/', 'contact/', 'contact/?topic=idea', 'contact/?topic=launch'];
-
+  var DEFAULT_COLORS = { bg: '#0F172A', bg2: '#0B1120', accent: '#2563EB', accent2: '#2563EB', soft: '#E2E8F0', text: '#FFFFFF', btnBg: '#2563EB', btnText: '#FFFFFF' };
   var I = {
     home: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
@@ -56,10 +38,10 @@
   };
   var ico = function (n, s) { return '<svg width="' + (s || 16) + '" height="' + (s || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || I.grid) + '</svg>'; };
   var LOGO = function (light) {
-    var mainFill = light ? '#FFFFFF' : '#101828', cutFill = light ? '#101828' : '#FFFFFF';
+    var mainFill = light ? '#FFFFFF' : '#0F172A', cutFill = light ? '#0F172A' : '#FFFFFF';
     return '<svg width="26" height="26" viewBox="10 22 80 72" aria-hidden="true"><g transform="translate(0,3)">' +
       '<path transform="translate(0,14)" d="M16 42 H80 a4 4 0 0 1 4 4 V50 a4 4 0 0 1 -4 4 H66 L60 64 H68 V74 H32 V64 H40 L34 54 H30 C22 54 16 49 16 42 Z" fill="' + mainFill + '"/>' +
-      '<rect x="40" y="36" width="20" height="20" rx="5" fill="#F97316"/>' +
+      '<rect x="40" y="36" width="20" height="20" rx="5" fill="#2563EB"/>' +
       '<g fill="' + cutFill + '"><rect x="43.5" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="39.5" width="5.5" height="5.5" rx="1.4"/><rect x="43.5" y="47" width="5.5" height="5.5" rx="1.4"/><rect x="51" y="49" width="5.5" height="1.6" rx=".8"/><rect x="52.95" y="47.05" width="1.6" height="5.5" rx=".8"/></g>' +
       '<g transform="translate(50,29.5) rotate(-25 0 6)" fill="' + mainFill + '"><rect x="5" y="-6" width="31" height="5" rx="2.5"/><rect x="-6" y="-12" width="12" height="18" rx="2"/></g>' +
       '</g></svg>';
@@ -68,30 +50,15 @@
 
   /* ---------------- state ---------------- */
   var state, orig, prices, origPrices, pending = {}, existingSlugs = [];
-  var view = 'overview', contentTab = 'hero', appTab = 'details', pricingApp = null, pvMode = 'dt';
+  var view = 'overview', appTab = 'details', pricingApp = null;
   var gh = { repo: 'suriya4749/forgeapps-website', branch: 'main', token: '', ok: false, expires: '' };
   var RVDATA = null, RVLOAD = false, COMMITS = null, COMMITS_ERR = '';
 
   function withDefaults(F) {
     F = clone(F || {}); F.apps = F.apps || []; F.updates = F.updates || [];
     F.analytics = F.analytics || { umami: '', cloudflare: '' };
-    F.faq = F.faq || [];
-    F.home = F.home || {};
-    F.home.hero = F.home.hero || { label: '', title: 'Independent products.\nShared foundations.', text: '', textPhone: '', btn1: { text: 'Explore Products', href: '#products' }, btn2: { text: 'Discover Our Approach', href: '#foundations' }, screens: [], stamp: '' };
-    var have = (F.home.sections || []).map(function (s) { return s.id; });
-    F.home.sections = (F.home.sections || []).filter(function (s) { return SEC[s.id]; });
-    Object.keys(SEC).forEach(function (k) { if (have.indexOf(k) === -1) F.home.sections.push({ id: k, desktop: true, phone: true }); });
-    F.theme = F.theme || 'soft'; if (F.playName == null) F.playName = 'Forge Apps Labs'; if (F.playDevUrl == null) F.playDevUrl = '';
-    F.home.pitch = F.home.pitch || { app: '', title: '', text: '' };
-    F.home.follow = F.home.follow || {};
-    F.stats = F.stats && F.stats.tiles ? F.stats : { tiles: ['rating', 'reviews', 'updates', 'apps'], custom: [] }; F.stats.custom = F.stats.custom || [];
+    if (F.playName == null) F.playName = 'Forge Apps Labs'; if (F.playDevUrl == null) F.playDevUrl = '';
     F.reviews = F.reviews || {}; F.reviews.apps = F.reviews.apps || {}; F.reviews.hide = F.reviews.hide || []; F.reviews.pin = F.reviews.pin || []; F.reviews.rating = F.reviews.rating || {};
-    F.home.hero.screens = (F.home.hero.screens || []).map(function (x) { return typeof x === 'string' ? { src: x, label: '' } : x; });
-    F.phone = F.phone || {};
-    F.phone.topRight = F.phone.topRight || 'getapp'; F.phone.getApp = F.phone.getApp || 'auto'; F.phone.under = F.phone.under || 'socials';
-    var ht = (F.phone.tabs || []).map(function (t) { return t.id; });
-    F.phone.tabs = (F.phone.tabs || []).filter(function (t) { return TABS[t.id]; });
-    Object.keys(TABS).forEach(function (k) { if (ht.indexOf(k) === -1) F.phone.tabs.push({ id: k, on: false }); });
     return F;
   }
   function load(F, P) {
@@ -134,14 +101,9 @@
   function changes() {
     var out = [];
     var add = function (icon, text, file) { out.push([icon, text, file]); };
-    if (J(state.home.sections) !== J(orig.home.sections)) add('✎', 'Website Content: sections & order', 'apps.js');
-    if (J(state.home.hero) !== J(orig.home.hero)) add('✎', 'Website Content: hero configuration', 'apps.js');
-    if (J(state.home.pitch) !== J(orig.home.pitch) || J(state.home.follow) !== J(orig.home.follow) || J(state.stats) !== J(orig.stats)) add('✎', 'Website Content: featured & metrics', 'apps.js');
-    if (J(state.phone) !== J(orig.phone)) add('✎', 'Pages & Navigation: mobile view settings', 'apps.js');
-    if (J(state.faq) !== J(orig.faq)) add('✎', 'Website Content: FAQ entries', 'apps.js');
     if (J(state.updates) !== J(orig.updates)) add('✎', 'Updates & Insights feed', 'apps.js');
     if (J(state.reviews) !== J(orig.reviews)) add('✎', 'Reviews & Testimonials preferences', 'apps.js');
-    if (['email', 'youtube', 'instagram', 'facebook', 'formKey', 'analytics', 'playName', 'playDevUrl', 'theme'].some(function (k) { return J(state[k]) !== J(orig[k]); })) add('✎', 'Site settings, SEO & analytics', 'apps.js');
+    if (['email', 'youtube', 'instagram', 'facebook', 'formKey', 'analytics', 'playName', 'playDevUrl'].some(function (k) { return J(state[k]) !== J(orig[k]); })) add('✎', 'Site settings, SEO & analytics', 'apps.js');
     var os = orig.apps.map(function (a) { return a.slug; }), ns = state.apps.map(function (a) { return a.slug; });
     if (J(os.filter(function (s) { return ns.indexOf(s) > -1; })) !== J(ns.filter(function (s) { return os.indexOf(s) > -1; }))) add('↕', 'Product order', 'apps.js');
     state.apps.forEach(function (a) {
@@ -173,7 +135,7 @@
     if (c) { c.className = 'chg' + (n ? ' on' : ''); c.innerHTML = '<i></i><span>' + (n ? n + ' unpublished draft change' + (n > 1 ? 's' : '') : 'Published & in sync') + '</span>'; }
     var pb = $('#btn-publish'); if (pb) pb.disabled = !n;
   }
-  function touched() { updateStatus(); schedulePreview(); }
+  function touched() { updateStatus(); }
 
   /* ---------------- preview ---------------- */
   function previewData() {
@@ -182,21 +144,6 @@
     return s;
   }
   function writePreview() { try { localStorage.setItem('forge-preview', previewData()); return true; } catch (e) { return false; } }
-  var pvT;
-  function schedulePreview() {
-    clearTimeout(pvT);
-    pvT = setTimeout(function () {
-      var f = $('#pv-frame');
-      if (f && writePreview()) {
-        try {
-          var y = f.contentWindow.scrollY;
-          f.onload = function () { try { f.contentWindow.scrollTo(0, y); } catch (e) {} };
-          f.contentWindow.location.reload();
-        } catch (e) { f.src = f.src; }
-      }
-    }, 700);
-  }
-
   /* ---------------- image resize ---------------- */
   function readImage(file, maxW, maxH, type) {
     return new Promise(function (res, rej) {
@@ -204,7 +151,7 @@
       img.onload = function () {
         var s = Math.min(1, maxW / img.width, maxH / img.height), w = Math.round(img.width * s), h = Math.round(img.height * s);
         var c = document.createElement('canvas'); c.width = w; c.height = h;
-        var g = c.getContext('2d'); if (type === 'image/jpeg') { g.fillStyle = '#101828'; g.fillRect(0, 0, w, h); }
+        var g = c.getContext('2d'); if (type === 'image/jpeg') { g.fillStyle = '#0F172A'; g.fillRect(0, 0, w, h); }
         g.drawImage(img, 0, 0, w, h);
         var data = c.toDataURL(type, 0.86); URL.revokeObjectURL(u);
         res({ b64: data.split(',')[1], url: data });
@@ -385,11 +332,10 @@
   }
 
   /* ---------------- shell ---------------- */
-  function shell(inner, withPreview) {
+  function shell(inner) {
     var side = [
       ['WORKSPACE'],
       ['overview', 'Overview', ico('home')],
-      ['content', 'Website Content', ico('grid')],
       ['navigation', 'Pages & Navigation', ico('phone')],
       ['apps', 'Product Portfolio', ico('list')]
     ].concat(state.apps.map(function (a, i) {
@@ -413,9 +359,6 @@
       return '<button type="button" data-view="' + s[0] + '" class="' + (on ? 'on' : '') + '">' + s[2] + (s[2] ? '<span>' + s[1] + '</span>' : s[1]) + '</button>';
     }).join('');
 
-    var pv = withPreview ? '<aside class="pvw"><div class="seg" style="align-self:flex-start"><button type="button" data-pv="dt" class="' + (pvMode === 'dt' ? 'on' : '') + '">Desktop</button><button type="button" data-pv="ph" class="' + (pvMode === 'ph' ? 'on' : '') + '">Mobile</button></div>' +
-      '<div class="frame ' + pvMode + '"><iframe id="pv-frame" title="Live Draft Preview" src="../?preview=1"></iframe></div><p class="note">' + ico('eye', 14) + '<span>Draft preview via localStorage (?preview=1). Changes are not live until published.</span></p></aside>' : '';
-
     $('#app').innerHTML =
       '<div class="shell">' +
         '<aside class="side" aria-label="Workspace navigation">' +
@@ -428,11 +371,10 @@
             '<button type="button" class="b pvbtn" id="btn-preview">' + ico('eye', 14) + ' Preview</button>' +
             '<button type="button" class="b pri" id="btn-publish">Publish Changes</button>' +
           '</header>' +
-          '<div class="lay' + (withPreview ? ' pv' : '') + '"><main id="main">' + inner + '</main>' + pv + '</div>' +
+          '<div class="lay"><main id="main">' + inner + '</main></div>' +
         '</div>' +
       '</div>';
 
-    if (withPreview) writePreview();
     updateStatus();
   }
 
@@ -465,7 +407,7 @@
       '</div>' +
       '<div class="cols">' +
         '<div class="box pad"><h3>Quick actions</h3><p class="hint">Jump directly to common editorial workflows.</p>' +
-          '<div class="row"><button type="button" class="b pri" data-view="apps">Manage Products</button><button type="button" class="b" data-view="news">Post Update</button><button type="button" class="b" data-view="content">Edit Homepage</button><button type="button" class="b" data-view="history">View History</button></div>' +
+          '<div class="row"><button type="button" class="b pri" data-view="apps">Manage Products</button><button type="button" class="b" data-view="news">Post Update</button><button type="button" class="b" data-view="history">View History</button></div>' +
         '</div>' +
         '<div class="box pad"><h3>Pre-publish validation</h3><p class="hint">Automated schema and link checks run on the current draft.</p>' +
           '<div class="inner">' + val.checks.map(function (c) { return '<div class="val-row"><span class="val-pill ' + c.level + '">' + c.level + '</span><span>' + esc(c.text) + '</span></div>'; }).join('') + '</div>' +
@@ -473,47 +415,6 @@
       '</div>' +
       '<div class="box pad"><h3>Operational scope &amp; Contact Inbox note</h3><p class="hint" style="margin:0">Contact form enquiries from <a href="../contact/" target="_blank" rel="noopener">/contact/</a> are delivered directly to <b>' + esc(state.email) + '</b> via Web3Forms. No server-side inbox database exists in this static GitHub Pages architecture.</p></div>'
     );
-  }
-
-  function vContent() {
-    var tabs = '<div class="tabs">' +
-      [['hero', 'Hero & Portfolio'], ['sections', 'Sections & Order'], ['faq', 'FAQ'], ['extras', 'Metrics & Follow']].map(function (t) {
-        return '<button type="button" data-ctab="' + t[0] + '" class="' + (contentTab === t[0] ? 'on' : '') + '">' + t[1] + '</button>';
-      }).join('') + '</div>';
-
-    var body = '';
-    if (contentTab === 'hero') {
-      var h = state.home.hero, P = 'home.hero.';
-      var dl = '<datalist id="links">' + LINKS.map(function (l) { return '<option value="' + l + '">'; }).join('') + '</datalist>';
-      body = '<div class="box pad"><h3>Hero Copy &amp; Actions</h3><p class="hint">Stored in assets/apps.js for admin synchronization and preview.</p>' +
-        fld('Eyebrow label', P + 'label', h.label) +
-        fld('Main headline', P + 'title', h.title, { ta: true }) +
-        '<div class="cols">' + fld('Supporting copy (desktop)', P + 'text', h.text, { ta: true, max: 160 }) + fld('Supporting copy (mobile)', P + 'textPhone', h.textPhone, { ta: true, max: 110 }) + '</div>' +
-        '<div class="cols">' + fld('Primary CTA text', P + 'btn1.text', (h.btn1 || {}).text) + fld('Primary CTA target', P + 'btn1.href', (h.btn1 || {}).href, { list: 'links' }) + '</div>' +
-        '<div class="cols">' + fld('Secondary CTA text', P + 'btn2.text', (h.btn2 || {}).text) + fld('Secondary CTA target', P + 'btn2.href', (h.btn2 || {}).href, { list: 'links' }) + '</div>' + dl + '</div>';
-    } else if (contentTab === 'sections') {
-      var rows = '<div class="rw hd"><span style="width:58px"></span><span class="grow">Section</span><span class="c">Desktop</span><span class="c">Phone</span><span style="width:70px"></span></div>' +
-        state.home.sections.map(function (s, i) {
-          var p = 'home.sections.' + i;
-          return dragRow('home.sections', i, s.desktop === false && s.phone === false ? 'off' : '') + GRIP + '<span class="num">' + ('0' + (i + 1)).slice(-2) + '</span><span class="grow"><b>' + esc(SEC[s.id][0]) + '</b><small>' + esc(SEC[s.id][1]) + '</small></span>' +
-            '<span class="c">' + tg(p + '.desktop', s.desktop !== false) + '</span><span class="c">' + tg(p + '.phone', s.phone !== false) + '</span><span style="width:70px;display:flex;gap:4px">' + moveBtns('home.sections', i) + '</span></div>';
-        }).join('');
-      body = '<div class="box rows">' + rows + '</div><button type="button" class="b sm" data-act="reset-sections">Reset section order</button>';
-    } else if (contentTab === 'faq') {
-      body = '<div class="row" style="margin-bottom:14px"><button type="button" class="b dk" data-act="add-faq">+ Add FAQ item</button></div>' +
-        (state.faq.map(function (f, i) {
-          return '<div class="box pad" draggable="true" data-dlist="faq" data-di="' + i + '"><div class="row" style="margin-bottom:8px">' + GRIP + '<span class="num">' + ('0' + (i + 1)).slice(-2) + '</span><span style="flex:1"></span>' + moveBtns('faq', i) + delBtn('faq', i) + '</div>' +
-            fld('Question', 'faq.' + i + '.q', f.q) + fld('Answer (supports [label](url))', 'faq.' + i + '.a', f.a, { ta: true }) + '</div>';
-        }).join('') || '<div class="box pad"><p class="empty">No FAQ entries configured.</p></div>');
-    } else {
-      var pi = state.home.pitch, opts = '<option value="">None</option>' + state.apps.filter(function (a) { return !a.hidden; }).map(function (a) { return '<option value="' + esc(a.slug) + '"' + (pi.app === a.slug ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join('');
-      var T = state.stats.tiles, keys = T.concat(Object.keys(STAT_TILES).filter(function (k) { return T.indexOf(k) === -1; }));
-      var tiles = keys.map(function (k) { var on = T.indexOf(k) > -1, i = T.indexOf(k); return '<div class="rw' + (on ? '' : ' off') + '"><span class="grow"><b>' + STAT_TILES[k][0] + '</b><small>' + STAT_TILES[k][1] + '</small></span><button type="button" class="tg' + (on ? ' on' : '') + '" data-act="tile" data-k="' + k + '" aria-pressed="' + on + '"></button>' + (on ? moveBtns('stats.tiles', i) : '<span style="width:64px"></span>') + '</div>'; }).join('');
-      body = '<div class="box pad"><h3>Featured product metadata</h3><label class="f"><span>Featured product</span><select data-bind="home.pitch.app">' + opts + '</select></label>' +
-        fld('Featured title', 'home.pitch.title', pi.title) + fld('Featured summary', 'home.pitch.text', pi.text) + '</div>' +
-        '<div class="box pad"><h3>Portfolio metrics</h3><p class="hint">Only verified counts derived from real products and Play reviews are displayed.</p><div class="inner rows">' + tiles + '</div></div>';
-    }
-    shell(H('Workspace', 'Website Content', 'Manage homepage copy, section configuration, FAQ, and featured product metadata.', tabs) + body, true);
   }
 
   function vNavigation() {
@@ -530,15 +431,12 @@
     ].concat(state.apps.map(function (a) {
       return ['/' + a.slug + '/', a.name + (a.hidden ? ' (hidden)' : ''), a.slug + '/index.html'];
     }));
-    var ph = state.phone;
-    var tabs = ph.tabs.map(function (t, i) { return dragRow('phone.tabs', i) + GRIP + '<span class="grow"><b>' + esc(TABS[t.id]) + '</b></span>' + tg('phone.tabs.' + i + '.on', t.on !== false) + moveBtns('phone.tabs', i) + '</div>'; }).join('');
     shell(
-      H('Workspace', 'Pages &amp; Navigation', 'Active public routes in the repository and legacy navigation configuration in apps.js.') +
+      H('Workspace', 'Pages &amp; Navigation', 'Public pages in the repository.') +
       '<div class="box"><div class="pad" style="padding-bottom:8px"><h3>Public Routes</h3><p class="hint">All public pages built on the shared Forge Apps design system.</p></div>' +
         '<div class="rows"><div class="rw hd"><span style="width:180px">Route</span><span class="grow">Page Title</span><span>File</span></div>' +
         routes.map(function (r) { return '<div class="rw"><span style="width:180px"><a href="..' + esc(r[0]) + '" target="_blank" rel="noopener" class="mono">' + esc(r[0]) + '</a></span><span class="grow"><b>' + esc(r[1]) + '</b></span><span class="mono sm-l">' + esc(r[2]) + '</span></div>'; }).join('') +
-      '</div></div>' +
-      '<div class="box pad"><h3>Mobile Navigation Preferences (apps.js)</h3><div class="inner rows">' + tabs + '</div></div>'
+      '</div></div>'
     );
   }
 
@@ -558,14 +456,13 @@
     var a = state.apps[i]; if (!a) { view = 'apps'; return render(); }
     ['points', 'about', 'screens', 'videos', 'facts'].forEach(function (k) { if (!Array.isArray(a[k])) a[k] = []; });
     a.screens = a.screens.map(function (x) { return typeof x === 'string' ? { src: x, caption: '' } : x; });
-    a.colors = Object.assign({}, DEFAULT_COLORS, a.colors || {});
     var P = 'apps.' + i + '.', isNew = existingSlugs.indexOf(a.slug) === -1, body = '';
     var listRows = function (key, ph) { return '<div class="inner rows">' + (a[key].map(function (t, k) { return dragRow(P + key, k) + GRIP + '<input class="grow" data-bind="' + P + key + '.' + k + '" value="' + esc(t) + '" placeholder="' + ph + '">' + delBtn(P + key, k) + '</div>'; }).join('') || '<p class="empty" style="padding:10px">No entries.</p>') + '</div>'; };
     if (appTab === 'details') {
       var stageOpts = [['idea', 'Planned'], ['build', 'In development'], ['test', 'Closed testing'], ['live', 'Live on Google Play']].map(function (s) { return '<option value="' + s[0] + '"' + (a.stage === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('');
       body = '<div class="box pad"><h3>Identity &amp; Status</h3><div class="cols">' + fld('Product name', P + 'name', a.name) + fld('URL slug', P + 'slug', a.slug, { ro: !isNew, note: isNew ? 'forgeapps.in/' + esc(a.slug) + '/' : 'Immutable after publishing' }) +
         fld('Category', P + 'kind', a.kind, { ph: 'Personal finance' }) + fld('Platform', P + 'platform', a.platform, { ph: 'Android' }) + '</div>' + fld('Tagline', P + 'tagline', a.tagline) +
-        '<div class="cols"><label class="f"><span>Stage</span><select data-bind="' + P + 'stage">' + stageOpts + '</select></label>' + fld('Stage note', P + 'stageNote', a.stageNote) + '</div>' +
+        '<div class="cols"><label class="f"><span>Stage</span><select data-bind="' + P + 'stage">' + stageOpts + '</select></label>' + '</div>' +
         '<label class="chk"><input type="checkbox" data-bind="' + P + 'hidden"' + (a.hidden ? ' checked' : '') + '> Hide from public listings (individual routes remain accessible)</label></div>' +
         '<div class="box pad"><h3>Google Play Links</h3>' +
         fld('Google Play Store URL', P + 'playUrl', a.playUrl, { type: 'url', ph: 'https://play.google.com/store/apps/details?id=…' }) +
@@ -590,13 +487,9 @@
         '<div class="row" style="margin-top:10px"><input class="in" style="flex:1" type="url" id="add-shot-url" placeholder="https://… image URL"><button type="button" class="b sm" data-act="add-shot-url">Add URL</button></div></div></div>' +
         '<div class="box"><div class="pad" style="padding-bottom:6px"><h3>Videos (YouTube)</h3></div><div>' + (vids || '<p class="empty" style="padding:0 22px 12px">No videos added.</p>') + '</div>' +
         '<div class="pad row" style="padding-top:10px"><input class="in" style="flex:2;min-width:220px" type="url" id="add-yt" placeholder="https://www.youtube.com/watch?v=…"><input class="in" style="flex:1;min-width:140px" id="add-yt-title" placeholder="Title"><button type="button" class="b sm" data-act="add-yt">+ Add video</button></div></div>';
-    } else {
-      var colors = Object.keys(COLOR_LABELS).map(function (k) { return '<label class="f"><span>' + COLOR_LABELS[k] + '</span><input type="color" data-bind="' + P + 'colors.' + k + '" value="' + esc(a.colors[k]) + '"></label>'; }).join('');
-      body = '<div class="box pad"><h3>Product Palette Metadata</h3><p class="hint">Stored per product in apps.js.</p><div class="colors">' + colors + '</div>' +
-        '<div class="chip-prev" id="chipprev" style="background:linear-gradient(150deg,' + a.colors.bg + ',' + a.colors.bg2 + ');color:' + a.colors.text + '"><img src="' + esc(imgSrc(a.icon)) + '" alt="" width="36" height="36" style="border-radius:8px"><b style="flex:1">' + esc(a.name) + '</b><span style="background:' + a.colors.btnBg + ';color:' + a.colors.btnText + ';padding:6px 12px;border-radius:6px;font-weight:600;font-size:12.5px">View Product</span></div></div>';
     }
-    var tabs = '<div class="tabs">' + [['details', 'Details'], ['media', 'Media'], ['colours', 'Colours']].map(function (t) { return '<button type="button" data-apptab="' + t[0] + '" class="' + (appTab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '<button type="button" data-view="pricing" data-papp="' + esc(a.slug) + '">Pricing</button></div>';
-    shell(H(esc(a.name || 'Product'), appTab === 'details' ? 'Details' : appTab === 'media' ? 'Media' : 'Colours', isNew ? 'New product · pages scaffolded on publish.' : '<a href="../' + esc(a.slug) + '/" target="_blank" rel="noopener">/' + esc(a.slug) + '/</a>', tabs) + body);
+    var tabs = '<div class="tabs">' + [['details', 'Details'], ['media', 'Media']].map(function (t) { return '<button type="button" data-apptab="' + t[0] + '" class="' + (appTab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '<button type="button" data-view="pricing" data-papp="' + esc(a.slug) + '">Pricing</button></div>';
+    shell(H(esc(a.name || 'Product'), appTab === 'details' ? 'Details' : 'Media', isNew ? 'New product · pages scaffolded on publish.' : '<a href="../' + esc(a.slug) + '/" target="_blank" rel="noopener">/' + esc(a.slug) + '/</a>', tabs) + body);
   }
 
   function vPricing() {
@@ -658,8 +551,7 @@
       return '<div class="rw' + (hid ? ' off' : '') + '"><img src="' + esc(imgSrc(a.icon)) + '" alt="" style="width:28px;height:28px;border-radius:6px"><span class="grow"><b>' + '★★★★★'.slice(0, r.stars) + ' · ' + esc(r.author || 'Google Play user') + '</b><small>' + esc(String(r.date || '').slice(0, 10)) + ' · ' + esc(String(r.text || '(rating only)').slice(0, 160)) + '</small></span>' +
         '<button type="button" class="b sm' + (pin ? ' dk' : '') + '" data-act="rv-pin" data-id="' + esc(r.id) + '">' + (pin ? 'Pinned' : 'Pin') + '</button><button type="button" class="b sm' + (hid ? ' danger' : '') + '" data-act="rv-hide" data-id="' + esc(r.id) + '">' + (hid ? 'Hidden' : 'Hide') + '</button></div>'; }).join('');
     shell(H('Workspace', 'Reviews &amp; Testimonials', 'Verified Google Play reviews synced daily via GitHub Actions into assets/reviews.json.', '<button type="button" class="b sm" data-act="rv-reload">Reload JSON</button>') +
-      '<div class="box pad"><h3>Display Settings</h3><div class="inner rows"><div class="rw"><span class="grow"><b>Homepage review strip</b></span>' + tg('reviews.home', R.home !== false) + '</div></div>' +
-      '<h3 style="margin-top:16px">Per-Product Overrides</h3><div class="inner rows">' + appRows + '</div></div>' +
+      '<div class="box pad"><h3>Per-Product Overrides</h3><div class="inner rows">' + appRows + '</div></div>' +
       '<div class="box"><div class="pad" style="padding-bottom:6px"><h3>Synced Reviews' + (list.length ? ' (' + list.length + ')' : '') + '</h3><p class="hint">Last updated: ' + esc(RVDATA && RVDATA.updated ? String(RVDATA.updated).slice(0, 10) : 'Unknown') + '</p></div>' +
       (RVLOAD && !RVDATA ? '<p class="empty pad">Loading…</p>' : rows ? '<div class="rows">' + rows + '</div>' : '<p class="empty pad">No reviews stored in assets/reviews.json.</p>') + '</div>');
   }
@@ -673,9 +565,6 @@
         items.push({ label: a.name + ' Screen ' + (k + 1), src: src, view: 'app:' + idx, tab: 'media' });
       });
     });
-    ((state.home && state.home.hero && state.home.hero.screens) || []).forEach(function (s, k) {
-      items.push({ label: 'Hero Screen ' + (k + 1), src: s.src || s, view: 'content', tab: '' });
-    });
     var pendCount = Object.keys(pending).length;
     shell(
       H('Workspace', 'Media Library', 'Registered icons and screenshots referenced across assets/apps.js (' + items.length + ' assets, ' + pendCount + ' pending upload).') +
@@ -687,12 +576,12 @@
 
   function vAnalytics() {
     shell(
-      H('Management', 'Analytics &amp; Performance', 'Cookie-free visitor measurement configuration. Analytics only runs on forgeapps.in outside ?preview=1.') +
+      H('Management', 'Analytics &amp; Performance', 'Visitor measurement configuration. Analytics only runs on forgeapps.in outside ?preview=1.') +
       '<div class="box pad"><h3>Telemetry Configuration</h3>' +
         fld('Umami Website ID', 'analytics.umami', state.analytics.umami || '', { note: 'Cookie-free analytics script loaded on production domain only.' }) +
         fld('Cloudflare Web Analytics Token (optional)', 'analytics.cloudflare', state.analytics.cloudflare || '') +
       '</div>' +
-      '<div class="box pad"><h3>Privacy Posture</h3><p class="hint" style="margin:0">No advertising pixels or tracking cookies are installed. Any analytics change is reflected in <a href="../privacy/" target="_blank" rel="noopener">/privacy/</a>.</p></div>'
+      '<div class="box pad"><h3>Privacy Posture</h3><p class="hint" style="margin:0">Umami uses no cookies. Google Analytics sets cookies only after a visitor accepts. No advertising pixels are installed. Any analytics change is reflected in <a href="../privacy/" target="_blank" rel="noopener">/privacy/</a>.</p></div>'
     );
   }
 
@@ -713,12 +602,10 @@
 
   function vBrand() {
     var swatches = [
-      ['Midnight Navy', '#101828', 'Headings, dark bands, footer'],
-      ['Forge Blue', '#2563EB', 'Primary interactive & links'],
-      ['Forge Orange', '#F97316', 'Brand accent & index markers'],
-      ['Cloud White', '#F8FAFC', 'Main page background'],
-      ['Pure White', '#FFFFFF', 'Cards & navigation'],
-      ['Slate', '#475569', 'Secondary body copy']
+      ['Deep Navy', '#0F172A', 'Primary brand colour'],
+      ['Electric Blue', '#2563EB', 'Primary accent'],
+      ['Light Blue', '#60A5FA', 'Secondary accent'],
+      ['White', '#FFFFFF', 'Primary light background']
     ];
     shell(
       H('Management', 'Brand &amp; Design', 'Design system tokens defined in assets/tokens.css.') +
@@ -787,7 +674,6 @@
     if (locked) return;
     var y = window.scrollY;
     if (view === 'overview') vOverview();
-    else if (view === 'content') vContent();
     else if (view === 'navigation') vNavigation();
     else if (view === 'apps') vApps();
     else if (view === 'pricing') vPricing();
@@ -905,10 +791,8 @@
       if (view.indexOf('app:') === 0 && t.closest('.side')) appTab = 'details';
       render(); return;
     }
-    if ((t = e.target.closest('[data-ctab]'))) { contentTab = t.getAttribute('data-ctab'); render(); return; }
     if ((t = e.target.closest('[data-apptab]'))) { appTab = t.getAttribute('data-apptab'); render(); return; }
     if ((t = e.target.closest('[data-papp]'))) { pricingApp = t.getAttribute('data-papp'); render(); return; }
-    if ((t = e.target.closest('[data-pv]'))) { pvMode = t.getAttribute('data-pv'); rerender(); return; }
     if ((t = e.target.closest('#btn-publish'))) { publishDialog(); return; }
     if ((t = e.target.closest('#btn-preview'))) { if (writePreview()) window.open('../?preview=1', '_blank'); else toast('Preview exceeded localStorage quota.', 'bad'); return; }
     if ((t = e.target.closest('[data-toggle]'))) {
@@ -925,7 +809,6 @@
     var rid = b.getAttribute('data-id');
 
     if (act === 'rv-hide' || act === 'rv-pin') { var L = state.reviews[act === 'rv-hide' ? 'hide' : 'pin'], q = L.indexOf(rid); if (q > -1) L.splice(q, 1); else L.push(rid); touched(); rerender(); return; }
-    if (act === 'tile') { var T = state.stats.tiles, tk = b.getAttribute('data-k'), tq = T.indexOf(tk); if (tq > -1) T.splice(tq, 1); else T.push(tk); touched(); rerender(); return; }
     if (act === 'rv-reload') { RVDATA = null; rerender(); return; }
     if (act === 'refresh-commits') { COMMITS = null; COMMITS_ERR = ''; rerender(); return; }
     if (act === 'del' && lst) lst.splice(n, 1);
@@ -935,8 +818,6 @@
     else if (act === 'add-item' && lst) lst.push(/free\.items$/.test(list) ? '' : { text: '', note: '' });
     else if (act === 'add-fact') a.facts.push(['', '']);
     else if (act === 'add-update') state.updates.unshift({ date: new Date().toLocaleString('en', { month: 'short', year: 'numeric' }), app: '', title: '', text: '' });
-    else if (act === 'add-faq') state.faq.push({ q: '', a: '' });
-    else if (act === 'reset-sections') { state.home.sections = Object.keys(SEC).map(function (k) { return { id: k, desktop: true, phone: true }; }); }
     else if (act === 'add-shot-url') { var u = $('#add-shot-url').value.trim(); if (!/^https?:\/\//.test(u)) return toast('Enter a valid https:// URL.', 'bad'); a.screens.push({ src: u, caption: '' }); }
     else if (act === 'add-yt') { var link = $('#add-yt').value.trim(); if (!ytId(link)) return toast('Invalid YouTube URL.', 'bad'); var v = { youtube: link, title: $('#add-yt-title').value.trim() || 'Video' }; if (/\/shorts\//.test(link)) v.vertical = true; a.videos.push(v); }
     else if (act === 'new-app') {

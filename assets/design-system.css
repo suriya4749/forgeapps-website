@@ -125,7 +125,7 @@ p {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-orange);
+  background: var(--color-blue);
   flex: none;
 }
 
@@ -429,7 +429,7 @@ p {
 
 .site-header.is-scrolled {
   background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 8px 24px -12px rgba(16, 24, 40, 0.12);
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
 }
 
 .site-header-inner {
@@ -754,7 +754,7 @@ p {
 .footer-links em {
   font-style: normal;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   color: #94A3B8;
   padding: 2px 6px;
   border-radius: 4px;
@@ -851,4 +851,30 @@ p {
   .btn:hover, .btn:hover svg, .text-link:hover svg {
     transform: none;
   }
+}
+
+/* ==========================================================================
+   NAVIGATION: centred desktop tabs, smooth page changes
+   ========================================================================== */
+.site-nav { flex: 1; justify-content: flex-end; gap: 0; }
+.site-nav .site-nav-link { margin: 0; padding: 8px 14px; background: #F1F5F9; border-radius: 0; }
+.site-nav .site-nav-link::after { display: none; }
+.site-nav .site-nav-link:first-child { margin-left: auto; padding-left: 18px; border-radius: 99px 0 0 99px; }
+.site-nav .site-nav-link:nth-last-child(2) { margin-right: auto; padding-right: 18px; border-radius: 0 99px 99px 0; }
+.site-nav .site-nav-link[aria-current="page"] { background: #2563EB; color: #FFFFFF; border-radius: 99px; }
+
+/* Browsers with cross-page view transitions slide the blue pill and bring the page in.
+   Others simply load the next page as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-nav .site-nav-link[aria-current="page"] { view-transition-name: nav-pill; }
+  ::view-transition-group(nav-pill) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  /* The pill slides and the new page rises into place; the header itself stays still. */
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: pageOut 180ms ease both; }
+  ::view-transition-new(root) { animation: pageIn 420ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes pageOut { to { opacity: 0; } }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(18px); } }
+  .arrived .hero-stagger, .arrived .core-line, .arrived .core-node, .arrived .core-center,
+  .arrived .core-ring:not(.core-ring-outer), .arrived .core-output { animation: none !important; }
 }

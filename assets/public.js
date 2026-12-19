@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  // Coming from another page of this site: skip entrance animations, so only the nav pill moves.
+  if (document.referrer.indexOf(location.origin + '/') === 0) document.documentElement.classList.add('arrived');
+
   // Admin ?preview=1 override
   if (/[?&]preview=1/.test(location.search)) {
     try {
@@ -298,7 +301,7 @@
   var REVEAL_SELECTORS = [
     '.section-header-split', '.section-header-row', '.company-principle', '.pr-card',
     '.flow-card', '.update-row', '.eco-point', '.closing-panel',
-    '.product-row', '.products-head', '.app-showcase-row', '.plan-card', '.rvc', '.insight-entry',
+    '.product-card', '.products-head', '.app-showcase-row', '.plan-card', '.rvc', '.insight-entry',
     '.eco-node-card', '.eco-life-step', '.eco-p-row', '.ab-belief-row', '.ab-snap-item',
     '.feature-cell', '.support-link-card'
   ].join(',');

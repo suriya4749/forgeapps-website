@@ -325,8 +325,8 @@
 }
 
 .product-hero .status-badge[data-stage="build"] {
-  background: rgba(59, 130, 246, 0.24);
-  border-color: rgba(147, 197, 253, 0.45);
+  background: rgba(96, 165, 250, 0.24);
+  border-color: rgba(96, 165, 250, 0.45);
   color: #DBEAFE;
 }
 
@@ -373,7 +373,7 @@
 }
 
 .product-hero-note a {
-  color: #93C5FD;
+  color: #60A5FA;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -580,7 +580,7 @@ dialog.lightbox {
 }
 
 dialog.lightbox::backdrop {
-  background: rgba(16, 24, 40, 0.8);
+  background: rgba(15, 23, 42, 0.8);
 }
 
 dialog.lightbox figure {
@@ -961,7 +961,7 @@ dialog.lightbox figcaption {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: rgba(16, 24, 40, 0.88);
+  background: rgba(15, 23, 42, 0.88);
   color: #FFFFFF;
   display: grid;
   place-items: center;
@@ -1291,7 +1291,7 @@ dialog.lightbox figcaption {
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 600;
-  color: var(--color-orange);
+  color: var(--color-blue);
   padding-top: 3px;
 }
 
@@ -1382,7 +1382,7 @@ dialog.lightbox figcaption {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--color-orange);
+  color: var(--color-blue);
   padding-top: 3px;
 }
 
@@ -2289,7 +2289,7 @@ dialog.lightbox figcaption {
 }
 .app-showcase-row:hover {
   border-color: #CBD5E1;
-  box-shadow: 0 18px 44px -26px rgba(16, 24, 40, 0.16);
+  box-shadow: 0 18px 44px -26px rgba(15, 23, 42, 0.16);
 }
 .app-showcase-shot img {
   transition: transform var(--dur-arch) var(--ease-out);
@@ -2325,7 +2325,7 @@ dialog.lightbox figcaption {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--color-orange);
+  color: var(--color-blue);
 }
 .apps-phil-item h3 {
   margin-top: 8px;
@@ -2430,12 +2430,12 @@ dialog.lightbox figcaption {
 
 .eco-hero-visual {
   position: relative;
-  background: #101828;
+  background: #0F172A;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 18px;
   color: #FFFFFF;
-  box-shadow: 0 24px 56px -24px rgba(16, 24, 40, 0.35);
+  box-shadow: 0 24px 56px -24px rgba(15, 23, 42, 0.35);
 }
 .eco-vis-head {
   display: flex;
@@ -2448,7 +2448,7 @@ dialog.lightbox figcaption {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #F97316;
+  background: #60A5FA;
 }
 .eco-vis-kicker {
   font-family: var(--font-mono);
@@ -2477,11 +2477,11 @@ dialog.lightbox figcaption {
   display: block;
 }
 .eco-vis-line {
-  stroke: rgba(59, 130, 246, 0.45);
+  stroke: rgba(96, 165, 250, 0.45);
   stroke-width: 1.6;
 }
 .eco-vis-orange {
-  stroke: rgba(249, 115, 22, 0.5);
+  stroke: rgba(96, 165, 250, 0.5);
 }
 .eco-vis-nodes {
   position: relative;
@@ -2507,7 +2507,7 @@ dialog.lightbox figcaption {
 .eco-vis-chip {
   padding: 7px 12px;
   border-radius: 8px;
-  background: rgba(16, 24, 40, 0.9);
+  background: rgba(15, 23, 42, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.16);
   font-size: 12px;
   font-weight: 500;
@@ -2518,7 +2518,7 @@ dialog.lightbox figcaption {
   padding: 12px 18px;
   border-radius: 12px;
   background: #132342;
-  border: 1px solid rgba(59, 130, 246, 0.55);
+  border: 1px solid rgba(96, 165, 250, 0.55);
   box-shadow: 0 8px 24px rgba(10, 16, 28, 0.65);
   max-width: 280px;
 }
@@ -2548,7 +2548,7 @@ dialog.lightbox figcaption {
   max-width: 50ch;
 }
 .eco-arch-section {
-  background: #101828;
+  background: #0F172A;
   color: #FFFFFF;
 }
 .eco-arch-section .eco-section-lead {
@@ -2575,11 +2575,11 @@ dialog.lightbox figcaption {
   letter-spacing: 0.08em;
 }
 .eco-layer-label span {
-  color: #F97316;
+  color: #60A5FA;
   font-weight: 600;
 }
 .eco-layer-label strong {
-  color: #93C5FD;
+  color: #60A5FA;
   font-weight: 600;
 }
 .eco-layer-grid {
@@ -2603,23 +2603,23 @@ dialog.lightbox figcaption {
   transition: border-color var(--dur-arch) var(--ease-out), background-color var(--dur-arch) var(--ease-out), color var(--dur-arch) var(--ease-out);
 }
 .eco-node-card.is-active {
-  background: rgba(59, 130, 246, 0.16);
-  border-color: #3B82F6;
+  background: rgba(96, 165, 250, 0.16);
+  border-color: #60A5FA;
   color: #FFFFFF;
 }
 .eco-node-card[aria-pressed="true"]:not(.is-active) {
-  border-color: rgba(59, 130, 246, 0.5);
+  border-color: rgba(96, 165, 250, 0.5);
 }
 .eco-node-card:focus-visible {
-  outline: 2px solid #93C5FD;
+  outline: 2px solid #60A5FA;
   outline-offset: 2px;
 }
 .eco-node-kicker,
 .eco-node-num {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: #93C5FD;
+  font-size: 11px;
+  color: #60A5FA;
   margin-bottom: 6px;
 }
 .eco-node-card h3 {
@@ -2642,8 +2642,8 @@ dialog.lightbox figcaption {
 .eco-layer-readout {
   padding: 14px 18px;
   border-radius: 10px;
-  background: rgba(59, 130, 246, 0.12);
-  border-left: 3px solid #3B82F6;
+  background: rgba(96, 165, 250, 0.12);
+  border-left: 3px solid #60A5FA;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
@@ -2654,7 +2654,7 @@ dialog.lightbox figcaption {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #93C5FD;
+  color: #60A5FA;
 }
 .eco-layer-readout p {
   margin: 0;
@@ -2692,7 +2692,7 @@ dialog.lightbox figcaption {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
-  color: var(--color-orange);
+  color: var(--color-blue);
 }
 .autonomy-example h3 {
   margin-top: 8px;
@@ -2744,7 +2744,7 @@ dialog.lightbox figcaption {
 .eco-life-fill {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--color-blue), var(--color-orange));
+  background: linear-gradient(90deg, var(--color-blue), var(--color-blue));
 }
 .eco-life-steps {
   margin: 0;
@@ -2949,7 +2949,7 @@ dialog.lightbox figcaption {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #F97316;
+  background: #60A5FA;
 }
 .ab-vis-kicker {
   font-family: var(--font-mono);
@@ -2972,11 +2972,11 @@ dialog.lightbox figcaption {
   display: block;
 }
 .ab-vis-line {
-  stroke: rgba(59, 130, 246, 0.45);
+  stroke: rgba(96, 165, 250, 0.45);
   stroke-width: 1.5;
 }
 .ab-vis-orange {
-  stroke: rgba(249, 115, 22, 0.5);
+  stroke: rgba(96, 165, 250, 0.5);
 }
 .ab-vis-center {
   position: absolute;
@@ -2986,7 +2986,7 @@ dialog.lightbox figcaption {
   padding: 12px 18px;
   border-radius: 12px;
   background: #132342;
-  border: 1px solid rgba(59, 130, 246, 0.55);
+  border: 1px solid rgba(96, 165, 250, 0.55);
   text-align: center;
   z-index: 2;
   white-space: nowrap;
@@ -2994,8 +2994,8 @@ dialog.lightbox figcaption {
 .ab-vis-center span {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: #F97316;
+  font-size: 11px;
+  color: #60A5FA;
   letter-spacing: 0.1em;
 }
 .ab-vis-center strong {
@@ -3009,7 +3009,7 @@ dialog.lightbox figcaption {
   transform: translate(-50%, -50%);
   padding: 7px 12px;
   border-radius: 8px;
-  background: rgba(16, 24, 40, 0.92);
+  background: rgba(15, 23, 42, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.16);
   font-size: 12px;
   font-weight: 500;
@@ -3083,7 +3083,7 @@ dialog.lightbox figcaption {
 }
 .ab-flow-strip i {
   font-style: normal;
-  color: var(--color-orange);
+  color: var(--color-blue);
   font-weight: 600;
 }
 .ab-flow-strip strong {
@@ -3116,7 +3116,7 @@ dialog.lightbox figcaption {
   transition: color 0.2s;
 }
 .ab-belief-row:hover .ab-belief-num {
-  color: var(--color-orange);
+  color: var(--color-blue);
 }
 .ab-belief-row h3 {
   font-size: 18px;
@@ -3137,7 +3137,7 @@ dialog.lightbox figcaption {
 .ab-process-fill {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--color-blue), var(--color-orange));
+  background: linear-gradient(90deg, var(--color-blue), var(--color-blue));
 }
 .ab-process-steps {
   margin: 0;
@@ -3203,7 +3203,7 @@ dialog.lightbox figcaption {
   background: var(--color-blue);
 }
 .ab-standards-diagram {
-  background: #101828;
+  background: #0F172A;
   border-radius: 16px;
   padding: 28px;
   color: #FFFFFF;
@@ -3221,14 +3221,14 @@ dialog.lightbox figcaption {
 }
 .ab-std-arrow {
   font-family: var(--font-mono);
-  color: #F97316;
+  color: #2563EB;
   font-size: 18px;
 }
 .ab-std-base {
   padding: 16px;
   border-radius: 10px;
   background: rgba(37, 99, 235, 0.18);
-  border: 1px solid rgba(59, 130, 246, 0.5);
+  border: 1px solid rgba(96, 165, 250, 0.5);
 }
 .ab-std-base strong {
   display: block;
@@ -3339,3 +3339,5 @@ dialog.lightbox figcaption {
     transform: none;
   }
 }
+
+.eco-arch-section .eyebrow-light { color: #94A3B8; }
