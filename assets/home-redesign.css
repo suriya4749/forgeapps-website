@@ -903,72 +903,84 @@
 }
 
 /* ==========================================================================
-   05 / HOW WE BUILD (VERTICAL PROGRESS JOURNEY)
+   05 / HOW WE BUILD
    ========================================================================== */
-.process-split {
+.flow-row {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
+  gap: 0 8px;
+  align-items: stretch;
 }
-.process-vertical {
-  position: relative;
-  padding-left: 28px;
+.flow-card {
+  box-sizing: border-box;
+  padding: 22px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition: transform var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out);
 }
-.process-vline {
-  position: absolute;
-  left: 5px;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  background: #E5E7EB;
-  border-radius: 2px;
-  overflow: hidden;
+.flow-card:hover {
+  transform: translateY(-3px);
+  border-color: #93C5FD;
+  box-shadow: 0 18px 36px -22px rgba(37, 99, 235, 0.45);
 }
-.process-vline-fill {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(180deg, #2563EB, #F97316);
-  transform-origin: top;
-  transform: scaleY(1);           /* final state if JS never runs */
-  transition: transform 160ms linear;
-}
-.process-vstep h3 {
-  transition: color var(--dur-hover) var(--ease-out);
-}
-.process-vstep.is-active h3 {
-  color: #2563EB;
-}
-.process-vlist {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 22px;
-}
-.process-vstep {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  gap: 12px;
-  align-items: baseline;
-}
-.pv-num {
+.flow-num {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  color: #2563EB;
+  color: #F97316;
 }
-.process-vstep h3 {
-  font-size: 17px;
+.flow-name {
+  margin-top: 12px;
+  font-size: 19px;
   font-weight: 600;
-  color: #111827;
+  color: #101828;
 }
-.process-vstep p {
-  margin-top: 4px;
+.flow-desc {
+  margin-top: 6px;
   font-size: 14.5px;
   line-height: 1.55;
-  color: #667085;
+  color: #475569;
 }
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #93C5FD;
+}
+.flow-divider,
+.flow-loop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #64748B;
+}
+.flow-divider::before,
+.flow-divider::after,
+.flow-loop::before,
+.flow-loop::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #E2E8F0;
+}
+.flow-loop {
+  margin-bottom: 0;
+  font-weight: 600;
+  color: #2563EB;
+}
+.flow-loop::before,
+.flow-loop::after {
+  background: #BFDBFE;
+}
+
 .company-intro-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -1235,57 +1247,6 @@
 }
 
 /* ==========================================================================
-   06. DEVELOPMENT PROCESS (6-STAGE ANIMATED JOURNEY)
-   ========================================================================== */
-.process-journey {
-  position: relative;
-}
-.process-track {
-  position: relative;
-  height: 2px;
-  background: #E5E7EB;
-  margin-bottom: 24px;
-  border-radius: 2px;
-  overflow: hidden;
-}
-.process-track-fill {
-  height: 100%;
-  width: 20%;
-  background: linear-gradient(90deg, #2563EB, #F97316);
-  transition: width 0.35s var(--ease-out);
-}
-.process-stages {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 16px;
-}
-.process-stage {
-  padding-top: 4px;
-}
-.process-num {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: #2563EB;
-}
-.process-stage h3 {
-  margin-top: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  color: #111827;
-}
-.process-stage p {
-  margin-top: 6px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #667085;
-}
-
-/* ==========================================================================
    07. LATEST UPDATES TIMELINE
    ========================================================================== */
 .updates-timeline {
@@ -1407,7 +1368,6 @@
 @media (max-width: 1120px) {
   .hero-v2-grid,
   .company-split,
-  .process-split,
   .section-header-split {
     grid-template-columns: 1fr;
   }
@@ -1602,18 +1562,41 @@
   }
   .company-pillars,
   .cap-editorial-grid,
-  .eco-tier-caps,
-  .process-stages {
+  .eco-tier-caps {
     grid-template-columns: 1fr;
   }
-  .process-track {
-    display: none;
+  /* How we build: cards become a ruled list with large numerals */
+  .flow-row {
+    display: block;
   }
-  .process-stages {
-    border-left: 2px solid #E5E7EB;
-    padding-left: 18px;
-    gap: 20px;
+  .flow-arrow,
+  .flow-divider,
+  .flow-loop { display: none; }
+  .flow-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 18px 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid #E2E8F0;
+    border-radius: 0;
+    box-shadow: none;
   }
+  .flow-divider + .flow-row .flow-card:last-child { border-bottom: 1px solid #E2E8F0; }
+  .flow-card:hover {
+    transform: none;
+    border-color: #E2E8F0;
+    box-shadow: none;
+  }
+  .flow-num {
+    font-family: var(--font-display, inherit);
+    font-size: 26px;
+    line-height: 1;
+    color: #CBD5E1;
+  }
+  .flow-row:first-of-type .flow-card:first-child .flow-num { color: #2563EB; }
+  .flow-name { margin-top: 0; font-size: 18px; }
   .update-row {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -1646,7 +1629,8 @@
   }
   .product-row:hover,
   .company-principle:hover,
-  .pr-card:hover {
+  .pr-card:hover,
+  .flow-card:hover {
     transform: none;
   }
 }

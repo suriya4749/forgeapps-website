@@ -123,52 +123,6 @@
     if (window.forgeObserveReveals) window.forgeObserveReveals();
   }
 
-  // Development process: the line fills as the section scrolls through the viewport.
-  // The scroll listener exists only while the section is on screen, runs at most once per
-  // frame, and animates transform (no layout).
-  var processJourney = $('#process-journey');
-  var processFill = $('#process-track-fill');
-  if (processJourney && processFill) {
-    var steps = $$('.process-vstep', processJourney);
-    var setStep = function (n) {
-      steps.forEach(function (st, i) { st.classList.toggle('is-active', i === n); st.classList.toggle('is-done', i < n); });
-    };
-    if (reduce() || !('IntersectionObserver' in window)) {
-      processFill.style.transform = 'scaleY(1)';
-      setStep(steps.length - 1);
-    } else {
-      var lastPct = -1;
-      var updateProcess = raf(function () {
-        var r = processJourney.getBoundingClientRect();
-        var vh = window.innerHeight || 900;
-        // 0 when the list top reaches 85% of the viewport height, 1 once it has scrolled through
-        var pct = (vh * 0.85 - r.top) / Math.max(1, r.height + vh * 0.25);
-        pct = Math.max(0.04, Math.min(1, pct));
-        if (Math.abs(pct - lastPct) < 0.002) return;
-        lastPct = pct;
-        processFill.style.transform = 'scaleY(' + pct.toFixed(3) + ')';
-        setStep(Math.min(steps.length - 1, Math.floor(pct * steps.length - 0.0001)));
-      });
-      processFill.style.transform = 'scaleY(0.04)';
-      setStep(0);
-      var listening = false;
-      new IntersectionObserver(function (en) {
-        var on = en[en.length - 1].isIntersecting;
-        if (on && !listening) {
-          window.addEventListener('scroll', updateProcess, { passive: true });
-          window.addEventListener('resize', updateProcess);
-          listening = true;
-          updateProcess();
-        } else if (!on && listening) {
-          window.removeEventListener('scroll', updateProcess);
-          window.removeEventListener('resize', updateProcess);
-          listening = false;
-          updateProcess();
-        }
-      }, { rootMargin: '10% 0px 10% 0px' }).observe(processJourney);
-    }
-  }
-
   // Latest Updates Timeline
   var updatesList = $('#updates-list');
   if (updatesList && (F.updates || []).length) {
