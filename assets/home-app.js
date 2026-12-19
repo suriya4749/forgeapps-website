@@ -78,7 +78,8 @@
         l.classList.toggle('is-active', k === key);
       });
     };
-    window.forgeBindSelector({
+    var autoStep = false;
+    var selector = window.forgeBindSelector({
       items: coreNodes,
       attr: 'data-core',
       group: coreStage,
@@ -87,11 +88,27 @@
         setCoreLines(key);
         if (coreStage) coreStage.style.setProperty('--core-idx', String(coreNodes.findIndex(function (n) { return n.getAttribute('data-core') === key; })));
         // Only a committed choice is announced; hovering never talks to screen readers.
-        if (coreBox) coreBox.setAttribute('aria-live', isPreview ? 'off' : 'polite');
+        if (coreBox) coreBox.setAttribute('aria-live', isPreview || autoStep ? 'off' : 'polite');
         if (CORE_DESC[key]) coreReadout.textContent = CORE_DESC[key];
         if (coreLabel && CORE_NAME[key]) coreLabel.textContent = CORE_NAME[key];
+        if (coreBox) { coreBox.classList.remove('is-swap'); void coreBox.offsetWidth; coreBox.classList.add('is-swap'); }
       }
     });
+
+    // Steps through the six areas by itself; the visitor's first click or key press ends it for good.
+    if (selector && coreStage && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var step = 0;
+      var timer = setInterval(function () {
+        if (document.hidden || coreStage.matches(':hover, :focus-within, .is-offscreen')) return;
+        step = (step + 1) % coreNodes.length;
+        autoStep = true;
+        selector.select(coreNodes[step].getAttribute('data-core'));
+        autoStep = false;
+      }, 3200);
+      var stop = function () { clearInterval(timer); };
+      coreStage.addEventListener('pointerdown', stop);
+      coreStage.addEventListener('keydown', stop);
+    }
   }
 
   // Editorial Product Showcase

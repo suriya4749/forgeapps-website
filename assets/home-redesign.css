@@ -1628,6 +1628,30 @@
   .hero-core .core-readout { margin-top: 8px; }
 }
 
+/* Calm "system at work" motion for the hero diagram; none of it runs with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .core-readout.is-swap > * { animation: coreSwap 500ms var(--ease-out) both; }
+  .hero-core .core-node { transition: background-color 400ms var(--ease-out), border-color 400ms var(--ease-out); }
+  .core-center::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 1.5px solid #60A5FA;
+    opacity: 0;
+    animation: coreHalo 3.2s ease-out infinite;
+  }
+  .core-ring-outer {
+    stroke-dasharray: 3 9;
+    animation: coreFade var(--dur-hero) var(--ease-out) 80ms both, coreOrbit 3s linear infinite;
+  }
+  .is-offscreen .core-center::after,
+  .is-offscreen .core-ring-outer { animation-play-state: paused; }
+}
+@keyframes coreSwap { from { opacity: 0; transform: translateY(6px); } }
+@keyframes coreHalo { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(1.45); } }
+@keyframes coreOrbit { to { stroke-dashoffset: -48; } }
+
 @media (prefers-reduced-motion: reduce) {
   .hero-stagger,
   .core-line,
