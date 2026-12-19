@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  // Coming from another page of this site: skip entrance animations, so only the nav pill moves.
+  if (document.referrer.indexOf(location.origin + '/') === 0) document.documentElement.classList.add('arrived');
+
   // Admin ?preview=1 override
   if (/[?&]preview=1/.test(location.search)) {
     try {

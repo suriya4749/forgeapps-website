@@ -866,11 +866,15 @@ p {
 .mobile-drawer .mobile-drawer-links a { margin: 0; padding: 18px 14px; border: 1px solid #E2E8F0; border-radius: 14px; }
 .mobile-drawer .mobile-drawer-links a[aria-current="page"] { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
 
-/* Browsers with cross-page view transitions slide the blue pill to the new tab and fade the page.
+/* Browsers with cross-page view transitions slide the blue pill to the new tab.
    Others simply load the next page as before. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .site-nav .site-nav-link[aria-current="page"] { view-transition-name: nav-pill; }
   ::view-transition-group(nav-pill) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 280ms; }
+  /* Only the pill moves: the new page is shown at once, with no fade or entrance animation. */
+  ::view-transition-old(root) { display: none; }
+  ::view-transition-new(root) { animation: none; }
+  .arrived .hero-stagger, .arrived .core-line, .arrived .core-node, .arrived .core-center,
+  .arrived .core-ring:not(.core-ring-outer), .arrived .core-output { animation: none !important; }
 }

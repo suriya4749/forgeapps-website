@@ -52,11 +52,11 @@
   // Hero Engineering Core interactive capability nodes
   var CORE_DESC = {
     eng: 'Apps built around one daily task.',
-    data: 'Collects and matches product prices.',
-    auto: 'Routine checks run automatically.',
-    infra: 'Small, predictable cloud services.',
-    priv: 'Data stays on your phone by default.',
-    ai: 'AI only where it saves manual work.'
+    data: 'Structured ingestion and matching pipelines powering live catalog and price intelligence.',
+    auto: 'Routine checks and alerts automated so products stay calm, accurate, and responsive.',
+    infra: 'Managed cloud services kept as small and predictable as each product requires.',
+    priv: 'On-device storage by default, backed by plain-language privacy and deletion controls.',
+    ai: 'Selective AI where it removes tedious manual work, such as bank statement parsing.'
   };
   var coreNodes = $$('[data-core]');
   var coreReadout = $('#core-readout-text');
