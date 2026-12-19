@@ -1671,9 +1671,11 @@
 .footer-v2 .footer-links a{font-size:14.5px;color:#475569;transition:color var(--dur-hover) var(--ease-out),transform var(--dur-hover) var(--ease-out)}
 .footer-v2 .footer-links a:hover{color:#2563EB;transform:translateX(3px)}
 .footer-v2 .footer-links em{color:#64748B;border-color:#E2E8F0;border-radius:6px;padding:2px 7px}
-.footer-mark{border-top:1px solid #E2E8F0;padding-top:18px;overflow:hidden;white-space:nowrap;user-select:none;
-  font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:600;letter-spacing:-.045em;line-height:1.1;color:#EEF2F7;
-  font-size:15vw;font-size:min(19.6cqw,240px)}
+.footer-mark{border-top:1px solid #E2E8F0;padding-top:18px;overflow:hidden;white-space:nowrap;user-select:none;text-align:center;
+  font-family:var(--font-mono,'JetBrains Mono',monospace);font-weight:700;letter-spacing:-.03em;line-height:1.15;color:#EEF2F7;
+  font-size:15vw;font-size:min(19cqw,260px)}
+.footer-mark span{color:#E2EBFB}
+.footer-mark{text-indent:-.016em}  /* centres the letters, not the text box (side bearings + negative tracking) */
 .footer-v2 .footer-bottom{padding-top:14px;color:#64748B}
 .footer-v2 .footer-bottom a{color:#101828;font-weight:500}
 .footer-v2 .footer-bottom a:hover{color:#2563EB}
