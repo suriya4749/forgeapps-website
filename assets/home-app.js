@@ -131,11 +131,12 @@
       var appHtml = app
         ? '<span class="update-app"><img src="' + esc(url(app.icon)) + '" alt="" width="20" height="20">' + esc(app.name) + '</span>'
         : '<span class="update-app">Forge Apps</span>';
+      var body = u.body || u.text || '';
       return '<div class="update-row">' +
         '<span class="update-date">' + esc(u.date || '') + '</span>' +
         appHtml +
-        '<div class="update-body"><strong>' + esc(u.title) + '</strong>' + (u.body ? '<p>' + esc(u.body) + '</p>' : '') + '</div>' +
-        '<span class="update-cat">' + esc(u.cat || 'Update') + '</span>' +
+        '<div class="update-body"><strong>' + esc(u.title) + '</strong>' + (body ? '<p>' + esc(body) + '</p>' : '') + '</div>' +
+        '<span class="update-cat" data-cat="' + esc(u.cat || 'update') + '">' + esc(u.cat || 'Update') + '</span>' +
       '</div>';
     }).join('');
     if (window.forgeObserveReveals) window.forgeObserveReveals();
