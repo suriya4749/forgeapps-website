@@ -66,8 +66,8 @@
   if (coreNodes.length && coreReadout && window.forgeBindSelector) {
     var CORE_NAME = {};
     coreNodes.forEach(function (n) {
-      var parts = $$('span', n).map(function (x) { return x.textContent.trim(); });
-      CORE_NAME[n.getAttribute('data-core')] = parts.join(' · ');
+      var nm = $('.core-label', n);
+      CORE_NAME[n.getAttribute('data-core')] = nm ? nm.textContent.trim() : '';
     });
     var setCoreLines = function (key) {
       $$('[data-core-line]').forEach(function (l) {
@@ -75,7 +75,7 @@
       });
       $$('[data-core-flow]').forEach(function (l) {
         var k = l.getAttribute('data-core-flow');
-        l.classList.toggle('is-active', k === key || k === 'out');
+        l.classList.toggle('is-active', k === key);
       });
     };
     window.forgeBindSelector({
@@ -85,6 +85,7 @@
       initial: 'eng',
       onChange: function (key, isPreview) {
         setCoreLines(key);
+        if (coreStage) coreStage.style.setProperty('--core-idx', String(coreNodes.findIndex(function (n) { return n.getAttribute('data-core') === key; })));
         // Only a committed choice is announced; hovering never talks to screen readers.
         if (coreBox) coreBox.setAttribute('aria-live', isPreview ? 'off' : 'polite');
         if (CORE_DESC[key]) coreReadout.textContent = CORE_DESC[key];

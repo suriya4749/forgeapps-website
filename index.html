@@ -111,67 +111,58 @@
         </div>
       </div>
 
-      <!-- ECOSYSTEM ARCHITECTURE VISUALIZATION -->
-      <div class="hero-v2-stage hero-core hero-stagger" style="--stagger:2" aria-label="Forge Apps Engineering Core ecosystem visualization">
+      <!-- SHARED ENGINEERING VISUALIZATION -->
+      <div class="hero-v2-stage hero-core hero-stagger" style="--stagger:2" aria-label="Forge Apps shared engineering visualization">
         <div class="core-header">
           <span class="core-dot" aria-hidden="true"></span>
-          <span class="core-kicker">ENGINEERING CORE</span>
-          <span class="core-sub">Shared Architecture</span>
+          <span class="core-kicker">SHARED ENGINEERING</span>
+          <span class="core-sub">Forge Apps</span>
         </div>
 
         <div class="core-canvas">
-          <svg class="core-svg" viewBox="0 0 560 360" fill="none" aria-hidden="true">
-            <defs>
-              <radialGradient id="coreGlow" cx="50%" cy="48%" r="48%">
-                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
-                <stop offset="55%" stop-color="#F97316" stop-opacity="0.06"/>
-                <stop offset="100%" stop-color="#101828" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="560" height="360" fill="url(#coreGlow)"/>
-            <circle cx="280" cy="170" r="96" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 5"/>
-            <circle cx="280" cy="170" r="154" stroke="rgba(148,163,184,0.08)"/>
-
-            <path class="core-line" data-core-line="eng" pathLength="1" style="--i:0" d="M236 142 C185 118, 150 96, 118 76"/>
-            <path class="core-line" data-core-line="data" pathLength="1" style="--i:1" d="M324 142 C375 118, 410 96, 442 76"/>
-            <path class="core-line" data-core-line="auto" pathLength="1" style="--i:2" d="M218 170 L96 170"/>
-            <path class="core-line" data-core-line="infra" pathLength="1" style="--i:3" d="M342 170 L464 170"/>
-            <path class="core-line" data-core-line="priv" pathLength="1" style="--i:4" d="M236 198 C185 222, 150 244, 118 264"/>
-            <path class="core-line" data-core-line="ai" pathLength="1" style="--i:5" d="M324 198 C375 222, 410 244, 442 264"/>
-            <path class="core-line core-line-trunk" data-core-line="out" pathLength="1" style="--i:6" d="M280 218 L280 302"/>
-            <!-- directional flow: shown only on the active line, from the core outward -->
-            <path class="core-flow" data-core-flow="eng" pathLength="1" d="M236 142 C185 118, 150 96, 118 76"/>
-            <path class="core-flow" data-core-flow="data" pathLength="1" d="M324 142 C375 118, 410 96, 442 76"/>
-            <path class="core-flow" data-core-flow="auto" pathLength="1" d="M218 170 L96 170"/>
-            <path class="core-flow" data-core-flow="infra" pathLength="1" d="M342 170 L464 170"/>
-            <path class="core-flow" data-core-flow="priv" pathLength="1" d="M236 198 C185 222, 150 244, 118 264"/>
-            <path class="core-flow" data-core-flow="ai" pathLength="1" d="M324 198 C375 222, 410 244, 442 264"/>
-            <path class="core-flow core-flow-trunk" data-core-flow="out" pathLength="1" d="M280 218 L280 302"/>
+          <svg class="core-svg" viewBox="0 0 560 400" fill="none" aria-hidden="true">
+            <circle class="core-ring" cx="280" cy="180" r="130"/>
+            <circle class="core-ring core-ring-outer" cx="280" cy="180" r="164"/>
+            <path class="core-line" data-core-line="eng" pathLength="1" style="--i:0" d="M280.0 118.0 L280.0 69.0"/>
+            <path class="core-line" data-core-line="data" pathLength="1" style="--i:1" d="M333.7 149.0 L376.1 124.5"/>
+            <path class="core-line" data-core-line="auto" pathLength="1" style="--i:2" d="M333.7 211.0 L376.1 235.5"/>
+            <path class="core-line" data-core-line="infra" pathLength="1" style="--i:3" d="M280.0 242.0 L280.0 291.0"/>
+            <path class="core-line" data-core-line="priv" pathLength="1" style="--i:4" d="M226.3 211.0 L183.9 235.5"/>
+            <path class="core-line" data-core-line="ai" pathLength="1" style="--i:5" d="M226.3 149.0 L183.9 124.5"/>
+            <!-- light pulse: shown only on the active spoke, travelling outward from the hub -->
+            <path class="core-flow" data-core-flow="eng" pathLength="1" d="M280.0 118.0 L280.0 69.0"/>
+            <path class="core-flow" data-core-flow="data" pathLength="1" d="M333.7 149.0 L376.1 124.5"/>
+            <path class="core-flow" data-core-flow="auto" pathLength="1" d="M333.7 211.0 L376.1 235.5"/>
+            <path class="core-flow" data-core-flow="infra" pathLength="1" d="M280.0 242.0 L280.0 291.0"/>
+            <path class="core-flow" data-core-flow="priv" pathLength="1" d="M226.3 211.0 L183.9 235.5"/>
+            <path class="core-flow" data-core-flow="ai" pathLength="1" d="M226.3 149.0 L183.9 124.5"/>
           </svg>
 
           <div class="core-center">
             <span class="core-center-badge">FORGE APPS</span>
-            <strong>Shared Engineering Foundations</strong>
+            <strong>Shared Engineering</strong>
           </div>
 
-          <button type="button" class="core-node core-node-tl" data-core="eng" aria-pressed="true" style="--i:0">
-            <span class="core-num">01</span><span>Product Engineering</span>
-          </button>
-          <button type="button" class="core-node core-node-tr" data-core="data" aria-pressed="false" style="--i:1">
-            <span class="core-num">02</span><span>Data Systems</span>
-          </button>
-          <button type="button" class="core-node core-node-ml" data-core="auto" aria-pressed="false" style="--i:2">
-            <span class="core-num">03</span><span>Automation</span>
-          </button>
-          <button type="button" class="core-node core-node-mr" data-core="infra" aria-pressed="false" style="--i:3">
-            <span class="core-num">04</span><span>Infrastructure</span>
-          </button>
-          <button type="button" class="core-node core-node-bl" data-core="priv" aria-pressed="false" style="--i:4">
-            <span class="core-num">05</span><span>Privacy &amp; Security</span>
-          </button>
-          <button type="button" class="core-node core-node-br" data-core="ai" aria-pressed="false" style="--i:5">
-            <span class="core-num">06</span><span>AI Integration</span>
-          </button>
+          <div class="core-list">
+            <button type="button" class="core-node core-lab-t" data-core="eng" aria-pressed="true" style="--i:0;--x:50.00%;--y:12.50%">
+              <span class="core-num">01</span><span class="core-label">Product Engineering</span>
+            </button>
+            <button type="button" class="core-node core-lab-r" data-core="data" aria-pressed="false" style="--i:1;--x:70.10%;--y:28.75%">
+              <span class="core-num">02</span><span class="core-label">Data Systems</span>
+            </button>
+            <button type="button" class="core-node core-lab-r" data-core="auto" aria-pressed="false" style="--i:2;--x:70.10%;--y:61.25%">
+              <span class="core-num">03</span><span class="core-label">Automation</span>
+            </button>
+            <button type="button" class="core-node core-lab-b" data-core="infra" aria-pressed="false" style="--i:3;--x:50.00%;--y:77.50%">
+              <span class="core-num">04</span><span class="core-label">Infrastructure</span>
+            </button>
+            <button type="button" class="core-node core-lab-l" data-core="priv" aria-pressed="false" style="--i:4;--x:29.90%;--y:61.25%">
+              <span class="core-num">05</span><span class="core-label">Privacy &amp; Security</span>
+            </button>
+            <button type="button" class="core-node core-lab-l" data-core="ai" aria-pressed="false" style="--i:5;--x:29.90%;--y:28.75%">
+              <span class="core-num">06</span><span class="core-label">AI Integration</span>
+            </button>
+          </div>
 
           <div class="core-output">
             <span class="core-output-dot" aria-hidden="true"></span>
@@ -180,7 +171,7 @@
         </div>
 
         <div class="core-readout" id="core-readout" aria-live="polite">
-          <span class="core-readout-label" id="core-readout-label">01 · Product Engineering</span>
+          <span class="core-readout-label" id="core-readout-label">Product Engineering</span>
           <p id="core-readout-text">Focused applications structured around clear daily tasks and zero unnecessary friction.</p>
         </div>
       </div>

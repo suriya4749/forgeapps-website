@@ -189,15 +189,15 @@
   animation-delay: calc(var(--stagger, 0) * var(--stagger-step));
 }
 
-/* Hero Right Stage — Engineering Core */
+/* Hero Right Stage — Shared Engineering (light orbit) */
 .hero-v2-stage {
   min-width: 0;
-  background: #101828;
+  background: #FFFFFF;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 24px 60px -24px rgba(16, 24, 40, 0.42);
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 24px 60px -30px rgba(16, 24, 40, 0.25);
   padding: 18px;
-  color: #FFFFFF;
+  color: #101828;
 }
 
 .core-header {
@@ -205,7 +205,7 @@
   align-items: center;
   gap: 8px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #E2E8F0;
 }
 .core-dot {
   width: 8px;
@@ -218,20 +218,20 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #E2E8F0;
+  color: #101828;
 }
 .core-sub {
   margin-left: auto;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #94A3B8;
+  color: #475569;
 }
 
 .core-canvas {
   position: relative;
   width: 100%;
-  aspect-ratio: 560 / 360;
-  margin-top: 10px;
+  aspect-ratio: 560 / 400;
+  margin-top: 6px;
 }
 .core-svg {
   position: absolute;
@@ -240,162 +240,182 @@
   height: 100%;
   display: block;
 }
-/* Lines draw in sequence (pathLength is normalised to 1 in the markup). The base state is
+.core-ring {
+  stroke: #E2E8F0;
+  stroke-width: 1;
+  animation: coreFade var(--dur-hero) var(--ease-out) both;
+}
+.core-ring-outer { animation-delay: 80ms; }
+
+/* Spokes draw outward in sequence (pathLength is normalised to 1 in the markup). The base state is
    fully drawn; only the keyframe starts hidden, so nothing stays invisible if animation is off. */
 .core-line {
-  stroke: rgba(59, 130, 246, 0.42);
-  stroke-width: 1.5;
+  stroke: #CBD5E1;
+  stroke-width: 2.5;
+  stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
   animation: coreDraw var(--dur-hero) var(--ease-out) both;
-  animation-delay: calc(300ms + var(--i, 0) * 50ms);
-  transition: stroke var(--dur-arch) var(--ease-out), stroke-width var(--dur-arch) var(--ease-out);
+  animation-delay: calc(240ms + var(--i, 0) * 60ms);
+  transition: stroke var(--dur-arch) var(--ease-out);
 }
-.core-line.is-active {
-  stroke: #3B82F6;
-  stroke-width: 2.3;
-}
-.core-line-trunk {
-  stroke: rgba(249, 115, 22, 0.55);
-}
+.core-line.is-active { stroke: #2563EB; }
 @keyframes coreDraw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }
 
-/* Directional flow: dashes travel from the core outward along the active line only. */
+/* Light pulse: one soft segment travels from the hub outward along the active spoke only. */
 .core-flow {
-  stroke: #93C5FD;
-  stroke-width: 2;
+  stroke: #FFFFFF;
+  stroke-width: 2.5;
   stroke-linecap: round;
-  stroke-dasharray: 0.035 0.105;
+  stroke-dasharray: 0.3 1;
+  stroke-dashoffset: 0.3;
   opacity: 0;
   transition: opacity var(--dur-arch) var(--ease-out);
 }
-.core-flow-trunk {
-  stroke: #FDBA74;
-}
 .core-flow.is-active {
-  opacity: 1;
-  animation: coreFlow 1.8s linear infinite;
+  opacity: 0.95;
+  animation: coreFlow 1.6s ease-in-out infinite;
 }
 @keyframes coreFlow {
-  to { stroke-dashoffset: -0.14; }
+  to { stroke-dashoffset: -1; }
 }
 /* Pause everything that loops while the diagram is offscreen */
 .is-offscreen .core-flow,
-.is-offscreen .eco-bridge-flow {
+.is-offscreen .eco-bridge-flow,
+.is-offscreen .core-list::after {
   animation-play-state: paused;
 }
 
 .core-center {
   position: absolute;
   left: 50%;
-  top: 47%;
+  top: 45%;
+  width: 22.2%;
+  aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  width: 184px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(16, 24, 40, 0.94);
-  border: 1px solid rgba(59, 130, 246, 0.45);
-  box-shadow: 0 0 28px rgba(59, 130, 246, 0.22);
+  border-radius: 50%;
+  background: radial-gradient(circle, #EFF6FF, #FFFFFF 75%), #FFFFFF;
+  border: 1.5px solid #93C5FD;
+  box-shadow: 0 12px 32px -12px rgba(37, 99, 235, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   z-index: 3;
-  animation: coreFade var(--dur-arch) var(--ease-out) both;
-  animation-delay: 200ms;
+  animation: coreHub var(--dur-arch) var(--ease-out) 120ms both;
+}
+@keyframes coreSpine {
+  from { transform: scaleY(0); }
+}
+@keyframes coreRowIn {
+  from { opacity: 0; translate: -8px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes corePulseDown {
+  to { background-position: 0 calc(100% + 40px), 0 0; }
 }
 @keyframes coreFade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+@keyframes coreHub {
+  from { opacity: 0; scale: 0.85; }
+  to { opacity: 1; scale: 1; }
+}
 .core-center-badge {
-  display: inline-block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: #F97316;
+  color: #C2410C;
 }
 .core-center strong {
   display: block;
+  max-width: 100px;
   margin-top: 3px;
-  font-size: 12.5px;
-  line-height: 1.3;
-  color: #FFFFFF;
+  font-family: var(--font-display, inherit);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #101828;
 }
 
+/* Nodes: the button is a 38px circle; its label hangs off the side (desktop) or sits beside it (phone). */
+.core-list { display: contents; }
 .core-node {
   position: absolute;
+  left: var(--x);
+  top: var(--y);
   z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #E2E8F0;
-  font-size: 12px;
-  font-weight: 500;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
   cursor: pointer;
-  white-space: nowrap;
-  transition: border-color var(--dur-arch) var(--ease-out), background-color var(--dur-arch) var(--ease-out), color var(--dur-arch) var(--ease-out);
   animation: coreNodeIn var(--dur-arch) var(--ease-out) both;
-  animation-delay: calc(420ms + var(--i, 0) * 50ms);
-}
-/* is-active = what the diagram currently shows (hover preview or committed choice).
-   aria-pressed = the committed choice; it keeps a quieter outline while another node is previewed. */
-.core-node.is-active {
-  background: rgba(59, 130, 246, 0.2);
-  border-color: #3B82F6;
-  color: #FFFFFF;
-}
-.core-node[aria-pressed="true"]:not(.is-active) {
-  border-color: rgba(59, 130, 246, 0.55);
-}
-.core-node:focus-visible {
-  outline: 2px solid #93C5FD;
-  outline-offset: 2px;
-}
-@keyframes coreNodeIn {
-  from { opacity: 0; translate: 0 6px; }
-  to { opacity: 1; translate: 0 0; }
+  animation-delay: calc(300ms + var(--i, 0) * 60ms);
 }
 .core-num {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  color: #93C5FD;
-}
-
-.core-node-tl { top: 14%; left: 3%; }
-.core-node-tr { top: 14%; right: 3%; }
-.core-node-ml { top: 47%; left: 2%; transform: translateY(-50%); }
-.core-node-mr { top: 47%; right: 2%; transform: translateY(-50%); }
-.core-node-bl { bottom: 20%; left: 3%; }
-.core-node-br { bottom: 20%; right: 3%; }
-
-.core-output {
-  position: absolute;
-  left: 50%;
-  bottom: 4%;
-  transform: translateX(-50%);
-  z-index: 3;
-  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(249, 115, 22, 0.14);
-  border: 1px solid rgba(249, 115, 22, 0.4);
+  justify-content: center;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 500;
-  color: #FED7AA;
-  white-space: nowrap;
-  animation: coreFade var(--dur-hero) var(--ease-out) both;
-  animation-delay: 700ms;
+  font-weight: 600;
+  color: #475569;
+  transition: transform var(--dur-arch) var(--ease-out), background-color var(--dur-arch) var(--ease-out),
+    border-color var(--dur-arch) var(--ease-out), color var(--dur-arch) var(--ease-out),
+    box-shadow var(--dur-arch) var(--ease-out);
 }
+.core-label {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  color: #334155;
+  transition: color var(--dur-arch) var(--ease-out);
+}
+.core-lab-t .core-label { bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); }
+.core-lab-b .core-label { top: calc(100% + 3px); left: 50%; transform: translateX(-50%); }
+.core-lab-r .core-label { left: calc(100% + 7px); top: 50%; transform: translateY(-50%); }
+.core-lab-l .core-label { right: calc(100% + 7px); top: 50%; transform: translateY(-50%); }
+
+/* is-active = what the diagram currently shows (hover preview or committed choice).
+   aria-pressed = the committed choice; it keeps a quieter ring while another node is previewed. */
+.core-node.is-active .core-num {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.55);
+}
+.core-node.is-active .core-label { color: #101828; font-weight: 600; }
+.core-node[aria-pressed="true"]:not(.is-active) .core-num { border-color: #93C5FD; }
+.core-node:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+@keyframes coreNodeIn {
+  from { opacity: 0; scale: 0.6; }
+  to { opacity: 1; scale: 1; }
+}
+
+.core-output { display: none; }
 .core-output-dot {
   width: 6px;
   height: 6px;
@@ -404,28 +424,29 @@
 }
 
 .core-readout {
-  margin-top: 10px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 14px;
 }
 .core-readout-label {
   font-family: var(--font-mono);
   font-size: 10.5px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #93C5FD;
+  color: #475569;
   flex: none;
 }
 .core-readout p {
   margin: 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: #CBD5E1;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #101828;
 }
 
 .stage-chrome {
@@ -1539,31 +1560,131 @@
 @media (max-width: 768px) {
   .core-canvas {
     aspect-ratio: auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
   }
-  .core-svg {
-    display: none;
-  }
-  .core-center,
-  .core-output {
+  .core-svg,
+  .core-ring { display: none; }
+  .core-center {
     position: static;
+    left: auto;
+    top: auto;
+    box-sizing: border-box;
     transform: none;
-    grid-column: 1 / -1;
     width: 100%;
-    justify-content: center;
+    aspect-ratio: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 14px 12px 64px;
+    border-radius: 14px;
+    border: 1px solid #CBD5E1;
+    background: linear-gradient(135deg, #EFF6FF, #FFFFFF);
+    box-shadow: none;
+    text-align: left;
+    position: relative;
+    animation: heroEnter var(--dur-arch) var(--ease-out) 100ms both;
+  }
+  .core-center::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+    border-radius: 50%;
+    box-sizing: border-box;
+    border: 1.5px solid #93C5FD;
+    background: radial-gradient(circle, #2563EB 0 5px, #FFFFFF 5.5px);
+    box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.5);
+  }
+  .core-center .core-center-badge { display: block; }
+  .core-center strong { display: block; margin-top: 2px; max-width: none; font-size: 16px; }
+  .core-center { display: block; }
+
+  /* Connected list: a spine runs down the numbered nodes; the blue fill follows the active one. */
+  .core-list {
+    display: block;
+    position: relative;
+    margin-top: 6px;
+    padding-top: 10px;
+    --core-idx: 0;
+  }
+  .hero-core .core-list::before {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: 0;
+    bottom: 22px;
+    width: 2px;
+    border-radius: 2px;
+    background: #E2E8F0;
+    transform-origin: top;
+    animation: coreSpine 700ms var(--ease-out) 200ms both;
+  }
+  .hero-core .core-list::after {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: 0;
+    width: 2px;
+    height: calc(32px + var(--core-idx, 0) * 44px);
+    border-radius: 2px;
+    background:
+      linear-gradient(180deg, rgba(147, 197, 253, 0), rgba(147, 197, 253, 0.95), rgba(147, 197, 253, 0)) 0 -40px / 100% 40px no-repeat,
+      #2563EB;
+    transition: height var(--dur-arch) var(--ease-out);
+    animation: corePulseDown 1.6s ease-in-out infinite;
   }
   .core-node {
+    position: relative;
+    left: auto;
+    top: auto;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    margin: 0;
+    text-align: left;
+    animation: coreRowIn var(--dur-arch) var(--ease-out) both;
+    animation-delay: calc(300ms + var(--i, 0) * 70ms);
+  }
+  .core-num { flex: none; width: 40px; height: 40px; }
+  .core-label,
+  .core-lab-t .core-label,
+  .core-lab-b .core-label,
+  .core-lab-r .core-label,
+  .core-lab-l .core-label {
     position: static;
     transform: none;
-    width: 100%;
     white-space: normal;
+    font-size: 15px;
+  }
+  .core-output {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0 0 44px;
+    padding: 9px 12px;
+    border-radius: 999px;
+    background: #FFF7ED;
+    border: 1px solid #FDBA74;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: #9A3412;
+    animation: coreFade var(--dur-hero) var(--ease-out) 900ms both;
   }
   .core-readout {
     flex-direction: column;
     gap: 4px;
+    margin-top: 12px;
   }
   .company-pillars,
   .cap-editorial-grid,
@@ -1592,9 +1713,12 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-stagger,
   .core-line,
+  .core-ring,
   .core-node,
   .core-center,
-  .core-output {
+  .core-output,
+  .core-list::before,
+  .core-list::after {
     animation: none !important;
   }
   .core-flow,
