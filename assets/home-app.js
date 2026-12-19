@@ -100,48 +100,24 @@
     var ordered = VIS.slice().sort(function (a, b) {
       return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
     });
-    showcaseGrid.innerHTML = ordered.map(function (a, idx) {
-      var screens = (a.screens || []).slice(0, 2);
-      var shotsHtml = screens.map(function (s, sIdx) {
-        var src = s.src.indexOf('/') > -1 ? s.src : (a.slug + '/' + s.src);
-        return '<figure class="product-ed-shot">' +
-          '<img src="' + esc(url(src)) + '" alt="' + esc(s.caption || a.name + ' screenshot ' + (sIdx + 1)) + '" loading="lazy" width="540" height="960">' +
-        '</figure>';
-      }).join('');
-
-      var feats = (a.features || a.points || []).slice(0, 4).map(function (f) {
-        return '<span class="product-ed-feat">' + CHECK_SVG + esc(f) + '</span>';
-      }).join('');
-
-      var ctaSecondary = (a.stage === 'live' && a.playUrl)
+    showcaseGrid.innerHTML = ordered.map(function (a) {
+      var secondary = (a.stage === 'live' && a.playUrl)
         ? '<a class="btn btn-secondary" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-store-click">Get it on Google Play</a>'
         : '<a class="btn btn-secondary" href="' + esc(url('contact/?app=' + encodeURIComponent(a.slug) + '&topic=launch')) + '">Request launch note</a>';
-
-      // facts are stored as ["Label", "Value"] pairs in apps.js; objects are accepted too
-      var facts = (a.facts || []).slice(0, 3).map(function (fc) {
-        var fk = Array.isArray(fc) ? fc[0] : (fc.k || fc.label || '');
-        var fv = Array.isArray(fc) ? fc[1] : (fc.v || fc.value || '');
-        if (!fk && !fv) return '';
-        return '<div class="product-ed-meta-item"><dt>' + esc(fk) + '</dt><dd>' + esc(localPrice(fv)) + '</dd></div>';
-      }).join('');
-
-      return '<article class="product-editorial-row' + (idx % 2 === 1 ? ' is-reversed' : '') + '" data-slug="' + esc(a.slug) + '" data-reveal>' +
-        '<div class="product-ed-body">' +
-          '<div class="product-ed-head">' +
-            '<img src="' + esc(url(a.icon)) + '" alt="" width="48" height="48">' +
-            '<div><h3 class="product-ed-title">' + esc(a.name) + '</h3><span class="product-ed-cat">' + esc(a.kind) + '</span></div>' +
+      return '<article class="product-row" data-slug="' + esc(a.slug) + '" data-reveal>' +
+        '<div class="product-row-body">' +
+          '<div class="product-row-head">' +
+            '<h3 class="product-row-title">' + esc(a.name) + '</h3>' +
             '<span class="status-badge" data-stage="' + esc(a.stage) + '">' + esc(STAGE_LABEL[a.stage] || a.stage) + '</span>' +
+            '<span class="product-row-cat">' + esc(a.kind) + '</span>' +
           '</div>' +
-          '<p class="product-ed-tagline">' + esc(a.tagline) + '</p>' +
-          '<p class="product-ed-desc">' + esc((a.about && a.about[0]) || a.tagline) + '</p>' +
-          (feats ? '<div class="product-ed-features">' + feats + '</div>' : '') +
-          (facts ? '<dl class="product-ed-meta">' + facts + '</dl>' : '') +
-          '<div class="product-ed-actions">' +
-            '<a class="btn btn-primary" href="' + esc(url(a.slug + '/')) + '">View ' + esc(a.name) + ' →</a>' +
-            ctaSecondary +
-          '</div>' +
+          '<p class="product-row-tagline">' + esc(a.tagline) + '</p>' +
+          '<p class="product-row-desc">' + esc((a.about && a.about[0]) || a.tagline) + '</p>' +
         '</div>' +
-        '<div class="product-ed-media">' + shotsHtml + '</div>' +
+        '<div class="product-row-actions">' +
+          secondary +
+          '<a class="btn btn-primary" href="' + esc(url(a.slug + '/')) + '" aria-label="View ' + esc(a.name) + '"><span>View<span class="product-row-name-sm"> ' + esc(a.name) + '</span></span> →</a>' +
+        '</div>' +
       '</article>';
     }).join('');
     if (window.forgeObserveReveals) window.forgeObserveReveals();

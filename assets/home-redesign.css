@@ -621,166 +621,83 @@
 /* ==========================================================================
    02. IMMERSIVE PRODUCT SHOWCASE
    ========================================================================== */
-.product-editorial-stack {
-  display: grid;
-  gap: clamp(28px, 4vw, 44px);
+.products-head {
+  margin-bottom: clamp(28px, 4vw, 40px);
 }
-
-.product-editorial-row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(24px, 4vw, 52px);
-  align-items: center;
-  background: #F7F9FC;
-  border: 1px solid #E5E7EB;
-  border-radius: 18px;
-  padding: clamp(24px, 3.5vw, 44px);
-  transition: border-color var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
-}
-.product-editorial-row:hover {
-  border-color: #CBD5E1;
-  box-shadow: 0 16px 40px -24px rgba(16, 24, 40, 0.16);
-}
-.product-ed-head img {
-  transition: transform var(--dur-hover) var(--ease-out);
-}
-.product-editorial-row:hover .product-ed-head img {
-  transform: scale(1.04);
-}
-.product-editorial-row.is-reversed .product-ed-media {
-  order: -1;
-}
-
-.product-ed-body {
+.products-eyebrow-row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.products-lead {
+  margin-top: 12px;
+  max-width: none;
+}
+.product-list {
+  display: grid;
+  gap: 16px;
+}
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 26px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition: transform var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out);
+}
+.product-row:hover {
+  transform: translateY(-3px);
+  border-color: #93C5FD;
+  box-shadow: 0 18px 36px -22px rgba(37, 99, 235, 0.45);
+}
+.product-row-body {
+  flex: 1;
   min-width: 0;
 }
-.product-ed-head {
+.product-row-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: 100%;
   flex-wrap: wrap;
+  gap: 8px 12px;
 }
-.product-ed-head img {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  border: 1px solid #E5E7EB;
-  background: #FFFFFF;
-}
-.product-ed-title {
+.product-row-title {
   font-size: 22px;
   font-weight: 600;
-  color: #111827;
+  color: #101828;
 }
-.product-ed-cat {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: #667085;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.product-ed-head .status-badge {
-  margin-left: auto;
-}
-
-.product-ed-tagline {
-  margin-top: 20px;
-  font-size: clamp(1.3rem, 2vw, 1.65rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: #111827;
-}
-.product-ed-desc {
-  margin-top: 12px;
-  font-size: 15.5px;
-  line-height: 1.65;
-  color: #475569;
-  max-width: 50ch;
-}
-
-.product-ed-features {
-  margin-top: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.product-ed-feat {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 8px;
-  background: #FFFFFF;
-  border: 1px solid #E5E7EB;
-  font-size: 13px;
-  font-weight: 500;
-  color: #111827;
-}
-.product-ed-feat svg {
-  color: #2563EB;
-}
-
-.product-ed-meta {
-  margin-top: 20px;
-  padding-top: 16px;
-  width: 100%;
-  border-top: 1px solid #E5E7EB;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-}
-.product-ed-meta-item dt {
+.product-row-cat {
   font-family: var(--font-mono);
   font-size: 11px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #667085;
+  color: #64748B;
 }
-.product-ed-meta-item dd {
-  margin: 2px 0 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: #111827;
+.product-row-tagline {
+  margin-top: 10px;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #101828;
 }
-
-.product-ed-actions {
-  margin-top: 22px;
+.product-row-desc {
+  margin-top: 4px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #475569;
+  max-width: 62ch;
+}
+.product-row-actions {
+  flex: none;
   display: flex;
-  flex-wrap: wrap;
   gap: 10px;
 }
+.product-row-name-sm { display: none; }
 
-.product-ed-media {
-  min-width: 0;
-  background: #101828;
-  border-radius: 14px;
-  padding: 20px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  align-items: end;
-}
-.product-ed-shot {
-  margin: 0;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #0B111E;
-}
-.product-ed-shot img {
-  width: 100%;
-  height: auto;
-  display: block;
-  aspect-ratio: 9 / 16.5;
-  object-fit: cover;
-  object-position: top center;
-}
+.products-all-pill { display: none; }
 
 /* ==========================================================================
    01 / THE COMPANY
@@ -1530,7 +1447,6 @@
    ========================================================================== */
 @media (max-width: 1120px) {
   .hero-v2-grid,
-  .product-editorial-row,
   .company-split,
   .eco-arch-board,
   .process-split,
@@ -1540,12 +1456,39 @@
   .eco-arch-bridge {
     display: none;
   }
-  .product-editorial-row.is-reversed .product-ed-media {
-    order: 0;
-  }
 }
 
 @media (max-width: 768px) {
+  .products-all-top { display: none; }
+  .product-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px;
+  }
+  .product-row-actions {
+    flex-direction: column-reverse;
+  }
+  .product-row-actions .btn { width: 100%; }
+  .product-row-title { font-size: 21px; }
+  .products-all-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: max-content;
+    max-width: 100%;
+    margin: 22px auto 0;
+    padding: 10px 18px;
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #2563EB;
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out);
+  }
+  .products-all-pill:hover { border-color: #93C5FD; background: #EFF6FF; }
   .company-meta-line {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1733,7 +1676,8 @@
     animation: none !important;
     opacity: 0 !important;      /* the highlighted line itself still shows the active layer */
   }
-  .product-editorial-row:hover .product-ed-head img,
+  .product-row:hover,
+  .company-principle:hover,
   .eco-app-item:hover {
     transform: none;
   }
