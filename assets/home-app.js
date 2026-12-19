@@ -51,12 +51,12 @@
 
   // Hero Engineering Core interactive capability nodes
   var CORE_DESC = {
-    eng: 'Focused applications structured around clear daily tasks and zero unnecessary friction.',
-    data: 'Structured ingestion and matching pipelines powering live catalog and price intelligence.',
-    auto: 'Routine checks and alerts automated so products stay calm, accurate, and responsive.',
-    infra: 'Managed cloud services kept as small and predictable as each product requires.',
-    priv: 'On-device storage by default, backed by plain-language privacy and deletion controls.',
-    ai: 'Selective AI where it removes tedious manual work, such as bank statement parsing.'
+    eng: 'Apps built around one daily task.',
+    data: 'Collects and matches product prices.',
+    auto: 'Routine checks run automatically.',
+    infra: 'Small, predictable cloud services.',
+    priv: 'Data stays on your phone by default.',
+    ai: 'AI only where it saves manual work.'
   };
   var coreNodes = $$('[data-core]');
   var coreReadout = $('#core-readout-text');
@@ -120,7 +120,7 @@
     showcaseGrid.innerHTML = ordered.map(function (a) {
       var shot = a.screens && a.screens[0];
       var play = (a.stage === 'live' && a.playUrl)
-        ? '<a class="text-link" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-store-click">Get it on Google Play</a>'
+        ? '<a class="text-link play-link" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener" data-track="play-store-click">Get it on Google Play</a>'
         : '';
       return '<article class="product-card" data-slug="' + esc(a.slug) + '" data-reveal>' +
         (shot ? '<div class="product-card-media"><img src="' + esc(url(shot.src || shot)) + '" alt="' + esc(a.name) + ' app screen" width="540" height="960" loading="lazy"></div>' : '') +
