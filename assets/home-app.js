@@ -51,7 +51,7 @@
 
   // Hero Engineering Core interactive capability nodes
   var CORE_DESC = {
-    eng: 'Apps built around one daily task.',
+    eng: 'Focused applications structured around clear daily tasks and zero unnecessary friction.',
     data: 'Structured ingestion and matching pipelines powering live catalog and price intelligence.',
     auto: 'Routine checks and alerts automated so products stay calm, accurate, and responsive.',
     infra: 'Managed cloud services kept as small and predictable as each product requires.',
