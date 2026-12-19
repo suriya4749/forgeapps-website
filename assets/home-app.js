@@ -123,33 +123,6 @@
     if (window.forgeObserveReveals) window.forgeObserveReveals();
   }
 
-  // Signature Shared Engineering interactive architecture
-  var ECO_ARCH = {
-    arch: 'Architecture — Modular app structure enabling fast iteration and long-term maintainability.',
-    data: 'Data management — Structured ingestion and matching pipelines powering real-time catalog intelligence.',
-    auto: 'Automation — Routine checks and alerts automated so products stay calm, accurate, and responsive.',
-    infra: 'Infrastructure — Managed cloud services kept as small and predictable as each product requires.',
-    sec: 'Security — On-device storage by default, backed by plain-language privacy and deletion controls.',
-    ai: 'AI integration — Selective AI where it removes tedious manual work, such as bank statement parsing.'
-  };
-  var ecoArchBtns = $$('[data-eco]');
-  var ecoArchReadout = $('#eco-arch-readout');
-  if (ecoArchBtns.length && ecoArchReadout && window.forgeBindSelector) {
-    window.forgeBindSelector({
-      items: ecoArchBtns,
-      attr: 'data-eco',
-      group: $('.eco-arch-board'),
-      initial: 'arch',
-      onChange: function (key, isPreview) {
-        $$('[data-bridge], [data-bridge-flow]').forEach(function (l) {
-          l.classList.toggle('is-active', (l.getAttribute('data-bridge') || l.getAttribute('data-bridge-flow')) === key);
-        });
-        ecoArchReadout.setAttribute('aria-live', isPreview ? 'off' : 'polite');
-        if (ECO_ARCH[key]) ecoArchReadout.textContent = ECO_ARCH[key];
-      }
-    });
-  }
-
   // Development process: the line fills as the section scrolls through the viewport.
   // The scroll listener exists only while the section is on screen, runs at most once per
   // frame, and animates transform (no layout).
@@ -223,6 +196,6 @@
     var loopIO = new IntersectionObserver(function (en) {
       en.forEach(function (x) { x.target.classList.toggle('is-offscreen', !x.isIntersecting); });
     });
-    $$('.hero-core, .eco-arch-board').forEach(function (el) { loopIO.observe(el); });
+    $$('.hero-core, .eco-tickers').forEach(function (el) { loopIO.observe(el); });
   }
 })();

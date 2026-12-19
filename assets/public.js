@@ -300,7 +300,7 @@
   // `reveal-ready` is added only after everything is wired, so content can never stay hidden.
   var REVEAL_SELECTORS = [
     '.section-header-split', '.section-header-row', '.company-principle', '.principle-row',
-    '.process-vstep', '.update-row', '.eco-arch-board', '.closing-panel',
+    '.process-vstep', '.update-row', '.eco-point', '.closing-panel',
     '.product-row', '.products-head', '.app-showcase-row', '.plan-card', '.rvc', '.insight-entry',
     '.eco-node-card', '.eco-life-step', '.eco-p-row', '.ab-belief-row', '.ab-snap-item',
     '.feature-cell', '.support-link-card'
