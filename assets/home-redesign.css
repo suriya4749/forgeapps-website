@@ -1636,6 +1636,15 @@
 .core-readout { min-height: 66px; align-items: center; }
 @media (max-width: 768px) { .hero-core .core-readout { min-height: 108px; align-items: stretch; } }
 
+/* Swipe between the app cards on phones */
+@media (max-width: 768px) {
+  .product-list { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 12px; scroll-padding-inline: var(--gutter); }
+  .product-list::-webkit-scrollbar { display: none; }
+  .product-list .product-card { flex: 0 0 90%; min-width: 0; display: flex; flex-direction: column; scroll-snap-align: start; opacity: 1 !important; transform: none !important; }
+  .product-list .product-card-body { flex: 1; display: flex; flex-direction: column; }
+  .product-list .product-card-actions { margin-top: auto; padding-top: 4px; grid-auto-flow: row; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-stagger,
   .core-line,
