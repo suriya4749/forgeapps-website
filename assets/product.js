@@ -109,6 +109,7 @@
       }).join('');
     };
     renderApps();
+    if (window.forgeObserveReveals) window.forgeObserveReveals();
 
     var fbar = $('#apps-filter'), search = $('#apps-search'), empty = $('#apps-empty'), countEl = $('#apps-count');
     if (fbar) {
@@ -481,7 +482,7 @@
     var a = bySlug(r.app) || {}, who = r.author || 'Google Play user';
     return '<article class="rvc"><div class="rvc-h"><span class="rvc-av" aria-hidden="true">' + esc(who.charAt(0).toUpperCase()) + '</span><span><b>' + esc(who) + '</b><small>' + stars(r.stars) + (r.date ? ' · ' + when(r.date) : '') + '</small></span></div>' +
       '<p>' + esc(r.text) + '</p>' + (r.reply && r.reply.text ? '<div class="rvc-rep"><b>Reply from Forge Apps</b>' + esc(r.reply.text) + '</div>' : '') +
-      '<div class="rvc-f">' + (showApp ? '<a class="rvc-app" href="' + root + esc(a.slug) + '/"><img src="' + esc(url(a.icon)) + '" alt="">' + esc(a.name) + '</a>' : '') + '<span>Google Play</span></div></article>';
+      '<div class="rvc-f">' + (showApp ? '<a class="rvc-app" href="' + root + esc(a.slug) + '/"><img src="' + esc(url(a.icon)) + '" alt="" width="20" height="20">' + esc(a.name) + '</a>' : '') + '<span>Google Play</span></div></article>';
   };
   var rvSummary = function (a, R) {
     if (!R.rating) return '';
@@ -511,6 +512,7 @@
               '</div>';
             var before = $('#faq') || $('#support');
             if (before) before.parentNode.insertBefore(sec, before);
+            if (window.forgeObserveReveals) window.forgeObserveReveals();
           }
         }
 
@@ -525,13 +527,14 @@
             if (st) list = list.filter(function (r) { return st === 3 ? r.stars <= 3 : r.stars === st; });
             $('#rv-sums', pg).innerHTML = apps.map(function (a) {
               var R = RV[a.slug];
-              return R.rating ? '<div style="margin-bottom:24px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><a class="rvc-app" href="' + root + esc(a.slug) + '/"><img src="' + esc(url(a.icon)) + '" alt="">' + esc(a.name) + '</a>' + (a.playUrl ? '<a class="text-link" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener">Write a review ' + ICONS.arrow + '</a>' : '') + '</div>' + rvSummary(a, R) + '</div>' : '';
+              return R.rating ? '<div style="margin-bottom:24px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><a class="rvc-app" href="' + root + esc(a.slug) + '/"><img src="' + esc(url(a.icon)) + '" alt="" width="20" height="20">' + esc(a.name) + '</a>' + (a.playUrl ? '<a class="text-link" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener">Write a review ' + ICONS.arrow + '</a>' : '') + '</div>' + rvSummary(a, R) + '</div>' : '';
             }).join('');
             $('#rv-list', pg).innerHTML = list.length ? list.map(function (r) { return rvCard(r, !cur); }).join('') : '<div class="empty-state"><h3>No matching reviews</h3><p>Google Play reviews will appear here as visitors write them.</p></div>';
             $$('[data-rapp]', pg).forEach(function (b) { var on = b.getAttribute('data-rapp') === cur; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
             $$('[data-rst]', pg).forEach(function (b) { var on = +b.getAttribute('data-rst') === st; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+            if (window.forgeObserveReveals) window.forgeObserveReveals();
           };
-          $('#rv-apps', pg).innerHTML = withR.length > 1 ? '<button type="button" class="filter-chip" data-rapp="">All products</button>' + withR.map(function (a) { return '<button type="button" class="filter-chip" data-rapp="' + esc(a.slug) + '"><img src="' + esc(url(a.icon)) + '" alt="">' + esc(a.name) + '</button>'; }).join('') : '';
+          $('#rv-apps', pg).innerHTML = withR.length > 1 ? '<button type="button" class="filter-chip" data-rapp="">All products</button>' + withR.map(function (a) { return '<button type="button" class="filter-chip" data-rapp="' + esc(a.slug) + '"><img src="' + esc(url(a.icon)) + '" alt="" width="20" height="20">' + esc(a.name) + '</button>'; }).join('') : '';
           pg.addEventListener('click', function (e) {
             var b = e.target.closest('[data-rapp]'); if (b) { cur = b.getAttribute('data-rapp'); try { history.replaceState(null, '', cur ? '?app=' + cur : location.pathname); } catch (er) {} draw(); return; }
             b = e.target.closest('[data-rst]'); if (b) { st = +b.getAttribute('data-rst'); draw(); }
@@ -555,7 +558,7 @@
     var fa = 'all', fc = 'all', A = $('#ch-app'), C = $('#ch-cat'), E = $('#ch-empty');
     var cn = function (k) { return U.filter(function (u) { return (u.app || '') === k; }).length; };
     var tabs = [['all', 'All products', '', U.length]].concat(VIS.filter(function (a) { return cn(a.slug); }).map(function (a) { return [a.slug, a.name, url(a.icon), cn(a.slug)]; })).concat(cn('') ? [['', 'Company', '', cn('')]] : []);
-    if (A) A.innerHTML = tabs.map(function (t, i) { return '<button type="button" class="filter-chip' + (i ? '' : ' is-active') + '" data-a="' + esc(t[0]) + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + (t[2] ? '<img src="' + esc(t[2]) + '" alt="">' : '') + esc(t[1]) + ' <em>' + t[3] + '</em></button>'; }).join('');
+    if (A) A.innerHTML = tabs.map(function (t, i) { return '<button type="button" class="filter-chip' + (i ? '' : ' is-active') + '" data-a="' + esc(t[0]) + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + (t[2] ? '<img src="' + esc(t[2]) + '" alt="" width="20" height="20">' : '') + esc(t[1]) + ' <em>' + t[3] + '</em></button>'; }).join('');
     if (C) C.innerHTML = '<option value="all">All categories</option>' + Object.keys(CN).filter(function (k) { return U.some(function (u) { return u.cat === k; }); }).map(function (k) { return '<option value="' + k + '">' + CN[k] + '</option>'; }).join('');
     var drawLedger = function () {
       var r = U.filter(function (u) { return (fa === 'all' || (u.app || '') === fa) && (fc === 'all' || u.cat === fc); });
@@ -568,7 +571,7 @@
           return '<div class="led-i' + (i === 0 && hasMore ? ' open' : '') + '" role="listitem">' +
             '<button type="button" class="led-r" aria-expanded="' + (i === 0 && hasMore ? 'true' : 'false') + '"' + (hasMore ? '' : ' disabled') + '>' +
               '<span class="led-d">' + esc(u.date) + '</span>' +
-              '<span class="led-a">' + (a ? '<img src="' + esc(url(a.icon)) + '" alt="">' + esc(a.name) : 'Forge Apps') + '</span>' +
+              '<span class="led-a">' + (a ? '<img src="' + esc(url(a.icon)) + '" alt="" width="20" height="20">' + esc(a.name) : 'Forge Apps') + '</span>' +
               '<span><span class="ch-cat ' + esc(u.cat) + '">' + esc(CN[u.cat] || u.cat) + '</span></span>' +
               '<span class="led-t">' + esc(u.title) + (u.ver ? '<span class="ver">' + esc(u.ver) + '</span>' : '') + '</span>' +
               '<span class="led-pl" aria-hidden="true">' + (hasMore ? '+' : '') + '</span>' +
@@ -609,13 +612,14 @@
             '<span>' + esc(u.date || '') + '</span>' +
             '<span>·</span>' +
             '<span class="ch-cat ' + esc(u.cat) + '">' + esc(CN[u.cat] || u.cat) + '</span>' +
-            (a ? '<a class="rvc-app" href="' + root + esc(a.slug) + '/"><img src="' + esc(url(a.icon)) + '" alt="">' + esc(a.name) + '</a>' : '<span>Forge Apps</span>') +
+            (a ? '<a class="rvc-app" href="' + root + esc(a.slug) + '/"><img src="' + esc(url(a.icon)) + '" alt="" width="20" height="20">' + esc(a.name) + '</a>' : '<span>Forge Apps</span>') +
           '</div>' +
           '<h2>' + esc(u.title) + '</h2>' +
           '<p>' + esc(u.text) + '</p>' +
           (u.more ? '<p>' + esc(u.more) + '</p>' : '') +
         '</article>';
       }).join('');
+      if (window.forgeObserveReveals) window.forgeObserveReveals();
     };
     drawInsights();
   }

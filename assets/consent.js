@@ -107,11 +107,20 @@
         if (seg && slugs.indexOf(seg) > -1 && seg !== pageApp) ev('product_click', { product: seg });
       }
     }, true);
-    var marks = [25, 50, 75, 90], hit = {};
-    window.addEventListener('scroll', function () {
-      var h = document.documentElement.scrollHeight - innerHeight; if (h < 400) return;
-      var p = scrollY / h * 100; marks.forEach(function (m) { if (p >= m && !hit[m]) { hit[m] = 1; ev('scroll_depth', { percent: m }); } });
-    }, { passive: true });
+    // Scroll depth: at most one check per frame, and the listener detaches once every mark was hit.
+    var marks = [25, 50, 75, 90], hit = {}, pending = false, remaining = marks.length;
+    var onScroll = function () {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () {
+        pending = false;
+        var h = document.documentElement.scrollHeight - innerHeight; if (h < 400) return;
+        var p = scrollY / h * 100;
+        marks.forEach(function (m) { if (p >= m && !hit[m]) { hit[m] = 1; remaining--; ev('scroll_depth', { percent: m }); } });
+        if (!remaining) window.removeEventListener('scroll', onScroll);
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('toggle', function (e) {
       var d = e.target; if (d && d.tagName === 'DETAILS' && d.open && d.closest('.faq')) { var s = d.querySelector('summary'); ev('faq_expand', { question: s ? s.textContent.trim().slice(0, 100) : '' }); }
     }, true);

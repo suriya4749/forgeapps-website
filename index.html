@@ -132,26 +132,21 @@
             <circle cx="280" cy="170" r="96" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 5"/>
             <circle cx="280" cy="170" r="154" stroke="rgba(148,163,184,0.08)"/>
 
-            <path class="core-line" data-core-line="eng" d="M236 142 C185 118, 150 96, 118 76"/>
-            <path class="core-line" data-core-line="data" d="M324 142 C375 118, 410 96, 442 76"/>
-            <path class="core-line" data-core-line="auto" d="M218 170 L96 170"/>
-            <path class="core-line" data-core-line="infra" d="M342 170 L464 170"/>
-            <path class="core-line" data-core-line="priv" d="M236 198 C185 222, 150 244, 118 264"/>
-            <path class="core-line" data-core-line="ai" d="M324 198 C375 222, 410 244, 442 264"/>
-            <path class="core-line core-line-trunk" d="M280 218 L280 302"/>
-
-            <circle r="2.6" fill="#3B82F6" class="core-particle">
-              <animateMotion dur="4.2s" repeatCount="indefinite" path="M236 142 C185 118, 150 96, 118 76"/>
-            </circle>
-            <circle r="2.6" fill="#3B82F6" class="core-particle">
-              <animateMotion dur="4.8s" begin="1.1s" repeatCount="indefinite" path="M324 142 C375 118, 410 96, 442 76"/>
-            </circle>
-            <circle r="2.4" fill="#F97316" class="core-particle">
-              <animateMotion dur="4.5s" begin="0.6s" repeatCount="indefinite" path="M324 198 C375 222, 410 244, 442 264"/>
-            </circle>
-            <circle r="2.6" fill="#3B82F6" class="core-particle">
-              <animateMotion dur="3.6s" begin="0.3s" repeatCount="indefinite" path="M280 218 L280 302"/>
-            </circle>
+            <path class="core-line" data-core-line="eng" pathLength="1" style="--i:0" d="M236 142 C185 118, 150 96, 118 76"/>
+            <path class="core-line" data-core-line="data" pathLength="1" style="--i:1" d="M324 142 C375 118, 410 96, 442 76"/>
+            <path class="core-line" data-core-line="auto" pathLength="1" style="--i:2" d="M218 170 L96 170"/>
+            <path class="core-line" data-core-line="infra" pathLength="1" style="--i:3" d="M342 170 L464 170"/>
+            <path class="core-line" data-core-line="priv" pathLength="1" style="--i:4" d="M236 198 C185 222, 150 244, 118 264"/>
+            <path class="core-line" data-core-line="ai" pathLength="1" style="--i:5" d="M324 198 C375 222, 410 244, 442 264"/>
+            <path class="core-line core-line-trunk" data-core-line="out" pathLength="1" style="--i:6" d="M280 218 L280 302"/>
+            <!-- directional flow: shown only on the active line, from the core outward -->
+            <path class="core-flow" data-core-flow="eng" pathLength="1" d="M236 142 C185 118, 150 96, 118 76"/>
+            <path class="core-flow" data-core-flow="data" pathLength="1" d="M324 142 C375 118, 410 96, 442 76"/>
+            <path class="core-flow" data-core-flow="auto" pathLength="1" d="M218 170 L96 170"/>
+            <path class="core-flow" data-core-flow="infra" pathLength="1" d="M342 170 L464 170"/>
+            <path class="core-flow" data-core-flow="priv" pathLength="1" d="M236 198 C185 222, 150 244, 118 264"/>
+            <path class="core-flow" data-core-flow="ai" pathLength="1" d="M324 198 C375 222, 410 244, 442 264"/>
+            <path class="core-flow core-flow-trunk" data-core-flow="out" pathLength="1" d="M280 218 L280 302"/>
           </svg>
 
           <div class="core-center">
@@ -159,22 +154,22 @@
             <strong>Shared Engineering Foundations</strong>
           </div>
 
-          <button type="button" class="core-node core-node-tl" data-core="eng" aria-pressed="true">
+          <button type="button" class="core-node core-node-tl" data-core="eng" aria-pressed="true" style="--i:0">
             <span class="core-num">01</span><span>Product Engineering</span>
           </button>
-          <button type="button" class="core-node core-node-tr" data-core="data" aria-pressed="false">
+          <button type="button" class="core-node core-node-tr" data-core="data" aria-pressed="false" style="--i:1">
             <span class="core-num">02</span><span>Data Systems</span>
           </button>
-          <button type="button" class="core-node core-node-ml" data-core="auto" aria-pressed="false">
+          <button type="button" class="core-node core-node-ml" data-core="auto" aria-pressed="false" style="--i:2">
             <span class="core-num">03</span><span>Automation</span>
           </button>
-          <button type="button" class="core-node core-node-mr" data-core="infra" aria-pressed="false">
+          <button type="button" class="core-node core-node-mr" data-core="infra" aria-pressed="false" style="--i:3">
             <span class="core-num">04</span><span>Infrastructure</span>
           </button>
-          <button type="button" class="core-node core-node-bl" data-core="priv" aria-pressed="false">
+          <button type="button" class="core-node core-node-bl" data-core="priv" aria-pressed="false" style="--i:4">
             <span class="core-num">05</span><span>Privacy &amp; Security</span>
           </button>
-          <button type="button" class="core-node core-node-br" data-core="ai" aria-pressed="false">
+          <button type="button" class="core-node core-node-br" data-core="ai" aria-pressed="false" style="--i:5">
             <span class="core-num">06</span><span>AI Integration</span>
           </button>
 
@@ -184,8 +179,8 @@
           </div>
         </div>
 
-        <div class="core-readout" aria-live="polite">
-          <span class="core-readout-label">Capability</span>
+        <div class="core-readout" id="core-readout" aria-live="polite">
+          <span class="core-readout-label" id="core-readout-label">01 · Product Engineering</span>
           <p id="core-readout-text">Focused applications structured around clear daily tasks and zero unnecessary friction.</p>
         </div>
       </div>
@@ -280,18 +275,18 @@
 
         <div class="eco-arch-bridge" aria-hidden="true">
           <svg viewBox="0 0 180 260" fill="none">
-            <path class="eco-bridge-line" data-bridge="arch" d="M0 24 C75 24, 105 130, 180 130"/>
-            <path class="eco-bridge-line" data-bridge="data" d="M0 66 C75 66, 105 130, 180 130"/>
-            <path class="eco-bridge-line" data-bridge="auto" d="M0 108 C75 108, 105 130, 180 130"/>
-            <path class="eco-bridge-line" data-bridge="infra" d="M0 150 C75 150, 105 130, 180 130"/>
-            <path class="eco-bridge-line" data-bridge="sec" d="M0 192 C75 192, 105 130, 180 130"/>
-            <path class="eco-bridge-line" data-bridge="ai" d="M0 234 C75 234, 105 130, 180 130"/>
-            <circle r="3" fill="#3B82F6">
-              <animateMotion dur="3.4s" repeatCount="indefinite" path="M0 24 C75 24, 105 130, 180 130"/>
-            </circle>
-            <circle r="3" fill="#F97316">
-              <animateMotion dur="3.8s" begin="1s" repeatCount="indefinite" path="M0 234 C75 234, 105 130, 180 130"/>
-            </circle>
+            <path class="eco-bridge-line" data-bridge="arch" pathLength="1" d="M0 24 C75 24, 105 130, 180 130"/>
+            <path class="eco-bridge-line" data-bridge="data" pathLength="1" d="M0 66 C75 66, 105 130, 180 130"/>
+            <path class="eco-bridge-line" data-bridge="auto" pathLength="1" d="M0 108 C75 108, 105 130, 180 130"/>
+            <path class="eco-bridge-line" data-bridge="infra" pathLength="1" d="M0 150 C75 150, 105 130, 180 130"/>
+            <path class="eco-bridge-line" data-bridge="sec" pathLength="1" d="M0 192 C75 192, 105 130, 180 130"/>
+            <path class="eco-bridge-line" data-bridge="ai" pathLength="1" d="M0 234 C75 234, 105 130, 180 130"/>
+            <path class="eco-bridge-flow" data-bridge-flow="arch" pathLength="1" d="M0 24 C75 24, 105 130, 180 130"/>
+            <path class="eco-bridge-flow" data-bridge-flow="data" pathLength="1" d="M0 66 C75 66, 105 130, 180 130"/>
+            <path class="eco-bridge-flow" data-bridge-flow="auto" pathLength="1" d="M0 108 C75 108, 105 130, 180 130"/>
+            <path class="eco-bridge-flow" data-bridge-flow="infra" pathLength="1" d="M0 150 C75 150, 105 130, 180 130"/>
+            <path class="eco-bridge-flow" data-bridge-flow="sec" pathLength="1" d="M0 192 C75 192, 105 130, 180 130"/>
+            <path class="eco-bridge-flow" data-bridge-flow="ai" pathLength="1" d="M0 234 C75 234, 105 130, 180 130"/>
           </svg>
         </div>
 
@@ -494,6 +489,7 @@
 
 <script src="assets/apps.js"></script>
 <script src="assets/prices.js"></script>
+<script src="assets/public.js"></script>
 <script src="assets/home-app.js"></script>
 </body>
 </html>
