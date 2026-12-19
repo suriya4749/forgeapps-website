@@ -1610,7 +1610,7 @@
 /* Phone hero: paired buttons, one-line positioning, capability tiles */
 @media (max-width: 768px) {
   .hero-v2-actions { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px; margin-top: 22px; }
-  .hero-v2-actions .btn { justify-content: center; min-height: 44px; padding: 10px 6px; font-size: 13px; white-space: nowrap; }
+  .hero-v2-actions .btn { width: 100%; justify-content: center; min-height: 44px; padding: 10px 6px; font-size: 13px; white-space: nowrap; }
   .hero-v2-actions .btn svg { display: none; }
   .hero-positioning { flex-wrap: nowrap; justify-content: space-between; gap: 6px; margin-top: 20px; padding-top: 14px; letter-spacing: 0; white-space: nowrap; }
   .hero-positioning i { flex: none; }
