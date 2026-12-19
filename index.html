@@ -111,67 +111,58 @@
         </div>
       </div>
 
-      <!-- ECOSYSTEM ARCHITECTURE VISUALIZATION -->
-      <div class="hero-v2-stage hero-core hero-stagger" style="--stagger:2" aria-label="Forge Apps Engineering Core ecosystem visualization">
+      <!-- SHARED ENGINEERING VISUALIZATION -->
+      <div class="hero-v2-stage hero-core hero-stagger" style="--stagger:2" aria-label="Forge Apps shared engineering visualization">
         <div class="core-header">
           <span class="core-dot" aria-hidden="true"></span>
-          <span class="core-kicker">ENGINEERING CORE</span>
-          <span class="core-sub">Shared Architecture</span>
+          <span class="core-kicker">SHARED ENGINEERING</span>
+          <span class="core-sub">Forge Apps</span>
         </div>
 
         <div class="core-canvas">
-          <svg class="core-svg" viewBox="0 0 560 360" fill="none" aria-hidden="true">
-            <defs>
-              <radialGradient id="coreGlow" cx="50%" cy="48%" r="48%">
-                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
-                <stop offset="55%" stop-color="#F97316" stop-opacity="0.06"/>
-                <stop offset="100%" stop-color="#101828" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="560" height="360" fill="url(#coreGlow)"/>
-            <circle cx="280" cy="170" r="96" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 5"/>
-            <circle cx="280" cy="170" r="154" stroke="rgba(148,163,184,0.08)"/>
-
-            <path class="core-line" data-core-line="eng" pathLength="1" style="--i:0" d="M236 142 C185 118, 150 96, 118 76"/>
-            <path class="core-line" data-core-line="data" pathLength="1" style="--i:1" d="M324 142 C375 118, 410 96, 442 76"/>
-            <path class="core-line" data-core-line="auto" pathLength="1" style="--i:2" d="M218 170 L96 170"/>
-            <path class="core-line" data-core-line="infra" pathLength="1" style="--i:3" d="M342 170 L464 170"/>
-            <path class="core-line" data-core-line="priv" pathLength="1" style="--i:4" d="M236 198 C185 222, 150 244, 118 264"/>
-            <path class="core-line" data-core-line="ai" pathLength="1" style="--i:5" d="M324 198 C375 222, 410 244, 442 264"/>
-            <path class="core-line core-line-trunk" data-core-line="out" pathLength="1" style="--i:6" d="M280 218 L280 302"/>
-            <!-- directional flow: shown only on the active line, from the core outward -->
-            <path class="core-flow" data-core-flow="eng" pathLength="1" d="M236 142 C185 118, 150 96, 118 76"/>
-            <path class="core-flow" data-core-flow="data" pathLength="1" d="M324 142 C375 118, 410 96, 442 76"/>
-            <path class="core-flow" data-core-flow="auto" pathLength="1" d="M218 170 L96 170"/>
-            <path class="core-flow" data-core-flow="infra" pathLength="1" d="M342 170 L464 170"/>
-            <path class="core-flow" data-core-flow="priv" pathLength="1" d="M236 198 C185 222, 150 244, 118 264"/>
-            <path class="core-flow" data-core-flow="ai" pathLength="1" d="M324 198 C375 222, 410 244, 442 264"/>
-            <path class="core-flow core-flow-trunk" data-core-flow="out" pathLength="1" d="M280 218 L280 302"/>
+          <svg class="core-svg" viewBox="0 0 560 400" fill="none" aria-hidden="true">
+            <circle class="core-ring" cx="280" cy="180" r="130"/>
+            <circle class="core-ring core-ring-outer" cx="280" cy="180" r="164"/>
+            <path class="core-line" data-core-line="eng" pathLength="1" style="--i:0" d="M280.0 118.0 L280.0 69.0"/>
+            <path class="core-line" data-core-line="data" pathLength="1" style="--i:1" d="M333.7 149.0 L376.1 124.5"/>
+            <path class="core-line" data-core-line="auto" pathLength="1" style="--i:2" d="M333.7 211.0 L376.1 235.5"/>
+            <path class="core-line" data-core-line="infra" pathLength="1" style="--i:3" d="M280.0 242.0 L280.0 291.0"/>
+            <path class="core-line" data-core-line="priv" pathLength="1" style="--i:4" d="M226.3 211.0 L183.9 235.5"/>
+            <path class="core-line" data-core-line="ai" pathLength="1" style="--i:5" d="M226.3 149.0 L183.9 124.5"/>
+            <!-- light pulse: shown only on the active spoke, travelling outward from the hub -->
+            <path class="core-flow" data-core-flow="eng" pathLength="1" d="M280.0 118.0 L280.0 69.0"/>
+            <path class="core-flow" data-core-flow="data" pathLength="1" d="M333.7 149.0 L376.1 124.5"/>
+            <path class="core-flow" data-core-flow="auto" pathLength="1" d="M333.7 211.0 L376.1 235.5"/>
+            <path class="core-flow" data-core-flow="infra" pathLength="1" d="M280.0 242.0 L280.0 291.0"/>
+            <path class="core-flow" data-core-flow="priv" pathLength="1" d="M226.3 211.0 L183.9 235.5"/>
+            <path class="core-flow" data-core-flow="ai" pathLength="1" d="M226.3 149.0 L183.9 124.5"/>
           </svg>
 
           <div class="core-center">
             <span class="core-center-badge">FORGE APPS</span>
-            <strong>Shared Engineering Foundations</strong>
+            <strong>Shared Engineering</strong>
           </div>
 
-          <button type="button" class="core-node core-node-tl" data-core="eng" aria-pressed="true" style="--i:0">
-            <span class="core-num">01</span><span>Product Engineering</span>
-          </button>
-          <button type="button" class="core-node core-node-tr" data-core="data" aria-pressed="false" style="--i:1">
-            <span class="core-num">02</span><span>Data Systems</span>
-          </button>
-          <button type="button" class="core-node core-node-ml" data-core="auto" aria-pressed="false" style="--i:2">
-            <span class="core-num">03</span><span>Automation</span>
-          </button>
-          <button type="button" class="core-node core-node-mr" data-core="infra" aria-pressed="false" style="--i:3">
-            <span class="core-num">04</span><span>Infrastructure</span>
-          </button>
-          <button type="button" class="core-node core-node-bl" data-core="priv" aria-pressed="false" style="--i:4">
-            <span class="core-num">05</span><span>Privacy &amp; Security</span>
-          </button>
-          <button type="button" class="core-node core-node-br" data-core="ai" aria-pressed="false" style="--i:5">
-            <span class="core-num">06</span><span>AI Integration</span>
-          </button>
+          <div class="core-list">
+            <button type="button" class="core-node core-lab-t" data-core="eng" aria-pressed="true" style="--i:0;--x:50.00%;--y:12.50%">
+              <span class="core-num">01</span><span class="core-label">Product Engineering</span>
+            </button>
+            <button type="button" class="core-node core-lab-r" data-core="data" aria-pressed="false" style="--i:1;--x:70.10%;--y:28.75%">
+              <span class="core-num">02</span><span class="core-label">Data Systems</span>
+            </button>
+            <button type="button" class="core-node core-lab-r" data-core="auto" aria-pressed="false" style="--i:2;--x:70.10%;--y:61.25%">
+              <span class="core-num">03</span><span class="core-label">Automation</span>
+            </button>
+            <button type="button" class="core-node core-lab-b" data-core="infra" aria-pressed="false" style="--i:3;--x:50.00%;--y:77.50%">
+              <span class="core-num">04</span><span class="core-label">Infrastructure</span>
+            </button>
+            <button type="button" class="core-node core-lab-l" data-core="priv" aria-pressed="false" style="--i:4;--x:29.90%;--y:61.25%">
+              <span class="core-num">05</span><span class="core-label">Privacy &amp; Security</span>
+            </button>
+            <button type="button" class="core-node core-lab-l" data-core="ai" aria-pressed="false" style="--i:5;--x:29.90%;--y:28.75%">
+              <span class="core-num">06</span><span class="core-label">AI Integration</span>
+            </button>
+          </div>
 
           <div class="core-output">
             <span class="core-output-dot" aria-hidden="true"></span>
@@ -180,7 +171,7 @@
         </div>
 
         <div class="core-readout" id="core-readout" aria-live="polite">
-          <span class="core-readout-label" id="core-readout-label">01 · Product Engineering</span>
+          <span class="core-readout-label" id="core-readout-label">Product Engineering</span>
           <p id="core-readout-text">Focused applications structured around clear daily tasks and zero unnecessary friction.</p>
         </div>
       </div>
@@ -198,27 +189,24 @@
         <div class="company-right">
           <p class="company-narrative">Forge Apps develops focused digital products designed around real-world needs. Each product has its own identity and purpose, supported by shared engineering principles that improve reliability, maintainability and continuous development.</p>
           <div class="company-meta-line">
-            <span>ARCHITECTURE · LOCAL-FIRST</span>
-            <span>DELIVERY · CONTINUOUS</span>
+            <span>ARCHITECTURE</span>
+            <span>LOCAL-FIRST</span>
+            <span>DELIVERY</span>
+            <span>CONTINUOUS</span>
           </div>
         </div>
       </div>
 
-      <div class="company-divider" aria-hidden="true"><span></span></div>
-
       <div class="company-principles-row">
         <article class="company-principle">
-          <span class="principle-tag">01</span>
           <h3>Independent thinking</h3>
           <p>Every product is designed around a clear purpose.</p>
         </article>
         <article class="company-principle">
-          <span class="principle-tag">02</span>
           <h3>Thoughtful engineering</h3>
           <p>Technology is selected to solve problems, not add complexity.</p>
         </article>
         <article class="company-principle">
-          <span class="principle-tag">03</span>
           <h3>Shared foundations</h3>
           <p>Reusable systems support reliable product development.</p>
         </article>
@@ -229,157 +217,150 @@
   <!-- 02 / OUR PRODUCTS -->
   <section class="section-editorial section-surface" id="products" aria-labelledby="products-title">
     <div class="container">
-      <div class="section-header-split">
-        <div>
+      <div class="products-head">
+        <div class="products-eyebrow-row">
           <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>02 / OUR PRODUCTS</span>
-          <h2 class="section-heading" id="products-title">Independent products. Built for everyday use.</h2>
+          <a class="text-link products-all-top" href="apps/">View all products →</a>
         </div>
-        <div class="section-header-aside">
-          <p class="section-lead">Each application serves a distinct audience with its own purpose, visual identity and product experience.</p>
-          <a class="text-link" href="apps/">View all products →</a>
-        </div>
+        <h2 class="section-heading" id="products-title">Independent products. Built for everyday use.</h2>
+        <p class="section-lead products-lead">Each application serves a distinct audience with its own purpose, visual identity and product experience.</p>
       </div>
 
-      <div class="product-editorial-stack" id="product-showcase-grid">
+      <div class="product-list" id="product-showcase-grid">
         <!-- Populated from assets/apps.js -->
       </div>
+
+      <a class="products-all-pill" href="apps/">View all products <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <!-- 03 / SHARED ENGINEERING (SIGNATURE FULL-WIDTH DARK NAVY SECTION) -->
-  <section class="section-dark ecosystem-signature" id="ecosystem" aria-labelledby="ecosystem-title">
+  <!-- 03 / ECOSYSTEM -->
+  <section class="section-editorial section-ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
     <div class="container">
-      <div class="section-header-split">
-        <div>
-          <span class="eyebrow eyebrow-light"><span class="eyebrow-dot" aria-hidden="true"></span>03 / SHARED ENGINEERING</span>
-          <h2 class="section-heading section-heading-light" id="ecosystem-title">One engineering foundation. Multiple independent products.</h2>
-        </div>
-        <div class="section-header-aside">
-          <p class="section-lead section-lead-light">Shared capabilities connect directly to independently developed product applications.</p>
-          <a class="text-link text-link-light" href="ecosystem/">Explore ecosystem →</a>
-        </div>
+      <div class="products-eyebrow-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>03 / ECOSYSTEM</span>
+        <a class="text-link products-all-top" href="ecosystem/">Explore the ecosystem →</a>
       </div>
+      <h2 class="section-heading" id="ecosystem-title">One ecosystem. Many focused products.</h2>
+      <p class="section-lead products-lead">Every Forge Apps product grows from the same engineering foundation, so each one stays focused, private and dependable.</p>
+    </div>
 
-      <div class="eco-arch-board">
-        <div class="eco-arch-col">
-          <span class="eco-arch-label">CORE FOUNDATION</span>
-          <div class="eco-arch-nodes" role="list">
-            <button type="button" class="eco-arch-btn" data-eco="arch" aria-pressed="true"><span>01</span><strong>Architecture</strong></button>
-            <button type="button" class="eco-arch-btn" data-eco="data" aria-pressed="false"><span>02</span><strong>Data management</strong></button>
-            <button type="button" class="eco-arch-btn" data-eco="auto" aria-pressed="false"><span>03</span><strong>Automation</strong></button>
-            <button type="button" class="eco-arch-btn" data-eco="infra" aria-pressed="false"><span>04</span><strong>Infrastructure</strong></button>
-            <button type="button" class="eco-arch-btn" data-eco="sec" aria-pressed="false"><span>05</span><strong>Security</strong></button>
-            <button type="button" class="eco-arch-btn" data-eco="ai" aria-pressed="false"><span>06</span><strong>AI integration</strong></button>
+    <div class="eco-tickers" aria-label="Shared capabilities">
+        <div class="eco-ticker ">
+          <div class="eco-ticker-track">
+            <ul class="eco-ticker-set"><li>Architecture</li><li>Data management</li><li>Automation</li><li>Infrastructure</li><li>Security</li><li>AI integration</li></ul>
+            <ul class="eco-ticker-set" aria-hidden="true"><li>Architecture</li><li>Data management</li><li>Automation</li><li>Infrastructure</li><li>Security</li><li>AI integration</li></ul>
+            <ul class="eco-ticker-set" aria-hidden="true"><li>Architecture</li><li>Data management</li><li>Automation</li><li>Infrastructure</li><li>Security</li><li>AI integration</li></ul>
+            <ul class="eco-ticker-set" aria-hidden="true"><li>Architecture</li><li>Data management</li><li>Automation</li><li>Infrastructure</li><li>Security</li><li>AI integration</li></ul>
           </div>
         </div>
-
-        <div class="eco-arch-bridge" aria-hidden="true">
-          <svg viewBox="0 0 180 260" fill="none">
-            <path class="eco-bridge-line" data-bridge="arch" pathLength="1" d="M0 24 C75 24, 105 130, 180 130"/>
-            <path class="eco-bridge-line" data-bridge="data" pathLength="1" d="M0 66 C75 66, 105 130, 180 130"/>
-            <path class="eco-bridge-line" data-bridge="auto" pathLength="1" d="M0 108 C75 108, 105 130, 180 130"/>
-            <path class="eco-bridge-line" data-bridge="infra" pathLength="1" d="M0 150 C75 150, 105 130, 180 130"/>
-            <path class="eco-bridge-line" data-bridge="sec" pathLength="1" d="M0 192 C75 192, 105 130, 180 130"/>
-            <path class="eco-bridge-line" data-bridge="ai" pathLength="1" d="M0 234 C75 234, 105 130, 180 130"/>
-            <path class="eco-bridge-flow" data-bridge-flow="arch" pathLength="1" d="M0 24 C75 24, 105 130, 180 130"/>
-            <path class="eco-bridge-flow" data-bridge-flow="data" pathLength="1" d="M0 66 C75 66, 105 130, 180 130"/>
-            <path class="eco-bridge-flow" data-bridge-flow="auto" pathLength="1" d="M0 108 C75 108, 105 130, 180 130"/>
-            <path class="eco-bridge-flow" data-bridge-flow="infra" pathLength="1" d="M0 150 C75 150, 105 130, 180 130"/>
-            <path class="eco-bridge-flow" data-bridge-flow="sec" pathLength="1" d="M0 192 C75 192, 105 130, 180 130"/>
-            <path class="eco-bridge-flow" data-bridge-flow="ai" pathLength="1" d="M0 234 C75 234, 105 130, 180 130"/>
-          </svg>
-        </div>
-
-        <div class="eco-arch-col eco-arch-apps">
-          <span class="eco-arch-label">PRODUCT APPLICATIONS</span>
-          <div class="eco-app-cards">
-            <div class="eco-app-item">
-              <h4>Independent product experiences</h4>
-              <p>Each application maintains its own interface, domain model, and user workflow.</p>
-            </div>
-            <div class="eco-app-item">
-              <h4>Product-specific workflows</h4>
-              <p>Tailored interactions built around real daily tasks without bloated templates.</p>
-            </div>
-            <div class="eco-app-item">
-              <h4>Reusable components</h4>
-              <p>Shared UI, pricing localization, and data pipelines accelerate every release.</p>
-            </div>
-            <div class="eco-app-item">
-              <h4>Consistent engineering standards</h4>
-              <p>Local-first storage, clear privacy controls, and predictable release quality.</p>
-            </div>
+        <div class="eco-ticker is-reverse">
+          <div class="eco-ticker-track">
+            <ul class="eco-ticker-set"><li>Local-first storage</li><li>Clear privacy controls</li><li>Reusable UI</li><li>Price localisation</li><li>Data pipelines</li><li>Release checks</li></ul>
+            <ul class="eco-ticker-set" aria-hidden="true"><li>Local-first storage</li><li>Clear privacy controls</li><li>Reusable UI</li><li>Price localisation</li><li>Data pipelines</li><li>Release checks</li></ul>
+            <ul class="eco-ticker-set" aria-hidden="true"><li>Local-first storage</li><li>Clear privacy controls</li><li>Reusable UI</li><li>Price localisation</li><li>Data pipelines</li><li>Release checks</li></ul>
+            <ul class="eco-ticker-set" aria-hidden="true"><li>Local-first storage</li><li>Clear privacy controls</li><li>Reusable UI</li><li>Price localisation</li><li>Data pipelines</li><li>Release checks</li></ul>
           </div>
-          <p class="eco-arch-readout" id="eco-arch-readout" aria-live="polite">Architecture — Modular app structure enabling fast iteration and long-term maintainability.</p>
         </div>
+    </div>
+
+    <div class="container">
+      <div class="eco-points">
+        <div class="eco-point"><span class="eco-point-no">01</span><h3>Local-first by default</h3><p>Data stays on the device unless a feature truly needs more.</p></div>
+        <div class="eco-point"><span class="eco-point-no">02</span><h3>Privacy you can read</h3><p>Plain-language privacy and deletion controls in every product.</p></div>
+        <div class="eco-point"><span class="eco-point-no">03</span><h3>Calm, predictable releases</h3><p>Shared checks keep every update steady and reliable.</p></div>
       </div>
+      <a class="products-all-pill" href="ecosystem/">Explore the ecosystem <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
   <!-- 04 / ENGINEERING PRINCIPLES -->
-  <section class="section-editorial" id="principles" aria-labelledby="principles-title">
+  <section class="section-editorial section-surface" id="principles" aria-labelledby="principles-title">
     <div class="container">
-      <div class="section-header-split">
-        <div>
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>04 / ENGINEERING PRINCIPLES</span>
-          <h2 class="section-heading" id="principles-title">Built with intention. Improved continuously.</h2>
-        </div>
+      <div class="products-head">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>04 / ENGINEERING PRINCIPLES</span>
+        <h2 class="section-heading" id="principles-title">Built with intention. Improved continuously.</h2>
       </div>
 
-      <div class="principles-list">
-        <article class="principle-row is-accent">
-          <span class="principle-num">01</span>
-          <h3 class="principle-name">Product engineering</h3>
-          <p class="principle-desc">Build applications around clear workflows and genuine user needs.</p>
+      <div class="pr-grid">
+        <article class="pr-card">
+          <span class="pr-num">01</span>
+          <h3 class="pr-name">Product engineering</h3>
+          <p class="pr-desc">Build applications around clear workflows and genuine user needs.</p>
         </article>
-        <article class="principle-row">
-          <span class="principle-num">02</span>
-          <h3 class="principle-name">Privacy by design</h3>
-          <p class="principle-desc">Respect user data and provide transparent privacy practices.</p>
+        <article class="pr-card">
+          <span class="pr-num">02</span>
+          <h3 class="pr-name">Privacy by design</h3>
+          <p class="pr-desc">Respect user data and provide transparent privacy practices.</p>
         </article>
-        <article class="principle-row">
-          <span class="principle-num">03</span>
-          <h3 class="principle-name">Reliable data systems</h3>
-          <p class="principle-desc">Build structured ingestion, processing and data management workflows.</p>
+        <article class="pr-card">
+          <span class="pr-num">03</span>
+          <h3 class="pr-name">Reliable data systems</h3>
+          <p class="pr-desc">Build structured ingestion, processing and data management workflows.</p>
         </article>
-        <article class="principle-row is-accent">
-          <span class="principle-num">04</span>
-          <h3 class="principle-name">Reusable architecture</h3>
-          <p class="principle-desc">Develop foundations that support multiple independent products.</p>
+        <article class="pr-card">
+          <span class="pr-num">04</span>
+          <h3 class="pr-name">Reusable architecture</h3>
+          <p class="pr-desc">Develop foundations that support multiple independent products.</p>
         </article>
-        <article class="principle-row">
-          <span class="principle-num">05</span>
-          <h3 class="principle-name">Transparent experiences</h3>
-          <p class="principle-desc">Communicate product capabilities, pricing and availability clearly.</p>
+        <article class="pr-card">
+          <span class="pr-num">05</span>
+          <h3 class="pr-name">Transparent experiences</h3>
+          <p class="pr-desc">Communicate product capabilities, pricing and availability clearly.</p>
         </article>
-        <article class="principle-row">
-          <span class="principle-num">06</span>
-          <h3 class="principle-name">Continuous improvement</h3>
-          <p class="principle-desc">Improve products through testing, feedback and iterative releases.</p>
+        <article class="pr-card">
+          <span class="pr-num">06</span>
+          <h3 class="pr-name">Continuous improvement</h3>
+          <p class="pr-desc">Improve products through testing, feedback and iterative releases.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 05 / HOW WE BUILD (VERTICAL PROGRESS JOURNEY) -->
-  <section class="section-editorial section-surface" id="process" aria-labelledby="process-title">
-    <div class="container process-split">
-      <div class="process-intro">
+  <!-- 05 / HOW WE BUILD -->
+  <section class="section-editorial" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="products-head">
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>05 / HOW WE BUILD</span>
         <h2 class="section-heading" id="process-title">From a real problem to a reliable product.</h2>
-        <p class="section-lead">Every product moves through six disciplined stages from initial problem discovery to ongoing refinement.</p>
+        <p class="section-lead products-lead">Every product moves through six disciplined stages from initial problem discovery to ongoing refinement.</p>
       </div>
 
-      <div class="process-vertical" id="process-journey">
-        <div class="process-vline" aria-hidden="true"><div class="process-vline-fill" id="process-track-fill"></div></div>
-        <ol class="process-vlist">
-          <li class="process-vstep is-active"><span class="pv-num">01</span><div><h3>Discover</h3><p>Understand user problems and identify opportunities.</p></div></li>
-          <li class="process-vstep"><span class="pv-num">02</span><div><h3>Design</h3><p>Create clear workflows and intuitive experiences.</p></div></li>
-          <li class="process-vstep"><span class="pv-num">03</span><div><h3>Build</h3><p>Engineer the application and supporting infrastructure.</p></div></li>
-          <li class="process-vstep"><span class="pv-num">04</span><div><h3>Validate</h3><p>Test functionality, performance and usability.</p></div></li>
-          <li class="process-vstep"><span class="pv-num">05</span><div><h3>Release</h3><p>Prepare documentation, distribution and launch.</p></div></li>
-          <li class="process-vstep"><span class="pv-num">06</span><div><h3>Improve</h3><p>Monitor feedback and continuously refine the product.</p></div></li>
-        </ol>
+      <div class="flow">
+        <div class="flow-row">
+          <article class="flow-card">
+            <span class="flow-num">01</span>
+            <div class="flow-body"><h3 class="flow-name">Discover</h3><p class="flow-desc">Understand user problems and identify opportunities.</p></div>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="flow-card">
+            <span class="flow-num">02</span>
+            <div class="flow-body"><h3 class="flow-name">Design</h3><p class="flow-desc">Create clear workflows and intuitive experiences.</p></div>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="flow-card">
+            <span class="flow-num">03</span>
+            <div class="flow-body"><h3 class="flow-name">Build</h3><p class="flow-desc">Engineer the application and supporting infrastructure.</p></div>
+          </article>
+        </div>
+        <div class="flow-divider" aria-hidden="true"><span>↓ CONTINUES</span></div>
+        <div class="flow-row">
+          <article class="flow-card">
+            <span class="flow-num">04</span>
+            <div class="flow-body"><h3 class="flow-name">Validate</h3><p class="flow-desc">Test functionality, performance and usability.</p></div>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="flow-card">
+            <span class="flow-num">05</span>
+            <div class="flow-body"><h3 class="flow-name">Release</h3><p class="flow-desc">Prepare documentation, distribution and launch.</p></div>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="flow-card">
+            <span class="flow-num">06</span>
+            <div class="flow-body"><h3 class="flow-name">Improve</h3><p class="flow-desc">Monitor feedback and continuously refine the product.</p></div>
+          </article>
+        </div>
+        <div class="flow-loop" aria-hidden="true"><span>↺ IMPROVE FEEDS BACK INTO DISCOVER</span></div>
       </div>
     </div>
   </section>
@@ -387,19 +368,19 @@
   <!-- 06 / PRODUCT UPDATES -->
   <section class="section-editorial" id="updates" aria-labelledby="updates-title">
     <div class="container">
-      <div class="section-header-split">
-        <div>
+      <div class="products-head">
+        <div class="products-eyebrow-row">
           <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>06 / PRODUCT UPDATES</span>
-          <h2 class="section-heading" id="updates-title">Progress, releases and what's new.</h2>
+          <a class="text-link products-all-top" href="updates/">View all updates →</a>
         </div>
-        <div class="section-header-aside">
-          <a class="text-link" href="updates/">View All Updates →</a>
-        </div>
+        <h2 class="section-heading" id="updates-title">Progress, releases and what's new.</h2>
       </div>
 
       <div class="updates-timeline" id="updates-list">
         <!-- Populated from assets/apps.js -->
       </div>
+
+      <a class="products-all-pill" href="updates/">View all updates <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -421,7 +402,7 @@
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer footer-v2">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -450,35 +431,37 @@
       </div>
 
       <div class="footer-col">
-        <h3>Products</h3>
-        <div class="footer-links" data-foot-apps>
+        <h3><button type="button" class="footer-toggle" aria-expanded="true"><span>Products</span><i aria-hidden="true"></i></button></h3>
+        <div class="footer-panel"><div class="footer-links" data-foot-apps>
           <a href="sixty4/">Sixty4 <em>Closed testing</em></a>
           <a href="wealthon/">WealthOn</a>
           <a href="apps/">All Products</a>
-        </div>
+        </div></div>
       </div>
 
       <div class="footer-col">
-        <h3>Company</h3>
-        <div class="footer-links">
+        <h3><button type="button" class="footer-toggle" aria-expanded="true"><span>Company</span><i aria-hidden="true"></i></button></h3>
+        <div class="footer-panel"><div class="footer-links">
           <a href="ecosystem/">Ecosystem</a>
           <a href="about/">About</a>
           <a href="insights/">Insights</a>
           <a href="updates/">Release Log</a>
           <a href="reviews/">Reviews</a>
           <a href="contact/">Contact</a>
-        </div>
+        </div></div>
       </div>
 
       <div class="footer-col">
-        <h3>Legal &amp; Support</h3>
-        <div class="footer-links" data-foot-legal>
+        <h3><button type="button" class="footer-toggle" aria-expanded="true"><span>Legal &amp; Support</span><i aria-hidden="true"></i></button></h3>
+        <div class="footer-panel"><div class="footer-links" data-foot-legal>
           <a href="privacy/">Website Privacy</a>
           <a href="sixty4/privacy/">Sixty4 Privacy</a>
           <a href="wealthon/privacy/">WealthOn Privacy</a>
-        </div>
+        </div></div>
       </div>
     </div>
+
+    <div class="footer-mark" aria-hidden="true">Forge Apps</div>
 
     <div class="footer-bottom">
       <p>© <span id="foot-year">2026</span> Forge Apps · Made in India</p>
