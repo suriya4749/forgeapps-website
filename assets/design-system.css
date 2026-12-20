@@ -969,13 +969,25 @@ main .eyebrow:not(.privacy-panel .eyebrow) { color: #475569 !important; }
 main :is(.hero-v2-lead, .section-lead, .closing-lead, .section-editorial p:not([class])) { color: #475569 !important; }
 main .section-surface { background-color: var(--color-bg) !important; }
 main :is(.updates-timeline, .closing-panel) { border-color: var(--color-border) !important; }
-main :is(.hero-v2-stage, .company-principle, .product-card, .pr-card, .flow-card, .updates-timeline, .closing-panel, .apps-suggest-panel, .app-row, .apps-phil-item, .ab-hero-dossier, .ab-purpose-grid, .ab-founder-panel, .ab-believe, .core-readout, .facts-grid > div, .rvc, .legal-toc, .legal-article, .feature-cell, .plan-card, .tour-stage, .privacy-shot, .insight-entry, .aside-panel, .support-link-card) { border-radius: 14px !important; }
+main :is(.hero-v2-stage, .company-principle, .product-card, .pr-card, .flow-card, .updates-timeline, .closing-panel, .apps-suggest-panel, .app-row, .apps-phil-item, .ab-hero-dossier, .ab-purpose-grid, .ab-founder-panel, .ab-believe, .core-readout, .facts-grid > div, .rvc, .legal-toc, .legal-article, .feature-cell, .plan-card, .tour-stage, .privacy-shot, .insight-entry, .aside-panel, .support-link-card, .eco-trust-panel, .eco-layer-readout, .eco-node-card, .eco-p-row, .eco-life-step, .autonomy-example) { border-radius: 14px !important; }
 
 /* About uses the Home page sections; only what differs is set here */
-[data-page="about"] .hero-v2-stage { padding: 20px; min-height: 0; align-self: center; }
+:is([data-page="about"], [data-page="apps"], [data-page="insights"], [data-page="contact"], [data-page="ecosystem"]) .hero-v2-stage { padding: 20px; min-height: 0; align-self: center; }
 @media (min-width: 961px) { [data-page="about"] .ab-pr-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 [data-page="about"] .company-narrative + .company-narrative { margin-top: 14px; }
-@media (min-width: 961px) { [data-page="about"] .hero-v2-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); } }
+@media (min-width: 961px) { :is([data-page="about"], [data-page="apps"], [data-page="insights"], [data-page="contact"], [data-page="ecosystem"]) .hero-v2-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); } }
 @media (max-width: 768px) { [data-page="about"] .ab-pr-grid { grid-template-columns: minmax(0, 1fr) !important; } }
-[data-page="about"] :is(.hero-v2-copy, .hero-v2-title) { max-width: none !important; }
-[data-page="about"] .hero-v2-title span { display: block; }
+:is([data-page="about"], [data-page="apps"], [data-page="insights"], [data-page="contact"], [data-page="ecosystem"]) :is(.hero-v2-copy, .hero-v2-title) { max-width: none !important; }
+:is([data-page="about"], [data-page="apps"], [data-page="insights"], [data-page="contact"], [data-page="ecosystem"]) .hero-v2-title span { display: block; }
+:is([data-page="apps"]) .apps-hero-shots { align-self: end; margin-bottom: calc(-1 * clamp(32px, 4.5vw, 64px)); }
+.ab-dossier-top + .ab-dossier-list > div:first-child { border-top: 0; }
+/* Phones: the product filters share the bar evenly */
+@media (max-width: 768px) {
+  #apps-filter.filter-group { display: flex; width: 100%; box-sizing: border-box; gap: 4px; padding: 4px; }
+  #apps-filter .filter-chip { flex: 1 1 auto; justify-content: center; min-width: 0; min-height: 40px; padding: 6px 8px; text-align: center; white-space: normal; line-height: 1.25; font-size: 13px; }
+}
+/* Phones: Insights filters share the bar evenly, three to a row */
+@media (max-width: 768px) {
+  #insights-filter { display: flex; flex-wrap: wrap; width: 100%; box-sizing: border-box; gap: 4px; padding: 4px; border-radius: 24px; }
+  #insights-filter .filter-chip { flex: 1 1 30%; justify-content: center; min-width: 0; min-height: 40px; padding: 6px 8px; text-align: center; line-height: 1.25; font-size: 13px; }
+}
