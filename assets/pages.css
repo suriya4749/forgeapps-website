@@ -7,7 +7,7 @@
    PAGE HEADER & BREADCRUMBS
    -------------------------------------------------------------------------- */
 .page-header {
-  background: var(--color-surface);
+  background: #EFF6FF;
   border-bottom: 1px solid var(--color-border);
   padding: clamp(32px, 4.5vw, 56px) 0 clamp(28px, 4vw, 48px);
 }
@@ -1796,7 +1796,7 @@ dialog.lightbox figcaption {
   margin-bottom: 8px;
 }
 
-.legal-article a {
+.legal-article a:not(.btn) {
   color: var(--color-blue);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -2965,3 +2965,6 @@ dialog.lightbox figcaption {
 @media (max-width: 768px) {
   .ab-hero .ab-hero-actions { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* One header tint on every inner page, with readable small text on it */
+.page-header .breadcrumbs, .page-header .breadcrumbs span, .page-header .eyebrow, .page-header .page-meta-note { color: var(--color-slate); }

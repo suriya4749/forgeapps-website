@@ -421,7 +421,6 @@
     var routes = [
       ['/', 'Homepage', 'index.html'],
       ['/apps/', 'Products Portfolio', 'apps/index.html'],
-      ['/ecosystem/', 'Ecosystem & Shared Foundations', 'ecosystem/index.html'],
       ['/about/', 'About Forge Apps', 'about/index.html'],
       ['/insights/', 'Insights & Development Notes', 'insights/index.html'],
       ['/updates/', 'Release Log', 'updates/index.html'],

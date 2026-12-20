@@ -86,7 +86,6 @@
     var navItems = [
       { id: 'home', label: 'Home', href: root || './' },
       { id: 'apps', label: 'Products', href: root + 'apps/' },
-      { id: 'ecosystem', label: 'Ecosystem', href: root + 'ecosystem/' },
       { id: 'about', label: 'About', href: root + 'about/' },
       { id: 'insights', label: 'Insights', href: root + 'insights/' },
       { id: 'contact', label: 'Contact', href: root + 'contact/' }
@@ -123,15 +122,6 @@
           '<div class="mobile-drawer-meta"><a data-email href="mailto:' + esc(F.email || 'support@forgeapps.in') + '">' + esc(F.email || 'support@forgeapps.in') + '</a><span>Made in India</span></div>' +
         '</div>' +
       '</div>';
-  }
-
-  // Group the desktop links so they sit in one floating pill, apart from the button.
-  var deskNav = $('.site-nav');
-  if (deskNav && !$('.site-nav-pill')) {
-    var pill = document.createElement('div');
-    pill.className = 'site-nav-pill';
-    Array.prototype.forEach.call(deskNav.querySelectorAll('.site-nav-link'), function (a) { pill.appendChild(a); });
-    deskNav.insertBefore(pill, deskNav.firstChild);
   }
 
   // ---------- Mobile navigation (shared by every page, including the home page) ----------
@@ -264,7 +254,6 @@
               '</div></div></div>' +
             '<div class="footer-col"><h3><button type="button" class="footer-toggle" aria-expanded="true"><span>Company</span><i aria-hidden="true"></i></button></h3>' +
               '<div class="footer-panel"><div class="footer-links">' +
-                '<a href="' + root + 'ecosystem/">Ecosystem</a>' +
                 '<a href="' + root + 'about/">About</a>' +
                 '<a href="' + root + 'insights/">Insights</a>' +
                 '<a href="' + root + 'updates/">Release Log</a>' +
@@ -275,7 +264,6 @@
               '<div class="footer-panel"><div class="footer-links" data-foot-legal>' +
               '</div></div></div>' +
           '</div>' +
-          '<div class="footer-mark" aria-hidden="true">forge<span>apps</span></div>' +
           '<div class="footer-bottom">' +
             '<p>© <span data-year></span> Forge Apps · Made in India</p>' +
             '<a data-email href="mailto:' + esc(F.email || 'support@forgeapps.in') + '">' + esc(F.email || 'support@forgeapps.in') + '</a>' +
