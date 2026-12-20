@@ -2213,8 +2213,8 @@ dialog.lightbox figcaption {
    PRODUCTS PORTFOLIO (/apps/) — EDITORIAL REDESIGN
    ========================================================================== */
 .apps-hero {
-  background: #FFFFFF;
-  padding: clamp(28px, 4vw, 56px) 0 clamp(32px, 4.5vw, 56px);
+  background: #EFF6FF;
+  padding: clamp(28px, 4vw, 56px) 0 0;
   border-bottom: 1px solid var(--color-border);
 }
 .apps-hero-grid {
@@ -2239,28 +2239,11 @@ dialog.lightbox figcaption {
   color: var(--color-slate);
   max-width: 56ch;
 }
-.apps-hero-meta {
-  display: grid;
-  gap: 14px;
-  padding-left: 24px;
-  border-left: 1px solid var(--color-border);
-}
-.apps-meta-item {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-.apps-meta-num {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-blue);
-  min-width: 78px;
-}
-.apps-meta-label {
-  font-size: 14px;
-  color: var(--color-slate);
-}
+.apps-hero-copy { padding-bottom: clamp(32px, 4.5vw, 56px); }
+.apps-hero-shots { display: flex; justify-content: center; align-items: flex-end; gap: 16px; }
+.apps-hero-shots a { width: 46%; max-width: 200px; }
+.apps-hero-shots img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: top; border-radius: 16px 16px 0 0; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18); }
+.apps-hero-shots a + a img { height: 270px; }
 
 .apps-discovery-bar {
   display: flex;
@@ -2369,13 +2352,9 @@ dialog.lightbox figcaption {
   .apps-phil-head {
     grid-template-columns: 1fr;
   }
-  .apps-hero-meta {
-    padding-left: 0;
-    padding-top: 18px;
-    border-left: 0;
-    border-top: 1px solid var(--color-border);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  .apps-hero-copy { padding-bottom: 0; }
+  .apps-hero-shots img,
+  .apps-hero-shots a + a img { height: 230px; }
   .app-showcase-row.is-reversed .app-showcase-row-media {
     order: 0;
   }
@@ -2385,9 +2364,7 @@ dialog.lightbox figcaption {
 }
 
 @media (max-width: 640px) {
-  .apps-hero-meta {
-    grid-template-columns: 1fr;
-  }
+  .apps-hero-title br { display: none; }
 }
 
 

@@ -60,6 +60,16 @@
   // ---------- 1. Products Directory (/apps/) ----------
   var dir = $('#apps-directory');
   if (dir) {
+    // Hero: one phone screen per app, apps on Google Play first.
+    var heroShots = $('#apps-hero-shots');
+    if (heroShots) {
+      heroShots.innerHTML = VIS.slice().sort(function (a, b) { return STAGES.indexOf(b.stage) - STAGES.indexOf(a.stage); })
+        .map(function (a) {
+          var shot = (a.screens || []).slice(0, 1).map(shotSrc)[0];
+          return shot ? '<a href="' + root + esc(a.slug) + '/"><img src="' + esc(url(shot)) + '" alt="' + esc(a.name) + ' app screen"></a>' : '';
+        }).filter(Boolean).slice(0, 2).join('');
+    }
+
     var renderApps = function () {
       dir.innerHTML = VIS.map(function (a, idx) {
         var screens = a.slug === 'wealthon'
