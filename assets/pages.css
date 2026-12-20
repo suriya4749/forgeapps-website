@@ -2139,110 +2139,20 @@ dialog.lightbox figcaption {
 }
 
 .eco-hero-visual {
-  position: relative;
-  background: #0F172A;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 18px;
-  color: #FFFFFF;
-  box-shadow: 0 24px 56px -24px rgba(15, 23, 42, 0.35);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
-.eco-vis-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.eco-vis-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #60A5FA;
-}
-.eco-vis-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #E2E8F0;
-}
-.eco-vis-sub {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: #94A3B8;
-}
-.eco-vis-canvas {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 520 / 310;
-  margin-top: 8px;
-}
-.eco-vis-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.eco-vis-line {
-  stroke: rgba(96, 165, 250, 0.45);
-  stroke-width: 1.6;
-}
-.eco-vis-orange {
-  stroke: rgba(96, 165, 250, 0.5);
-}
-.eco-vis-nodes {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-}
-.eco-vis-pill,
-.eco-vis-chip,
-.eco-vis-hub {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  white-space: nowrap;
-}
-.eco-p1 { left: 31%; top: 18%; }
-.eco-p2 { left: 69%; top: 18%; }
-.eco-vis-hub { left: 50%; top: 50%; }
-.eco-c1 { left: 20%; top: 82%; }
-.eco-c2 { left: 50%; top: 82%; }
-.eco-c3 { left: 80%; top: 82%; }
-.eco-vis-pill,
-.eco-vis-chip {
-  padding: 7px 12px;
-  border-radius: 8px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 12px;
-  font-weight: 500;
-  color: #E2E8F0;
-}
-.eco-vis-hub {
-  margin: 0 auto;
-  padding: 12px 18px;
-  border-radius: 12px;
-  background: #132342;
-  border: 1px solid rgba(96, 165, 250, 0.55);
-  box-shadow: 0 8px 24px rgba(10, 16, 28, 0.65);
-  max-width: 280px;
-}
-.eco-vis-hub strong {
-  display: block;
-  font-size: 13.5px;
-  color: #FFFFFF;
-}
-.eco-vis-hub span {
-  display: block;
-  margin-top: 2px;
-  font-size: 11.5px;
-  color: #CBD5E1;
-}
+.eco-stack-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.eco-stack-row li { padding: 8px 12px; border: 1px solid var(--color-border); border-radius: 8px; font-size: 12.5px; font-weight: 500; color: var(--color-navy); text-align: center; }
+.eco-stack-hub { position: relative; margin: 16px 0; padding: 14px 18px; border: 1px solid #BFDBFE; border-radius: 12px; background: #EFF6FF; text-align: center; }
+.eco-stack-hub::before, .eco-stack-hub::after { content: ""; position: absolute; left: 50%; width: 2px; height: 16px; background: #60A5FA; }
+.eco-stack-hub::before { bottom: calc(100% + 1px); }
+.eco-stack-hub::after { top: calc(100% + 1px); }
+.eco-stack-hub strong { display: block; font-size: 14px; color: var(--color-navy); }
+.eco-stack-hub span { display: block; margin-top: 2px; font-size: 12px; color: var(--color-slate); }
 
 .eco-section-head {
   display: grid;
@@ -2519,14 +2429,6 @@ dialog.lightbox figcaption {
 }
 
 @media (max-width: 768px) {
-  .eco-vis-svg {
-    display: none;
-  }
-  .eco-vis-nodes {
-    margin-top: 12px;
-    gap: 12px;
-    padding: 8px 0 4px;
-  }
   .eco-layer-2,
   .eco-layer-5,
   .autonomy-examples {
@@ -3192,14 +3094,6 @@ dialog.lightbox figcaption {
 [data-page="contact"] .cf-chip input:checked + span { background: #EFF6FF; color: #1D4ED8; border-color: #2563EB; }
 [data-page="contact"] .aside-panel .footer-socials a { color: var(--color-slate); border-color: var(--color-border); }
 
-/* The hero diagram has no connector lines on small screens, so lay its labels out in a row */
-@media (max-width: 768px) {
-  .eco-vis-canvas { height: auto; min-height: 0; aspect-ratio: auto; }
-  .eco-vis-nodes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; height: auto; }
-  .eco-vis-nodes > * { position: static; transform: none; white-space: normal; }
-  .eco-vis-hub { flex: 1 0 100%; }
-}
-
 /* Phones: number beside the title, two columns in the architecture layers */
 @media (max-width: 640px) {
   .ab-beliefs > .ab-belief-row, .eco-principles-rows > .eco-p-row, .ab-process-steps > li { display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; align-content: start; }
@@ -3210,7 +3104,8 @@ dialog.lightbox figcaption {
   .eco-arch-section .eco-layer-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
 @media (max-width: 640px) {
-  .eco-hero-actions, .ab-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .eco-hero-actions .btn, .ab-hero-actions .btn { justify-content: center; text-align: center; white-space: normal; padding-inline: 6px; font-size: 13px; }
+  .ab-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ab-hero-actions .btn { justify-content: center; text-align: center; white-space: normal; padding-inline: 6px; font-size: 13px; }
+  .eco-hero-actions .btn { flex: 1; justify-content: center; }
 }
 .eco-hero .eyebrow, .ab-hero .eyebrow, [data-page="insights"] .page-header .eyebrow, [data-page="contact"] .page-header .eyebrow { color: var(--color-slate); }
