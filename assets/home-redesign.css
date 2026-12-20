@@ -1589,6 +1589,7 @@
   .hero-v2-actions [data-track="hero-approach"] { display: none; }
   .hero-v2-actions .btn { width: 100%; justify-content: center; min-height: 44px; padding: 10px 6px; font-size: 13px; white-space: nowrap; }
   .hero-v2-actions .btn svg { display: none; }
+  .hero-v2-actions .btn.btn-primary { background: #FFFFFF; color: #2563EB; border: 1px solid #2563EB; box-shadow: none; }
   .hero-core .core-center,
   .hero-core .core-output,
   .hero-core .core-list::before,
