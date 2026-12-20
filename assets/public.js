@@ -125,6 +125,15 @@
       '</div>';
   }
 
+  // Group the desktop links so they sit in one floating pill, apart from the button.
+  var deskNav = $('.site-nav');
+  if (deskNav && !$('.site-nav-pill')) {
+    var pill = document.createElement('div');
+    pill.className = 'site-nav-pill';
+    Array.prototype.forEach.call(deskNav.querySelectorAll('.site-nav-link'), function (a) { pill.appendChild(a); });
+    deskNav.insertBefore(pill, deskNav.firstChild);
+  }
+
   // ---------- Mobile navigation (shared by every page, including the home page) ----------
   // Behaviour: focus moves into the menu, Tab is trapped between the toggle and the menu links,
   // the page behind is inert, Escape / link / logo / outside click / desktop width all close it,

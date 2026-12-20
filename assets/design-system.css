@@ -856,12 +856,11 @@ p {
 /* ==========================================================================
    NAVIGATION: centred desktop tabs, smooth page changes
    ========================================================================== */
-.site-nav { flex: 1; justify-content: flex-end; gap: 0; }
-.site-nav .site-nav-link { margin: 0; padding: 8px 14px; background: #F1F5F9; border-radius: 0; }
+.site-nav { flex: 1; justify-content: flex-end; }
+.site-nav-pill { display: flex; margin-inline: auto; padding: 5px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 99px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
+.site-nav .site-nav-link { padding: 8px 15px; border-radius: 99px; }
 .site-nav .site-nav-link::after { display: none; }
-.site-nav .site-nav-link:first-child { margin-left: auto; padding-left: 18px; border-radius: 99px 0 0 99px; }
-.site-nav .site-nav-link:nth-last-child(2) { margin-right: auto; padding-right: 18px; border-radius: 0 99px 99px 0; }
-.site-nav .site-nav-link[aria-current="page"] { background: #2563EB; color: #FFFFFF; border-radius: 99px; }
+.site-nav .site-nav-link[aria-current="page"] { background: #EFF6FF; color: #2563EB; }
 
 /* Browsers with cross-page view transitions slide the blue pill and bring the page in.
    Others simply load the next page as before. */
