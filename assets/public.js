@@ -264,7 +264,6 @@
               '<div class="footer-panel"><div class="footer-links" data-foot-legal>' +
               '</div></div></div>' +
           '</div>' +
-          '<div class="footer-mark" aria-hidden="true">forge<span>apps</span></div>' +
           '<div class="footer-bottom">' +
             '<p>© <span data-year></span> Forge Apps · Made in India</p>' +
             '<a data-email href="mailto:' + esc(F.email || 'support@forgeapps.in') + '">' + esc(F.email || 'support@forgeapps.in') + '</a>' +
