@@ -2948,3 +2948,35 @@ dialog.lightbox figcaption {
   .eco-trust-list { gap: 6px; }
   .eco-trust-list li { padding: 10px; font-size: 12px; }
 }
+
+/* About top section: light dossier card, matching buttons */
+.ab-hero .ab-hero-lead { margin-top: 12px; font-size: 14.5px; line-height: 1.6; max-width: 56ch; }
+.ab-hero .ab-hero-actions { margin-top: 16px; gap: 8px; }
+.ab-hero .btn-secondary { background: #FFFFFF; color: #2563EB; border-color: #2563EB; }
+.ab-hero .ab-hero-dossier { background: #FFFFFF; padding: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+.ab-hero .ab-dossier-top { padding-bottom: 0; border: 0; }
+.ab-hero .ab-dossier-id { color: var(--color-slate); }
+.ab-hero .ab-dossier-quote { margin-top: 10px; font-size: 14.5px; line-height: 1.5; }
+.ab-hero .ab-dossier-list { margin-top: 10px; }
+.ab-hero .ab-dossier-list > div { padding: 9px 0; font-size: 13px; }
+.ab-hero .ab-dossier-list > div:last-child { padding-bottom: 0; }
+.ab-hero .ab-dossier-list dt { font-size: 11px; color: var(--color-slate); }
+
+/* Phones: two outlined buttons side by side, as on the home page */
+@media (max-width: 768px) {
+  .ab-hero .ab-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ab-hero .ab-hero-actions .btn { justify-content: center; min-height: 44px; padding-inline: 6px; font-size: 13px; text-align: center; background: #FFFFFF; color: #2563EB; border: 1px solid #2563EB; box-shadow: none; }
+}
+@media (max-width: 640px) {
+  .ab-hero .ab-hero-lead { font-size: 13.5px; }
+  .ab-hero .ab-hero-grid { gap: 14px; }
+  .ab-hero .ab-hero-dossier { padding: 12px; }
+  .ab-hero .ab-dossier-quote { font-size: 13px; }
+  .ab-hero .ab-dossier-list > div { padding: 7px 0; font-size: 12px; }
+  .ab-hero .ab-dossier-list > div:last-child { padding-bottom: 0; }
+}
+/* keep the About headline on two lines on wide screens */
+@media (min-width: 1100px) {
+  .ab-hero .ab-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; }
+  .ab-hero .ab-hero-title { font-size: 36px; }
+}
