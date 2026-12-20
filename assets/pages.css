@@ -3020,3 +3020,22 @@ dialog.lightbox figcaption {
 @media (max-width: 768px) {
   .eco-hero-actions .btn.btn-primary { width: 100%; justify-content: center; min-height: 44px; font-size: 13px; background: #FFFFFF; color: #2563EB; border: 1px solid #2563EB; box-shadow: none; }
 }
+
+/* Phones: the architecture tabs sit in one row and the items two per row */
+@media (max-width: 640px) {
+  [data-page="ecosystem"] .eco-arch-section .eco-section-head { gap: 8px; margin-bottom: 12px; }
+  [data-page="ecosystem"] .eco-arch-section .eco-section-lead { font-size: 13.5px; line-height: 1.55; }
+  .eco-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 4px; border-radius: 14px; }
+  .eco-tabs[hidden] { display: none; }
+  .eco-tabs button { min-height: 44px; padding: 5px 2px; border-radius: 10px; font-size: 11.5px; line-height: 1.3; }
+  .eco-layer { padding: 10px; }
+  .eco-layer-label { margin-bottom: 8px; }
+  .eco-layer-2 { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .eco-layer-2 .eco-node-card { padding: 10px; }
+  .eco-layer-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eco-layer-chips .eco-node-card { min-height: 44px; padding: 7px 8px; }
+  .eco-layer-chips .eco-node-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .eco-node-card strong { font-size: 12px; line-height: 1.3; }
+  .eco-layer-readout { padding: 10px 12px; }
+  .eco-layer-readout p { font-size: 13px; }
+}
