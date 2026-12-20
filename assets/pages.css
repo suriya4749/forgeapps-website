@@ -2960,13 +2960,3 @@ dialog.lightbox figcaption {
   .ab-founder-panel { padding: 14px; }
   .ab-founder-copy p { font-size: 13px; line-height: 1.55; }
 }
-
-/* About closing box: one button, outlined and full width on phones */
-@media (max-width: 768px) {
-  [data-page="about"] .apps-suggest-actions { display: block; width: 100%; }
-  [data-page="about"] .apps-suggest-actions .btn { display: flex; justify-content: center; width: 100%; min-height: 44px; background: #FFFFFF; color: #2563EB; border: 1px solid #2563EB; box-shadow: none; }
-}
-@media (max-width: 640px) {
-  [data-page="about"] .apps-suggest-panel { padding: 14px; gap: 12px; }
-  [data-page="about"] .apps-suggest-lead { font-size: 13.5px; line-height: 1.55; }
-}
