@@ -3117,3 +3117,7 @@ dialog.lightbox figcaption {
   .facts-grid { gap: 8px; }
   .facts-grid > div { flex-basis: calc(50% - 4px); padding: 10px 12px; }
 }
+
+/* Text on the pale blue headers needs a darker grey and blue to stay readable */
+.apps-hero .breadcrumbs, .apps-hero .breadcrumbs span, .product-hero .breadcrumbs, .product-hero .breadcrumbs span { color: var(--color-slate); }
+.product-hero .status-badge[data-stage="build"] { color: #1D4ED8; }
