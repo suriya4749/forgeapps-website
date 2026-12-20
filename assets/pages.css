@@ -2935,7 +2935,7 @@ dialog.lightbox figcaption {
 @media (max-width: 900px) {
   .ab-standards-head { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 12px; }
   .ab-standards-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .ab-standards-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ab-standards-list li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-content: center; }
   .ab-standards-diagram { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .ab-std-arrow { justify-self: center; transform: none; }
 }
