@@ -64,14 +64,20 @@
   </section>
 
   <!-- 01 / ECOSYSTEM ARCHITECTURE (CENTREPIECE 3-LAYER INTERACTIVE DIAGRAM) -->
-  <section class="page-section dark eco-arch-section" id="architecture" aria-labelledby="arch-title">
+  <section class="page-section surface eco-arch-section" id="architecture" aria-labelledby="arch-title">
     <div class="container">
       <div class="eco-section-head">
         <div>
-          <span class="eyebrow eyebrow-light"><span class="eyebrow-dot" aria-hidden="true"></span>01 / ECOSYSTEM ARCHITECTURE</span>
-          <h2 class="section-title" id="arch-title" style="margin-top:10px;color:#FFFFFF">Independent by design. Connected by foundation.</h2>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>01 / ECOSYSTEM ARCHITECTURE</span>
+          <h2 class="section-title" id="arch-title" style="margin-top:10px">Independent by design. Connected by foundation.</h2>
         </div>
         <p class="eco-section-lead">Every Forge Apps product is independently designed and operated while following a common set of engineering principles.</p>
+      </div>
+
+      <div class="eco-tabs" id="eco-tabs" role="group" aria-label="Architecture layer" hidden>
+        <button type="button" aria-pressed="true">Product Experiences</button>
+        <button type="button" aria-pressed="false">Shared Engineering Foundations</button>
+        <button type="button" aria-pressed="false">Supporting Infrastructure</button>
       </div>
 
       <div class="eco-layers" id="eco-layers">
@@ -80,14 +86,20 @@
           <div class="eco-layer-label"><span>LAYER 1</span><strong>PRODUCT EXPERIENCES</strong></div>
           <div class="eco-layer-grid eco-layer-2">
             <button type="button" class="eco-node-card is-active" data-layer-node="sixty4" aria-pressed="true">
+              <img src="../sixty4/icon.png" alt="" width="36" height="36">
+              <span class="eco-node-body">
               <span class="eco-node-kicker">APPLICATION · DIECAST PRICE INTELLIGENCE</span>
-              <h3>Sixty4</h3>
-              <p>Diecast price discovery and comparison across Indian online stores.</p>
+              <span class="eco-node-name">Sixty4</span>
+              <span class="eco-node-text">Diecast price discovery and comparison across Indian online stores.</span>
+              </span>
             </button>
             <button type="button" class="eco-node-card" data-layer-node="wealthon" aria-pressed="false">
+              <img src="../wealthon/icon.png" alt="" width="36" height="36">
+              <span class="eco-node-body">
               <span class="eco-node-kicker">APPLICATION · PERSONAL FINANCE</span>
-              <h3>WealthOn</h3>
-              <p>Personal finance and financial clarity around daily spending and EMIs.</p>
+              <span class="eco-node-name">WealthOn</span>
+              <span class="eco-node-text">Personal finance and financial clarity around daily spending and EMIs.</span>
+              </span>
             </button>
           </div>
         </div>
@@ -95,7 +107,7 @@
         <!-- LAYER 2 -->
         <div class="eco-layer">
           <div class="eco-layer-label"><span>LAYER 2</span><strong>SHARED ENGINEERING FOUNDATIONS</strong></div>
-          <div class="eco-layer-grid eco-layer-5">
+          <div class="eco-layer-chips">
             <button type="button" class="eco-node-card" data-layer-node="privacy" aria-pressed="false">
               <span class="eco-node-num">01</span>
               <strong>Privacy &amp; data protection</strong>
@@ -122,7 +134,7 @@
         <!-- LAYER 3 -->
         <div class="eco-layer">
           <div class="eco-layer-label"><span>LAYER 3</span><strong>SUPPORTING INFRASTRUCTURE</strong></div>
-          <div class="eco-layer-grid eco-layer-5">
+          <div class="eco-layer-chips">
             <button type="button" class="eco-node-card eco-node-infra" data-layer-node="app-infra" aria-pressed="false">
               <strong>Application infrastructure</strong>
             </button>
@@ -321,6 +333,27 @@
         if (DETAILS[key]) out.textContent = DETAILS[key];
       }
     });
+  }
+  // One layer at a time. Without JavaScript the tabs stay hidden and all three layers show.
+  var tabs = document.getElementById('eco-tabs');
+  var layers = document.querySelectorAll('#eco-layers .eco-layer');
+  if (tabs && layers.length) {
+    var tabBtns = tabs.querySelectorAll('button');
+    var showLayer = function (i) {
+      for (var n = 0; n < layers.length; n++) {
+        layers[n].hidden = n !== i;
+        tabBtns[n].setAttribute('aria-pressed', String(n === i));
+      }
+    };
+    Array.prototype.forEach.call(tabBtns, function (tab, i) {
+      tab.addEventListener('click', function () {
+        showLayer(i);
+        var first = layers[i].querySelector('[data-layer-node]');
+        if (first) first.click();   // keep the detail box in step with the layer on screen
+      });
+    });
+    tabs.hidden = false;
+    showLayer(0);
   }
 })();
 </script>
