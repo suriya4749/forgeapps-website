@@ -2195,46 +2195,6 @@ dialog.lightbox figcaption {
   [data-page="ecosystem"] [aria-labelledby="autonomy-title"] .eco-section-lead { font-size: 13.5px; line-height: 1.55; }
 }
 
-.eco-lifecycle {
-  position: relative;
-}
-.eco-life-line {
-  height: 2px;
-  background: var(--color-border);
-  margin-bottom: 24px;
-}
-.eco-life-fill {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--color-blue), var(--color-blue));
-}
-.eco-life-steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 14px;
-}
-.eco-life-num {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--color-blue);
-}
-.eco-life-step h3 {
-  margin-top: 6px;
-  font-size: 15.5px;
-  font-weight: 600;
-  color: var(--color-navy);
-}
-.eco-life-step p {
-  margin-top: 4px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--color-slate);
-}
-
 .eco-trust-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2261,10 +2221,7 @@ dialog.lightbox figcaption {
   .eco-trust-grid {
     grid-template-columns: 1fr;
   }
-  .eco-life-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
+
 }
 
 @media (max-width: 768px) {
@@ -2272,14 +2229,6 @@ dialog.lightbox figcaption {
     grid-template-columns: 1fr;
   }
 
-  .eco-life-line {
-    display: none;
-  }
-  .eco-life-steps {
-    grid-template-columns: 1fr;
-    border-left: 2px solid var(--color-border);
-    padding-left: 16px;
-  }
 }
 
 /* ==========================================================================
@@ -2870,15 +2819,15 @@ dialog.lightbox figcaption {
 .ab-snap-grid .ab-snap-item { padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 12px; }
 
 /* Numbered items as small cards */
-.ab-beliefs, .ab-process-steps, .eco-life-steps { display: grid; gap: 12px; border: 0; margin: 0; padding: 0; list-style: none; }
+.ab-beliefs, .ab-process-steps { display: grid; gap: 12px; border: 0; margin: 0; padding: 0; list-style: none; }
 .ab-beliefs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .ab-process-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.eco-life-steps { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-.ab-process-line, .eco-life-line { display: none; }
-.ab-beliefs > .ab-belief-row, .ab-process-steps > li, .eco-life-steps > li { display: block; min-width: 0; margin: 0; padding: 16px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 14px; }
-.eco-life-steps > li.is-active { border-color: #2563EB; }
-.ab-belief-num, .ab-process-steps > li > :first-child, .eco-life-steps > li > :first-child { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-bottom: 8px; border-radius: 9px; background: #EFF6FF; color: #1D4ED8; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+
+.ab-process-line { display: none; }
+.ab-beliefs > .ab-belief-row, .ab-process-steps > li { display: block; min-width: 0; margin: 0; padding: 16px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 14px; }
+
+.ab-belief-num, .ab-process-steps > li > :first-child { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-bottom: 8px; border-radius: 9px; background: #EFF6FF; color: #1D4ED8; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
 .ab-beliefs h3 { margin: 0 0 4px; font-size: 16px; }
 .ab-beliefs p { margin: 0; font-size: 13.5px; line-height: 1.55; }
 
@@ -2910,8 +2859,8 @@ dialog.lightbox figcaption {
   .eco-hero, .ab-hero, [data-page="insights"] .page-header, [data-page="contact"] .page-header { padding: 16px 0 20px; }
   :is([data-page="ecosystem"], [data-page="about"], [data-page="insights"], [data-page="contact"]) .page-section { padding-block: 24px; }
   .ab-beliefs, .ab-process-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .eco-life-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .ab-beliefs > .ab-belief-row, .ab-process-steps > li, .eco-life-steps > li { padding: 14px; }
+
+  .ab-beliefs > .ab-belief-row, .ab-process-steps > li { padding: 14px; }
   .ab-snap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   #insights-filter { border-radius: 18px; }
   #insights-filter .filter-chip { padding: 7px 11px; font-size: 12px; }
@@ -2974,4 +2923,24 @@ dialog.lightbox figcaption {
   .eco-p-row { gap: 4px; padding: 10px; }
   .eco-p-row h3 { font-size: 13px; }
   .eco-p-row p { font-size: 12px; }
+}
+
+/* Ecosystem product lifecycle: a numbered timeline, vertical below 960px */
+.eco-life-steps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 16px 0 0; padding: 0; list-style: none; }
+.eco-life-step { position: relative; min-width: 0; padding-right: 12px; }
+.eco-life-step:not(:last-child)::before { content: ""; position: absolute; left: 32px; right: 0; top: 15px; height: 2px; background: #BFDBFE; }
+.eco-life-num { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 8px; border: 2px solid #60A5FA; border-radius: 50%; background: #FFFFFF; font: 600 11px var(--font-mono); color: #1D4ED8; }
+.eco-life-step h3 { font-size: 14px; color: var(--color-navy); }
+.eco-life-step p { margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--color-slate); }
+@media (max-width: 960px) {
+  .eco-life-steps { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+  .eco-life-step { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; align-content: start; padding: 0; }
+  .eco-life-num { grid-row: span 2; margin: 0; }
+  .eco-life-step:not(:last-child)::before { left: 15px; right: auto; top: 32px; bottom: -12px; width: 2px; height: auto; }
+}
+@media (max-width: 640px) {
+  [data-page="ecosystem"] [aria-labelledby="lifecycle-title"] .eco-section-head { gap: 8px; margin-bottom: 0; }
+  [data-page="ecosystem"] [aria-labelledby="lifecycle-title"] .eco-section-lead { font-size: 13.5px; line-height: 1.55; }
+  .eco-life-step h3 { font-size: 13px; }
+  .eco-life-step p { font-size: 12px; }
 }
