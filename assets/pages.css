@@ -2222,44 +2222,16 @@ dialog.lightbox figcaption {
 
 
 
-.apps-phil-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(20px, 4vw, 56px);
-  align-items: end;
-  margin-bottom: 36px;
-}
-.apps-phil-lead {
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--color-slate);
-  max-width: 48ch;
-}
-.apps-phil-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 40px);
-  padding-top: 28px;
-  border-top: 1px solid var(--color-border);
-}
-.apps-phil-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-blue);
-}
-.apps-phil-item h3 {
-  margin-top: 8px;
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--color-navy);
-}
-.apps-phil-item p {
-  margin-top: 6px;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--color-slate);
-}
+/* Our approach: compact numbered cards */
+.apps-philosophy { padding-block: 36px; }
+.apps-philosophy .section-title { font-size: clamp(20px, 2.4vw, 24px); }
+.apps-phil-head { margin-bottom: 20px; }
+.apps-phil-lead { margin-top: 6px; font-size: 14.5px; line-height: 1.6; color: var(--color-slate); max-width: 48ch; }
+.apps-phil-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.apps-phil-item { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-content: start; column-gap: 10px; padding: 18px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 14px; }
+.apps-phil-num { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #EFF6FF; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--color-blue); }
+.apps-phil-item h3 { align-self: center; font-size: 16px; font-weight: 600; color: var(--color-navy); }
+.apps-phil-item p { margin-top: 4px; font-size: 13.5px; line-height: 1.55; color: var(--color-slate); }
 
 .apps-suggest-panel {
   background: var(--color-bg);
@@ -2286,8 +2258,7 @@ dialog.lightbox figcaption {
 }
 
 @media (max-width: 960px) {
-  .apps-hero-grid,
-  .apps-phil-head {
+  .apps-hero-grid {
     grid-template-columns: 1fr;
   }
   .apps-hero-copy { padding-bottom: 0; }
@@ -3295,4 +3266,13 @@ dialog.lightbox figcaption {
   #apps-filter { padding: 3px; }
   #apps-filter .filter-chip { padding: 8px 2px; font-size: 11px; }
   .app-row-actions { grid-auto-flow: row; }
+}
+
+@media (max-width: 640px) {
+  .apps-philosophy { padding-block: 24px; }
+  .apps-phil-head { margin-bottom: 14px; }
+  .apps-phil-grid { gap: 8px; }
+  .apps-phil-item { padding: 14px; }
+  .apps-phil-num { grid-row: auto; }
+  .apps-phil-item p { grid-column: 1 / -1; margin-top: 8px; }
 }
