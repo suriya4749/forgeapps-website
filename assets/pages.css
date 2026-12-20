@@ -2498,82 +2498,6 @@ dialog.lightbox figcaption {
   color: var(--color-slate);
 }
 
-.ab-standards-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(24px, 4.5vw, 60px);
-  align-items: center;
-}
-.ab-standards-lead {
-  margin-top: 14px;
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--color-slate);
-}
-.ab-standards-list {
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 10px;
-}
-.ab-standards-list li {
-  padding-left: 16px;
-  position: relative;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--color-navy);
-}
-.ab-standards-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 9px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-blue);
-}
-.ab-standards-diagram {
-  background: #0F172A;
-  border-radius: 16px;
-  padding: 28px;
-  color: #FFFFFF;
-  text-align: center;
-  display: grid;
-  gap: 14px;
-}
-.ab-std-top {
-  padding: 14px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 14px;
-  font-weight: 600;
-}
-.ab-std-arrow {
-  font-family: var(--font-mono);
-  color: #2563EB;
-  font-size: 18px;
-}
-.ab-std-base {
-  padding: 16px;
-  border-radius: 10px;
-  background: rgba(37, 99, 235, 0.18);
-  border: 1px solid rgba(96, 165, 250, 0.5);
-}
-.ab-std-base strong {
-  display: block;
-  font-size: 15px;
-}
-.ab-std-base span {
-  display: block;
-  margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: #CBD5E1;
-}
-
 .ab-founder-panel {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -2591,10 +2515,7 @@ dialog.lightbox figcaption {
 }
 
 @media (max-width: 1024px) {
-  .ab-hero-grid,
-  .ab-purpose-grid,
-  .ab-standards-grid,
-  .ab-founder-panel {
+  .ab-hero-grid, .ab-purpose-grid, .ab-founder-panel {
     grid-template-columns: 1fr;
   }
   .ab-snap-grid {
@@ -2761,9 +2682,6 @@ dialog.lightbox figcaption {
 .ab-beliefs p { margin: 0; font-size: 13.5px; line-height: 1.55; }
 
 /* Short lists as chips */
-.ab-standards-list { display: flex; flex-wrap: wrap; align-content: center; gap: 8px; border: 0; padding: 0; }
-.ab-standards-list > li { width: auto; margin: 0; padding: 10px 14px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 12px; font-size: 13.5px; }
-.ab-standards-list > li::before { display: none; }
 
 /* Ecosystem architecture, tighter */
 
@@ -2997,4 +2915,34 @@ dialog.lightbox figcaption {
 @media (max-width: 700px) {
   .ab-process-steps h3 { font-size: 13.5px; }
   .ab-process-steps p { font-size: 12.5px; line-height: 1.5; }
+}
+
+/* About approach: intro beside the heading, five points in a row, the diagram laid flat */
+.ab-standards-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; align-items: end; margin-bottom: 16px; }
+.ab-standards-head .section-title { margin-bottom: 0; }
+.ab-standards-lead { margin: 0; font-size: 14px; line-height: 1.6; color: var(--color-slate); }
+.ab-standards-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.ab-standards-list li { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--color-border); border-radius: 12px; font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--color-navy); }
+.ab-standards-list li::before { content: ""; flex: none; width: 14px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D4ED8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.ab-standards-diagram { display: grid; grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr); gap: 8px; text-align: center; }
+.ab-std-top, .ab-std-base { display: grid; place-content: center; padding: 12px; border-radius: 12px; }
+.ab-std-top { border: 1px dashed #60A5FA; font-size: 13px; font-weight: 600; color: var(--color-navy); }
+/* the arrow points from the shared standards to the products: left in a row, up when stacked */
+.ab-std-arrow { align-self: center; color: #2563EB; transform: rotate(-90deg); }
+.ab-std-base { background: #EFF6FF; border: 1px solid #2563EB; }
+.ab-std-base strong { font-family: var(--font-display); font-size: 14px; color: var(--color-navy); }
+.ab-std-base span { margin-top: 4px; font-family: var(--font-mono); font-size: 11px; color: #1D4ED8; }
+@media (max-width: 900px) {
+  .ab-standards-head { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 12px; }
+  .ab-standards-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .ab-standards-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ab-standards-diagram { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .ab-std-arrow { justify-self: center; transform: none; }
+}
+@media (max-width: 700px) {
+  .ab-standards-lead { font-size: 13px; line-height: 1.55; }
+  .ab-standards-list li { padding: 9px 10px; gap: 6px; font-size: 12px; }
+  .ab-std-top, .ab-std-base { padding: 10px; }
+  .ab-std-top { font-size: 12.5px; }
+  .ab-std-base strong { font-size: 13px; }
 }
