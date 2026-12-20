@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/design-system.css">
 <link rel="stylesheet" href="../assets/pages.css">
+<link rel="stylesheet" href="../assets/home-redesign.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -28,19 +29,25 @@
 <div id="site-header-host"></div>
 
 <main id="main">
-  <section class="page-header" aria-labelledby="ins-title">
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="../">Home</a><span class="sep">/</span><span aria-current="page">Insights</span>
-      </nav>
-      <div class="page-header-grid">
-        <div>
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Editorial &amp; Releases</span>
-          <h1 class="page-title" id="ins-title">Product announcements and development notes.</h1>
-          <p class="page-lead">Verified release announcements, feature milestones, and build updates across the Forge Apps portfolio.</p>
+  <section class="hero-v2" aria-labelledby="ins-title">
+    <div class="hero-v2-glow" aria-hidden="true"></div>
+    <div class="container hero-v2-grid">
+      <div class="hero-v2-copy">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>EDITORIAL &amp; RELEASES</span>
+        <h1 class="hero-v2-title" id="ins-title">Product announcements <span>and development notes.</span></h1>
+        <p class="hero-v2-lead">Verified release announcements, feature milestones, and build updates across the Forge Apps portfolio.</p>
+        <div class="hero-v2-actions">
+          <a class="btn btn-primary" href="../updates/">Open Release Log</a>
         </div>
-        <div class="page-meta-note"><a class="text-link" href="../updates/">Open filterable release ledger →</a></div>
       </div>
+      <aside class="hero-v2-stage" aria-label="At A Glance">
+        <div class="ab-dossier-top"><span class="ab-dossier-kicker">AT A GLANCE</span><span class="ab-dossier-id">FORGE APPS</span></div>
+        <dl class="ab-dossier-list">
+          <div><dt>Covers</dt><dd>Releases, testing, features</dd></div>
+          <div><dt>Reviews</dt><dd>Google Play, synced daily</dd></div>
+          <div><dt>Products</dt><dd>WealthOn · Sixty4</dd></div>
+        </dl>
+      </aside>
     </div>
   </section>
 
@@ -63,6 +70,11 @@
             <h3>Google Play Reviews</h3>
             <p>Read real user feedback synced daily from Google Play.</p>
             <p style="margin-top:12px"><a class="text-link" href="../reviews/">View Reviews →</a></p>
+          </div>
+          <div class="aside-panel">
+            <h3>Shared Foundations</h3>
+            <p>Learn how common engineering principles support every product in the portfolio.</p>
+            <p style="margin-top:12px"><a class="text-link" href="../ecosystem/">Explore Ecosystem →</a></p>
           </div>
         </aside>
       </div>

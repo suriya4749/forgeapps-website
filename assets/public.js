@@ -86,6 +86,7 @@
     var navItems = [
       { id: 'home', label: 'Home', href: root || './' },
       { id: 'apps', label: 'Products', href: root + 'apps/' },
+      { id: 'ecosystem', label: 'Ecosystem', href: root + 'ecosystem/' },
       { id: 'about', label: 'About', href: root + 'about/' },
       { id: 'insights', label: 'Insights', href: root + 'insights/' },
       { id: 'contact', label: 'Contact', href: root + 'contact/' }
@@ -254,6 +255,7 @@
               '</div></div></div>' +
             '<div class="footer-col"><h3><button type="button" class="footer-toggle" aria-expanded="true"><span>Company</span><i aria-hidden="true"></i></button></h3>' +
               '<div class="footer-panel"><div class="footer-links">' +
+                '<a href="' + root + 'ecosystem/">Ecosystem</a>' +
                 '<a href="' + root + 'about/">About</a>' +
                 '<a href="' + root + 'insights/">Insights</a>' +
                 '<a href="' + root + 'updates/">Release Log</a>' +
