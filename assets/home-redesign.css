@@ -1297,15 +1297,6 @@
   justify-content: space-between;
   gap: 24px 40px;
 }
-.closing-panel::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #2563EB 0%, #2563EB 100%);
-}
 .closing-title {
   margin-top: 10px;
   font-size: clamp(1.65rem, 2.8vw, 2.3rem);
