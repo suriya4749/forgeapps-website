@@ -3121,3 +3121,95 @@ dialog.lightbox figcaption {
 /* Text on the pale blue headers needs a darker grey and blue to stay readable */
 .apps-hero .breadcrumbs, .apps-hero .breadcrumbs span, .product-hero .breadcrumbs, .product-hero .breadcrumbs span { color: var(--color-slate); }
 .product-hero .status-badge[data-stage="build"] { color: #1D4ED8; }
+
+/* ==========================================================================
+   Ecosystem, About, Insights, Contact: pale blue header, compact sections, small cards
+   ========================================================================== */
+.eco-hero, .ab-hero, [data-page="insights"] .page-header, [data-page="contact"] .page-header { background: #EFF6FF; padding: 24px 0 32px; border-bottom: 1px solid var(--color-border); }
+.eco-hero .breadcrumbs, .eco-hero .breadcrumbs span, .ab-hero .breadcrumbs, .ab-hero .breadcrumbs span, [data-page="insights"] .page-header .breadcrumbs, [data-page="insights"] .page-header .breadcrumbs span, [data-page="contact"] .page-header .breadcrumbs, [data-page="contact"] .page-header .breadcrumbs span, [data-page="contact"] .page-meta-note { color: var(--color-slate); }
+.eco-hero-title, .ab-hero-title, [data-page="insights"] .page-title, [data-page="contact"] .page-title { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.12; }
+
+:is([data-page="ecosystem"], [data-page="about"], [data-page="insights"], [data-page="contact"]) .page-section { padding-block: 36px; }
+:is([data-page="ecosystem"], [data-page="about"]) .section-title { font-size: clamp(20px, 2.4vw, 26px); }
+[data-page="ecosystem"] .eco-section-head, [data-page="about"] .ab-section-head { margin-bottom: 20px; }
+[data-page="ecosystem"] .eco-section-lead { font-size: 14.5px; line-height: 1.6; }
+
+/* Facts under the About header */
+.ab-snapshot { background: var(--color-bg); padding: 16px 0; }
+.ab-snap-grid { gap: 10px; }
+.ab-snap-grid .ab-snap-item { padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 12px; }
+
+/* Numbered items as small cards */
+.ab-beliefs, .eco-principles-rows, .ab-process-steps, .eco-life-steps { display: grid; gap: 12px; border: 0; margin: 0; padding: 0; list-style: none; }
+.ab-beliefs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.eco-principles-rows { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.ab-process-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.eco-life-steps { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.ab-process-line, .eco-life-line { display: none; }
+.ab-beliefs > .ab-belief-row, .eco-principles-rows > .eco-p-row, .ab-process-steps > li, .eco-life-steps > li { display: block; min-width: 0; margin: 0; padding: 16px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 14px; }
+.eco-life-steps > li.is-active { border-color: #2563EB; }
+.ab-belief-num, .eco-p-num, .ab-process-steps > li > :first-child, .eco-life-steps > li > :first-child { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-bottom: 8px; border-radius: 9px; background: #EFF6FF; color: #1D4ED8; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+.ab-beliefs h3, .eco-principles-rows h3 { margin: 0 0 4px; font-size: 16px; }
+.ab-beliefs p, .eco-principles-rows p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+
+/* Short lists as chips */
+.eco-trust-list, .ab-standards-list { display: flex; flex-wrap: wrap; align-content: center; gap: 8px; border: 0; padding: 0; }
+.eco-trust-list > li, .ab-standards-list > li { width: auto; margin: 0; padding: 10px 14px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 12px; font-size: 13.5px; }
+.ab-standards-list > li::before { display: none; }
+
+/* Ecosystem architecture, tighter */
+.eco-arch-section .eco-layers { gap: 10px; }
+.eco-arch-section .eco-layer { padding: 14px; }
+
+/* Closing panel */
+[data-page="ecosystem"] .apps-suggest-panel, [data-page="about"] .apps-suggest-panel { padding-block: 24px; }
+
+/* Insights: pill filter and tighter notes */
+#insights-filter { display: inline-flex; flex-wrap: wrap; gap: 0; padding: 5px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 99px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
+#insights-filter .filter-chip { border: 0; border-radius: 99px; padding: 8px 16px; font-size: 13px; background: transparent; color: var(--color-slate); }
+#insights-filter .filter-chip[aria-pressed="true"], #insights-filter .filter-chip.is-active { background: #EFF6FF; color: #1D4ED8; font-weight: 600; }
+#insights-stream { gap: 10px; }
+#insights-stream .insight-entry { margin: 0; padding: 16px 18px; border-radius: 14px; }
+[data-page="insights"] .aside-panel, [data-page="contact"] .aside-panel { padding: 16px 18px; border-radius: 14px; }
+[data-page="contact"] .contact-card { padding: 22px; border-radius: 14px; }
+[data-page="contact"] .cf-chip span { border-radius: 99px; }
+
+@media (max-width: 960px) {
+  .ab-process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .eco-hero, .ab-hero, [data-page="insights"] .page-header, [data-page="contact"] .page-header { padding: 16px 0 20px; }
+  :is([data-page="ecosystem"], [data-page="about"], [data-page="insights"], [data-page="contact"]) .page-section { padding-block: 24px; }
+  .ab-beliefs, .eco-principles-rows, .ab-process-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .eco-life-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ab-beliefs > .ab-belief-row, .eco-principles-rows > .eco-p-row, .ab-process-steps > li, .eco-life-steps > li { padding: 14px; }
+  .ab-snap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #insights-filter { border-radius: 18px; }
+  #insights-filter .filter-chip { padding: 7px 11px; font-size: 12px; }
+  [data-page="contact"] .contact-card { padding: 16px; }
+}
+[data-page="contact"] .cf-chip input:checked + span { background: #EFF6FF; color: #1D4ED8; border-color: #2563EB; }
+[data-page="contact"] .aside-panel .footer-socials a { color: var(--color-slate); border-color: var(--color-border); }
+
+/* The hero diagram has no connector lines on small screens, so lay its labels out in a row */
+@media (max-width: 768px) {
+  .eco-vis-canvas { height: auto; min-height: 0; aspect-ratio: auto; }
+  .eco-vis-nodes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; height: auto; }
+  .eco-vis-nodes > * { position: static; transform: none; white-space: normal; }
+  .eco-vis-hub { flex: 1 0 100%; }
+}
+
+/* Phones: number beside the title, two columns in the architecture layers */
+@media (max-width: 640px) {
+  .ab-beliefs > .ab-belief-row, .eco-principles-rows > .eco-p-row, .ab-process-steps > li { display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; align-content: start; }
+  .ab-beliefs > .ab-belief-row > *, .eco-principles-rows > .eco-p-row > *, .ab-process-steps > li > * { grid-column: 1 / -1; }
+  .ab-beliefs > .ab-belief-row > :first-child, .eco-principles-rows > .eco-p-row > :first-child, .ab-process-steps > li > :first-child { grid-column: 1; margin: 0; }
+  .ab-beliefs > .ab-belief-row > :nth-child(2), .eco-principles-rows > .eco-p-row > :nth-child(2), .ab-process-steps > li > :nth-child(2) { grid-column: 2; align-self: center; margin: 0; }
+  .ab-beliefs > .ab-belief-row p, .eco-principles-rows > .eco-p-row p, .ab-process-steps > li p { grid-column: 1 / -1; margin-top: 8px; }
+  .eco-arch-section .eco-layer-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+@media (max-width: 640px) {
+  .eco-hero-actions, .ab-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .eco-hero-actions .btn, .ab-hero-actions .btn { justify-content: center; text-align: center; white-space: normal; padding-inline: 6px; font-size: 13px; }
+}
