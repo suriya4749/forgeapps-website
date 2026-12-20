@@ -3213,3 +3213,4 @@ dialog.lightbox figcaption {
   .eco-hero-actions, .ab-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .eco-hero-actions .btn, .ab-hero-actions .btn { justify-content: center; text-align: center; white-space: normal; padding-inline: 6px; font-size: 13px; }
 }
+.eco-hero .eyebrow, .ab-hero .eyebrow, [data-page="insights"] .page-header .eyebrow, [data-page="contact"] .page-header .eyebrow { color: var(--color-slate); }
