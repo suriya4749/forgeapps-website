@@ -857,18 +857,16 @@ p {
    NAVIGATION: centred desktop tabs, smooth page changes
    ========================================================================== */
 .site-nav { flex: 1; justify-content: flex-end; }
-.site-nav-pill { display: flex; margin-inline: auto; padding: 5px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 99px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
-.site-nav .site-nav-link { padding: 8px 15px; border-radius: 99px; }
-.site-nav .site-nav-link::after { display: none; }
-.site-nav .site-nav-link[aria-current="page"] { background: #EFF6FF; color: #2563EB; }
+.site-nav .site-nav-link:first-child { margin-left: auto; }
+.site-nav .site-nav-cta { margin-left: auto; }
 
-/* Browsers with cross-page view transitions slide the blue pill and bring the page in.
+/* Browsers with cross-page view transitions slide the blue underline and bring the page in.
    Others simply load the next page as before. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .site-nav .site-nav-link[aria-current="page"] { view-transition-name: nav-pill; }
   ::view-transition-group(nav-pill) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  /* The pill slides and the new page rises into place; the header itself stays still. */
+  /* The underline slides and the new page rises into place; the header itself stays still. */
   .site-header { view-transition-name: site-header; }
   ::view-transition-old(root) { animation: pageOut 180ms ease both; }
   ::view-transition-new(root) { animation: pageIn 420ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both; }
