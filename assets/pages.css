@@ -2946,3 +2946,17 @@ dialog.lightbox figcaption {
   .ab-std-top { font-size: 12.5px; }
   .ab-std-base strong { font-size: 13px; }
 }
+
+/* About ownership: one white card, heading left and text right */
+.ab-founder-panel { gap: 30px; align-items: center; padding: 20px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 14px; }
+.ab-founder-panel .section-title { margin-bottom: 0; text-wrap: balance; }
+.ab-founder-copy p { margin: 0; font-size: 14px; line-height: 1.6; }
+.ab-founder-copy p:first-child { color: var(--color-navy); }
+.ab-founder-copy p + p { margin-top: 8px; }
+@media (max-width: 1024px) {
+  .ab-founder-panel { gap: 10px; }
+}
+@media (max-width: 700px) {
+  .ab-founder-panel { padding: 14px; }
+  .ab-founder-copy p { font-size: 13px; line-height: 1.55; }
+}
