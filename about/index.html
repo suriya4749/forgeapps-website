@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/design-system.css">
 <link rel="stylesheet" href="../assets/pages.css">
+<link rel="stylesheet" href="../assets/home-redesign.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -28,23 +29,18 @@
 <div id="site-header-host"></div>
 
 <main id="main">
-  <!-- HERO: ABOUT FORGE APPS -->
-  <section class="ab-hero" aria-labelledby="ab-title">
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="../">Home</a><span class="sep">/</span><span aria-current="page">About</span>
-      </nav>
-      <div class="ab-hero-grid">
-        <div class="ab-hero-copy">
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>ABOUT FORGE APPS / INDEPENDENT SOFTWARE COMPANY</span>
-          <h1 class="ab-hero-title" id="ab-title">Building useful software.<br>One meaningful problem at a time.</h1>
-          <p class="ab-hero-lead">Forge Apps is an independent software company focused on designing, engineering, and maintaining practical digital products. We turn everyday problems into thoughtfully engineered software experiences.</p>
-          <div class="ab-hero-actions">
-            <a class="btn btn-primary" href="../contact/">Get in Touch</a>
-          </div>
+  <section class="hero-v2" aria-labelledby="ab-title">
+    <div class="hero-v2-glow" aria-hidden="true"></div>
+    <div class="container hero-v2-grid">
+      <div class="hero-v2-copy">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>ABOUT FORGE APPS</span>
+        <h1 class="hero-v2-title" id="ab-title">Building useful software. <span>One meaningful problem at a time.</span></h1>
+        <p class="hero-v2-lead">Forge Apps is an independent software company focused on designing, engineering, and maintaining practical digital products. We turn everyday problems into thoughtfully engineered software experiences.</p>
+        <div class="hero-v2-actions">
+          <a class="btn btn-primary" href="../contact/">Get in Touch</a>
         </div>
-
-        <aside class="ab-hero-dossier" aria-label="Forge Apps studio dossier">
+      </div>
+      <aside class="hero-v2-stage" aria-label="Forge Apps studio dossier">
           <div class="ab-dossier-top">
             <span class="ab-dossier-kicker">STUDIO DOSSIER</span>
             <span class="ab-dossier-id">FORGE APPS LABS</span>
@@ -56,115 +52,126 @@
             <div><dt>Distribution</dt><dd>Google Play · Direct support</dd></div>
           </dl>
         </aside>
-      </div>
     </div>
   </section>
 
-  <!-- WHY FORGE APPS EXISTS -->
-  <section class="page-section canvas" aria-labelledby="purpose-title">
+  <section class="section-editorial section-company" aria-labelledby="purpose-title">
     <div class="container">
-      <div class="ab-purpose-grid">
-      <div>
-        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>OUR PURPOSE</span>
-        <h2 class="section-title" id="purpose-title" style="margin-top:10px">Technology should simplify everyday life.</h2>
-      </div>
-      <div class="ab-purpose-body">
-        <p>Many everyday problems are unnecessarily complicated by software that demands too much attention, too many accounts, or unnecessary features.</p>
-        <p>Forge Apps exists to take a different approach: identify practical problems, understand what people actually need, and build focused software that solves them with clarity.</p>
-        <div class="ab-flow-strip" aria-label="Design transformation">
-          <span>Problem</span>
-          <i aria-hidden="true">→</i>
-          <span>Thoughtful Design</span>
-          <i aria-hidden="true">→</i>
-          <strong>Useful Software</strong>
+      <div class="company-split">
+        <div class="company-left">
+          <span class="eyebrow plain-label">Our purpose</span>
+          <h2 class="company-headline" id="purpose-title">Technology should simplify everyday life.</h2>
+        </div>
+        <div class="company-right">
+          <p class="company-narrative">Many everyday problems are unnecessarily complicated by software that demands too much attention, too many accounts, or unnecessary features.</p>
+          <p class="company-narrative">Forge Apps exists to take a different approach: identify practical problems, understand what people actually need, and build focused software that solves them with clarity.</p>
+          <div class="company-meta-line">
+            <span>PROBLEM</span>
+            <span>THOUGHTFUL DESIGN</span>
+            <span>USEFUL SOFTWARE</span>
+          </div>
         </div>
       </div>
-      </div>
     </div>
   </section>
 
-  <!-- OUR ENGINEERING PHILOSOPHY -->
-  <section class="page-section surface" aria-labelledby="beliefs-title">
+  <section class="section-editorial section-surface" aria-labelledby="beliefs-title">
     <div class="container">
-      <div class="ab-believe">
-      <div class="ab-section-head">
-        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>WHAT WE BELIEVE</span>
-        <h2 class="section-title" id="beliefs-title" style="margin-top:10px">Principles behind every product.</h2>
+      <div class="products-head">
+        <span class="eyebrow plain-label">What we believe</span>
+        <h2 class="section-heading" id="beliefs-title">Principles behind every product.</h2>
       </div>
-
-      <div class="ab-beliefs">
-        <article class="ab-belief-row">
-          <span class="ab-belief-num">01</span>
-          <h3>Useful before complex</h3>
-          <p>Every feature should serve a clear purpose. We prioritize simplicity, clarity, and meaningful functionality over unnecessary complexity.</p>
+      <div class="pr-grid ab-pr-grid">
+        <article class="pr-card">
+          <span class="pr-num">01</span>
+          <h3 class="pr-name">Useful before complex</h3>
+          <p class="pr-desc">Every feature should serve a clear purpose. We prioritize simplicity, clarity, and meaningful functionality over unnecessary complexity.</p>
         </article>
-        <article class="ab-belief-row">
-          <span class="ab-belief-num">02</span>
-          <h3>Privacy by design</h3>
-          <p>We consider privacy and data handling from the beginning. Products should minimize unnecessary data collection and communicate clearly how information is used.</p>
+        <article class="pr-card">
+          <span class="pr-num">02</span>
+          <h3 class="pr-name">Privacy by design</h3>
+          <p class="pr-desc">We consider privacy and data handling from the beginning. Products should minimize unnecessary data collection and communicate clearly how information is used.</p>
         </article>
-        <article class="ab-belief-row">
-          <span class="ab-belief-num">03</span>
-          <h3>Transparent by default</h3>
-          <p>Clear functionality, understandable pricing, and honest communication should be fundamental to every product.</p>
+        <article class="pr-card">
+          <span class="pr-num">03</span>
+          <h3 class="pr-name">Transparent by default</h3>
+          <p class="pr-desc">Clear functionality, understandable pricing, and honest communication should be fundamental to every product.</p>
         </article>
-        <article class="ab-belief-row">
-          <span class="ab-belief-num">04</span>
-          <h3>Built to improve</h3>
-          <p>Software is never finished. Testing, feedback, maintenance, and thoughtful refinement remain part of the development process.</p>
+        <article class="pr-card">
+          <span class="pr-num">04</span>
+          <h3 class="pr-name">Built to improve</h3>
+          <p class="pr-desc">Software is never finished. Testing, feedback, maintenance, and thoughtful refinement remain part of the development process.</p>
         </article>
-      </div>
       </div>
     </div>
   </section>
 
-  <!-- HOW WE BUILD -->
-  <section class="page-section canvas" aria-labelledby="ab-process-title">
+  <section class="section-editorial" aria-labelledby="ab-process-title">
     <div class="container">
-      <div class="ab-section-head">
-        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>OUR PROCESS</span>
-        <h2 class="section-title" id="ab-process-title" style="margin-top:10px">From practical ideas to dependable products.</h2>
+      <div class="products-head">
+        <span class="eyebrow plain-label">Our process</span>
+        <h2 class="section-heading" id="ab-process-title">From practical ideas to dependable products.</h2>
       </div>
-
-      <div class="ab-process">
-        <ol class="ab-process-steps">
-          <li><span class="ab-proc-num">01</span><h3>Discover</h3><p>Identify a real-world problem and understand the people experiencing it.</p></li>
-          <li><span class="ab-proc-num">02</span><h3>Design</h3><p>Develop a focused user experience with clear functionality and intuitive interactions.</p></li>
-          <li><span class="ab-proc-num">03</span><h3>Engineer</h3><p>Build reliable applications using appropriate technologies and maintainable architecture.</p></li>
-          <li><span class="ab-proc-num">04</span><h3>Validate</h3><p>Test functionality, resolve issues, and gather feedback before and after release.</p></li>
-          <li><span class="ab-proc-num">05</span><h3>Improve</h3><p>Continue refining the product through maintenance, feedback, and thoughtful updates.</p></li>
-        </ol>
+      <div class="flow">
+        <div class="flow-row">
+          <article class="flow-card">
+            <span class="flow-num">01</span>
+            <div class="flow-body"><h3 class="flow-name">Discover</h3><p class="flow-desc">Identify a real-world problem and understand the people experiencing it.</p></div>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="flow-card">
+            <span class="flow-num">02</span>
+            <div class="flow-body"><h3 class="flow-name">Design</h3><p class="flow-desc">Develop a focused user experience with clear functionality and intuitive interactions.</p></div>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="flow-card">
+            <span class="flow-num">03</span>
+            <div class="flow-body"><h3 class="flow-name">Engineer</h3><p class="flow-desc">Build reliable applications using appropriate technologies and maintainable architecture.</p></div>
+          </article>
+        </div>
+        <div class="flow-divider" aria-hidden="true"><span>↓ CONTINUES</span></div>
+        <div class="flow-row">
+          <article class="flow-card">
+            <span class="flow-num">04</span>
+            <div class="flow-body"><h3 class="flow-name">Validate</h3><p class="flow-desc">Test functionality, resolve issues, and gather feedback before and after release.</p></div>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="flow-card">
+            <span class="flow-num">05</span>
+            <div class="flow-body"><h3 class="flow-name">Improve</h3><p class="flow-desc">Continue refining the product through maintenance, feedback, and thoughtful updates.</p></div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FOUNDER / COMPANY OWNERSHIP -->
-  <section class="page-section surface" aria-labelledby="founder-title">
+  <section class="section-editorial section-company" aria-labelledby="founder-title">
     <div class="container">
-      <div class="ab-founder-panel">
-      <div>
-        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>OWNERSHIP</span>
-        <h2 class="section-title" id="founder-title" style="margin-top:10px">Built with ownership. Improved with purpose.</h2>
-      </div>
-      <div class="ab-founder-copy">
-        <p>Forge Apps is independently built and maintained by <strong>Suriya Kumar</strong>.</p>
-        <p>From product direction and interface design to engineering, testing, and ongoing improvements, the focus remains on creating useful software with direct ownership of the entire development process.</p>
-      </div>
+      <div class="company-split">
+        <div class="company-left">
+          <span class="eyebrow plain-label">Ownership</span>
+          <h2 class="company-headline" id="founder-title">Built with ownership. Improved with purpose.</h2>
+        </div>
+        <div class="company-right">
+          <p class="company-narrative">Forge Apps is independently built and maintained by <strong>Suriya Kumar</strong>.</p>
+          <p class="company-narrative">From product direction and interface design to engineering, testing, and ongoing improvements, the focus remains on creating useful software with direct ownership of the entire development process.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FINAL CALL TO ACTION -->
-  <section class="page-section canvas" aria-labelledby="ab-cta-title">
-    <div class="container apps-suggest-panel">
-      <div>
-        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>FORGE APPS</span>
-        <h2 class="section-title" id="ab-cta-title" style="margin-top:10px">Have a problem worth solving?</h2>
-        <p class="apps-suggest-lead">We are always interested in practical ideas, thoughtful feedback, and opportunities to build something useful.</p>
-      </div>
-      <div class="apps-suggest-actions">
-        <a class="btn btn-primary" href="../apps/">Explore Our Products</a>
-        <a class="btn btn-secondary" href="../contact/">Contact Forge Apps</a>
+  <section class="section-closing" aria-labelledby="ab-cta-title">
+    <div class="container">
+      <div class="closing-panel">
+        <div class="closing-copy">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>FORGE APPS</span>
+          <h2 class="closing-title" id="ab-cta-title">Have a problem worth solving?</h2>
+          <p class="closing-lead">We are always interested in practical ideas, thoughtful feedback, and opportunities to build something useful.</p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn btn-primary" href="../apps/">Explore Our Products</a>
+          <a class="btn btn-secondary btn-outline-blue" href="../contact/">Contact Forge Apps</a>
+        </div>
       </div>
     </div>
   </section>
