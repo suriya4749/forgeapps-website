@@ -3109,3 +3109,8 @@ dialog.lightbox figcaption {
   .eco-hero-actions .btn { flex: 1; justify-content: center; }
 }
 .eco-hero .eyebrow, .ab-hero .eyebrow, [data-page="insights"] .page-header .eyebrow, [data-page="contact"] .page-header .eyebrow { color: var(--color-slate); }
+
+/* Phones: the Ecosystem hero button matches the outlined one on the home page */
+@media (max-width: 768px) {
+  .eco-hero-actions .btn.btn-primary { width: 100%; justify-content: center; min-height: 44px; font-size: 13px; background: #FFFFFF; color: #2563EB; border: 1px solid #2563EB; box-shadow: none; }
+}
