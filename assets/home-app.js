@@ -161,42 +161,6 @@
     if (window.forgeObserveReveals) window.forgeObserveReveals();
   }
 
-  // Footer year (email, socials and product links are filled in by public.js)
-  var footYear = $('#foot-year');
-  if (footYear) footYear.textContent = String(new Date().getFullYear());
-
-  // Footer accordion on phones (links stay visible without JS and on desktop)
-  var foot = $('.footer-v2');
-  if (foot) {
-    var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
-    var cols = $$('.footer-v2 .footer-col');
-    var setMode = function () {
-      var mobile = !!(mq && mq.matches);
-      foot.classList.toggle('js-acc', mobile);
-      cols.forEach(function (c, i) {
-        var btn = c.querySelector('.footer-toggle'), panel = c.querySelector('.footer-panel');
-        if (!btn || !panel) return;
-        var open = mobile ? (c.getAttribute('data-open') !== null ? c.getAttribute('data-open') === '1' : i === 0) : true;
-        panel.classList.toggle('is-open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (mobile) btn.removeAttribute('aria-disabled'); else btn.setAttribute('aria-disabled', 'true');
-      });
-    };
-    cols.forEach(function (c) {
-      var btn = c.querySelector('.footer-toggle'), panel = c.querySelector('.footer-panel');
-      if (!btn || !panel) return;
-      btn.addEventListener('click', function () {
-        if (!foot.classList.contains('js-acc')) return;
-        var open = btn.getAttribute('aria-expanded') !== 'true';
-        c.setAttribute('data-open', open ? '1' : '0');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        panel.classList.toggle('is-open', open);
-      });
-    });
-    setMode();
-    if (mq) { if (mq.addEventListener) mq.addEventListener('change', setMode); else if (mq.addListener) mq.addListener(setMode); }
-  }
-
   // Pause looping diagram animation while the diagrams are offscreen
   if ('IntersectionObserver' in window) {
     var loopIO = new IntersectionObserver(function (en) {

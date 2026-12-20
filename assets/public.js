@@ -216,35 +216,73 @@
     }
   })();
 
+  // Footer accordion on phones (links stay open on desktop)
+  function footerAccordion(foot) {
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+    var cols = $$('.footer-v2 .footer-col');
+    var setMode = function () {
+      var mobile = !!(mq && mq.matches);
+      foot.classList.toggle('js-acc', mobile);
+      cols.forEach(function (c, i) {
+        var btn = c.querySelector('.footer-toggle'), panel = c.querySelector('.footer-panel');
+        if (!btn || !panel) return;
+        var open = mobile ? (c.getAttribute('data-open') !== null ? c.getAttribute('data-open') === '1' : i === 0) : true;
+        panel.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (mobile) btn.removeAttribute('aria-disabled'); else btn.setAttribute('aria-disabled', 'true');
+      });
+    };
+    cols.forEach(function (c) {
+      var btn = c.querySelector('.footer-toggle'), panel = c.querySelector('.footer-panel');
+      if (!btn || !panel) return;
+      btn.addEventListener('click', function () {
+        if (!foot.classList.contains('js-acc')) return;
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        c.setAttribute('data-open', open ? '1' : '0');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.classList.toggle('is-open', open);
+      });
+    });
+    setMode();
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', setMode); else if (mq.addListener) mq.addListener(setMode); }
+  }
+
   // ---------- Inject / Sync Footer ----------
   var footerHost = $('#site-footer-host');
   if (footerHost) {
     footerHost.innerHTML =
-      '<footer class="site-footer">' +
+      '<footer class="site-footer footer-v2">' +
         '<div class="container">' +
           '<div class="footer-grid">' +
             '<div class="footer-brand">' +
-              '<a class="brand-lockup" href="' + (root || './') + '" aria-label="Forge Apps home">' + LOGO('dark', 32) + '</a>' +
-              '<p class="footer-desc">Independent products. Shared foundations. Focused digital tools engineered in India.</p>' +
+              '<a class="brand-lockup" href="' + (root || './') + '" aria-label="Forge Apps home">' + LOGO('light', 32) + '</a>' +
+              '<p class="footer-tagline">Independent products. Shared foundations.<br>Focused digital tools engineered in India.</p>' +
               '<div class="footer-socials" data-socials></div>' +
             '</div>' +
-            '<div class="footer-col"><h3>Products</h3><div class="footer-links" data-foot-apps></div></div>' +
-            '<div class="footer-col"><h3>Company</h3><div class="footer-links">' +
-              '<a href="' + root + 'ecosystem/">Ecosystem</a>' +
-              '<a href="' + root + 'about/">About</a>' +
-              '<a href="' + root + 'insights/">Insights</a>' +
-              '<a href="' + root + 'updates/">Release Log</a>' +
-              '<a href="' + root + 'reviews/">Reviews</a>' +
-              '<a href="' + root + 'contact/">Contact</a>' +
-            '</div></div>' +
-            '<div class="footer-col"><h3>Legal &amp; Support</h3><div class="footer-links" data-foot-legal></div></div>' +
+            '<div class="footer-col"><h3><button type="button" class="footer-toggle" aria-expanded="true"><span>Products</span><i aria-hidden="true"></i></button></h3>' +
+              '<div class="footer-panel"><div class="footer-links" data-foot-apps>' +
+              '</div></div></div>' +
+            '<div class="footer-col"><h3><button type="button" class="footer-toggle" aria-expanded="true"><span>Company</span><i aria-hidden="true"></i></button></h3>' +
+              '<div class="footer-panel"><div class="footer-links">' +
+                '<a href="' + root + 'ecosystem/">Ecosystem</a>' +
+                '<a href="' + root + 'about/">About</a>' +
+                '<a href="' + root + 'insights/">Insights</a>' +
+                '<a href="' + root + 'updates/">Release Log</a>' +
+                '<a href="' + root + 'reviews/">Reviews</a>' +
+                '<a href="' + root + 'contact/">Contact</a>' +
+              '</div></div></div>' +
+            '<div class="footer-col"><h3><button type="button" class="footer-toggle" aria-expanded="true"><span>Legal &amp; Support</span><i aria-hidden="true"></i></button></h3>' +
+              '<div class="footer-panel"><div class="footer-links" data-foot-legal>' +
+              '</div></div></div>' +
           '</div>' +
+          '<div class="footer-mark" aria-hidden="true">forge<span>apps</span></div>' +
           '<div class="footer-bottom">' +
-            '<span>© <span data-year>' + new Date().getFullYear() + '</span> Forge Apps · Made in India</span>' +
+            '<p>© <span data-year></span> Forge Apps · Made in India</p>' +
             '<a data-email href="mailto:' + esc(F.email || 'support@forgeapps.in') + '">' + esc(F.email || 'support@forgeapps.in') + '</a>' +
           '</div>' +
         '</div>' +
       '</footer>';
+    footerAccordion($('.footer-v2', footerHost));
   }
 
   // Dynamic values
