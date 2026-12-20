@@ -211,63 +211,21 @@
   gap: 20px;
 }
 
-.app-showcase-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-xs);
-}
 
-.app-showcase-row-body {
-  padding: clamp(24px, 3.5vw, 40px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-  min-width: 0;
-}
 
-.app-showcase-row-media {
-  background: var(--color-surface-muted);
-  border-left: 1px solid var(--color-border);
-  padding: 28px 28px 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  align-items: end;
-}
 
-.app-showcase-row-media.is-dark {
-  background: var(--color-navy);
-}
 
-.app-showcase-row-media.single {
-  grid-template-columns: minmax(0, 240px);
-  justify-content: center;
-}
 
-.app-showcase-shot {
-  border-radius: 14px 14px 0 0;
-  border: 1px solid var(--color-border-strong);
-  border-bottom: 0;
-  overflow: hidden;
-  background: var(--color-navy);
-}
 
-.app-showcase-row-media.is-dark .app-showcase-shot {
-  border-color: rgba(255, 255, 255, 0.14);
-}
 
-.app-showcase-shot img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 9 / 15.5;
-  object-fit: cover;
-  object-position: top center;
-}
+
+
+
+
+
+
+
+
 
 /* --------------------------------------------------------------------------
    INDIVIDUAL PRODUCT PAGE (/<slug>/)
@@ -2129,7 +2087,6 @@ dialog.lightbox figcaption {
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
   .page-header-grid,
-  .app-showcase-row,
   .product-hero-grid,
   .feature-tour,
   .privacy-panel,
@@ -2144,10 +2101,6 @@ dialog.lightbox figcaption {
   }
   .page-meta-note {
     justify-self: start;
-  }
-  .app-showcase-row-media {
-    border-left: 0;
-    border-top: 1px solid var(--color-border);
   }
   .facts-strip {
     grid-template-columns: 1fr 1fr;
@@ -2261,28 +2214,13 @@ dialog.lightbox figcaption {
   align-items: center;
   gap: 12px 18px;
 }
-.apps-count {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--color-muted);
-}
 
-.app-showcase-row {
-  transition: border-color var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
-}
-.app-showcase-row:hover {
-  border-color: #CBD5E1;
-  box-shadow: 0 18px 44px -26px rgba(15, 23, 42, 0.16);
-}
-.app-showcase-shot img {
-  transition: transform var(--dur-arch) var(--ease-out);
-}
-.app-showcase-row:hover .app-showcase-shot img {
-  transform: translateY(-3px);
-}
-.app-showcase-row.is-reversed .app-showcase-row-media {
-  order: -1;
-}
+
+
+
+
+
+
 
 .apps-phil-head {
   display: grid;
@@ -2355,9 +2293,7 @@ dialog.lightbox figcaption {
   .apps-hero-copy { padding-bottom: 0; }
   .apps-hero-shots img,
   .apps-hero-shots a + a img { height: 230px; }
-  .app-showcase-row.is-reversed .app-showcase-row-media {
-    order: 0;
-  }
+
   .apps-phil-grid {
     grid-template-columns: 1fr;
   }
@@ -3311,10 +3247,52 @@ dialog.lightbox figcaption {
 @media (prefers-reduced-motion: reduce) {
   .shot-tile:hover img,
   .support-link-card:hover,
-  .app-showcase-row:hover .app-showcase-shot img,
   .filter-chip:active {
     transform: none;
   }
 }
 
 .eco-arch-section .eyebrow-light { color: #94A3B8; }
+
+/* Products page: compact app rows and pill filter */
+.apps-hero + .page-section { padding-block: 32px 48px; }
+.apps-discovery-bar { border-bottom: 0; padding-bottom: 0; margin-bottom: 16px; }
+#apps-filter { flex-wrap: nowrap; gap: 0; padding: 5px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 99px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
+#apps-filter .filter-chip { border: 0; border-radius: 99px; padding: 8px 16px; font-size: 13px; background: transparent; color: var(--color-slate); white-space: nowrap; }
+#apps-filter .filter-chip[aria-pressed="true"] { background: #EFF6FF; color: #2563EB; font-weight: 600; }
+.apps-discovery-bar .search-box { border-radius: 99px; background: #FFFFFF; }
+.apps-directory { display: grid; gap: 12px; }
+.app-row { display: grid; grid-template-columns: 220px 150px minmax(0, 1fr) auto; grid-template-areas: "id badge tagline actions"; align-items: center; gap: 12px 20px; padding: 18px 24px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 14px; }
+.app-row[hidden] { display: none; }
+.app-row-id { grid-area: id; display: flex; align-items: center; gap: 14px; min-width: 0; }
+.app-row-id img { width: 50px; height: 50px; border-radius: 12px; }
+.app-row-id h3 { font-size: 18px; color: var(--color-navy); line-height: 1.3; }
+.app-row .status-badge { grid-area: badge; justify-self: start; }
+.app-row-tagline { grid-area: tagline; font-size: 15px; font-weight: 500; color: var(--color-navy); }
+.app-row-actions { grid-area: actions; display: flex; gap: 10px; }
+.app-row-actions .btn { min-height: 40px; padding: 8px 14px; font-size: 13px; white-space: nowrap; justify-content: center; }
+
+@media (max-width: 1100px) {
+  .app-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id badge" "tagline tagline" "actions actions"; }
+  .app-row .status-badge { justify-self: end; }
+  .app-row-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .apps-discovery-bar, .apps-discovery-left { gap: 10px; }
+  .apps-discovery-left, #apps-filter, .apps-discovery-bar .search-box { width: 100%; }
+  #apps-filter .filter-chip { flex: 1 0 auto; padding: 8px 6px; font-size: 12px; }
+  .app-row { padding: 14px; gap: 10px; }
+  .app-row-id { gap: 10px; }
+  .app-row-id img { width: 44px; height: 44px; }
+  .app-row-tagline { font-size: 14px; }
+  .app-row-actions { gap: 8px; }
+  .app-row-actions .btn { padding: 8px 6px; font-size: 12px; }
+  .app-row-actions .btn svg { display: none; }
+}
+
+@media (max-width: 360px) {
+  #apps-filter { padding: 3px; }
+  #apps-filter .filter-chip { padding: 8px 2px; font-size: 11px; }
+  .app-row-actions { grid-auto-flow: row; }
+}

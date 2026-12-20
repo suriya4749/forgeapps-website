@@ -71,50 +71,21 @@
     }
 
     var renderApps = function () {
-      dir.innerHTML = VIS.map(function (a, idx) {
-        var screens = a.slug === 'wealthon'
-          ? ['assets/hero/wealthon-safe-to-spend.jpg', 'assets/hero/wealthon-debt-free.jpg']
-          : (a.screens || []).slice(0, 2).map(shotSrc);
+      dir.innerHTML = VIS.map(function (a) {
         var desc = (a.about && a.about[0]) || a.tagline || '';
-        var isDarkMedia = true;
-        var facts = (a.facts || []).slice(0, 3).map(function (f) {
-          var fk = Array.isArray(f) ? f[0] : (f.k || f.label || '');
-          var fv = Array.isArray(f) ? f[1] : (f.v || f.value || '');
-          return '<div class="product-fact"><dt>' + esc(fk) + '</dt><dd>' + esc(localPrice(fv)) + '</dd></div>';
-        }).join('');
         var primaryCta = '<a class="btn btn-primary" href="' + root + esc(a.slug) + '/">View Product ' + ICONS.arrow + '</a>';
         var secondaryCta = a.stage === 'live' && a.playUrl
           ? '<a class="btn btn-secondary" href="' + esc(a.playUrl) + '" target="_blank" rel="noopener">Get it on Google Play</a>'
           : (a.stage === 'test' ? '<a class="btn btn-secondary" href="' + root + 'contact/?app=' + esc(a.slug) + '&topic=launch">Request launch note</a>' : '');
 
-        return '<article class="app-showcase-row' + (idx % 2 === 1 ? ' is-reversed' : '') + '" data-slug="' + esc(a.slug) + '" data-stage="' + esc(a.stage) + '" data-cat="' + esc((a.kind || '').toLowerCase()) + '" data-search="' + esc((a.name + ' ' + (a.kind || '') + ' ' + a.tagline + ' ' + desc).toLowerCase()) + '">' +
-          '<div class="app-showcase-row-body">' +
-            '<div>' +
-              '<div class="product-header">' +
-                '<div class="product-id">' +
-                  '<img src="' + esc(url(a.icon)) + '" alt="' + esc(a.name) + ' icon" width="52" height="52">' +
-                  '<div><h3>' + esc(a.name) + '</h3><span class="product-category">' + esc(a.kind || 'Product') + '</span></div>' +
-                '</div>' +
-                '<span class="status-badge" data-stage="' + esc(a.stage) + '">' + esc(STAGE_WORD[a.stage] || a.stage) + '</span>' +
-              '</div>' +
-              '<p class="product-tagline" style="margin-top:20px">' + esc(a.tagline || '') + '</p>' +
-              '<p class="product-desc">' + esc(desc) + '</p>' +
-              (a.points && a.points.length
-                ? '<ul class="product-points">' + a.points.slice(0, 3).map(function (p) { return '<li>' + ICONS.check + esc(p) + '</li>'; }).join('') + '</ul>'
-                : '') +
-            '</div>' +
-            '<div style="display:flex;flex-direction:column;gap:18px">' +
-              (facts ? '<dl class="product-facts-bar" style="margin:0">' + facts + '</dl>' : '') +
-              '<div class="product-actions">' + primaryCta + secondaryCta + '</div>' +
-            '</div>' +
+        return '<article class="app-row" data-slug="' + esc(a.slug) + '" data-stage="' + esc(a.stage) + '" data-cat="' + esc((a.kind || '').toLowerCase()) + '" data-search="' + esc((a.name + ' ' + (a.kind || '') + ' ' + a.tagline + ' ' + desc).toLowerCase()) + '">' +
+          '<div class="app-row-id">' +
+            '<img src="' + esc(url(a.icon)) + '" alt="' + esc(a.name) + ' icon" width="50" height="50">' +
+            '<div><h3>' + esc(a.name) + '</h3><span class="product-category">' + esc(a.kind || 'Product') + '</span></div>' +
           '</div>' +
-          '<div class="app-showcase-row-media' + (isDarkMedia ? ' is-dark' : '') + (screens.length < 2 ? ' single' : '') + '">' +
-            (screens.length
-              ? screens.map(function (s, idx) {
-                  return '<div class="app-showcase-shot"><img src="' + esc(url(s)) + '" alt="' + esc(a.name) + ' screenshot ' + (idx + 1) + '" loading="lazy" width="360" height="620"></div>';
-                }).join('')
-              : '<div style="padding:36px;display:grid;place-items:center"><img src="' + esc(url(a.icon)) + '" alt="" width="88" height="88" style="border-radius:18px"></div>') +
-          '</div>' +
+          '<span class="status-badge" data-stage="' + esc(a.stage) + '">' + esc(STAGE_WORD[a.stage] || a.stage) + '</span>' +
+          '<p class="app-row-tagline">' + esc(a.tagline || '') + '</p>' +
+          '<div class="app-row-actions">' + primaryCta + secondaryCta + '</div>' +
         '</article>';
       }).join('');
     };
@@ -131,7 +102,7 @@
       var filt = 'all', q = '';
       var apply = function () {
         var shown = 0;
-        $$('.app-showcase-row', dir).forEach(function (row) {
+        $$('.app-row', dir).forEach(function (row) {
           var ok = (filt === 'all' || row.getAttribute('data-stage') === filt) && (!q || row.getAttribute('data-search').indexOf(q) > -1);
           row.hidden = !ok;
           if (ok) shown++;
