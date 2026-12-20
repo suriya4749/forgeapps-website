@@ -3005,3 +3005,26 @@ dialog.lightbox figcaption {
   .ab-snap-grid .ab-snap-item { padding: 9px 10px; }
   .ab-snap-grid .ab-snap-item strong { font-size: 12.5px; line-height: 1.35; }
 }
+
+/* About principles: pale blue panel with four cards */
+.ab-believe { padding: 20px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 16px; }
+.ab-believe .ab-section-head { margin-bottom: 14px; }
+.ab-believe .eyebrow { color: var(--color-slate); }
+.ab-believe .ab-beliefs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ab-believe .ab-beliefs > .ab-belief-row { display: block; padding: 14px; border: 0; border-radius: 12px; }
+.ab-believe .ab-belief-row > .ab-belief-num { display: block; width: auto; height: auto; margin: 0 0 6px; background: none; font-size: 11px; }
+.ab-believe .ab-belief-row > h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.3; }
+.ab-believe .ab-belief-row > p { margin: 0; font-size: 13px; line-height: 1.55; }
+@media (max-width: 960px) {
+  .ab-believe .ab-beliefs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .ab-believe { padding: 14px; }
+  .ab-believe .ab-beliefs { gap: 6px; }
+  .ab-believe .ab-beliefs > .ab-belief-row { padding: 10px; }
+  .ab-believe .ab-belief-row > h3 { font-size: 13px; }
+  .ab-believe .ab-belief-row > p { font-size: 11.5px; line-height: 1.5; }
+}
+@media (max-width: 360px) {
+  .ab-believe .ab-beliefs { grid-template-columns: minmax(0, 1fr); }
+}
