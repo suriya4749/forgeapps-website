@@ -1020,3 +1020,32 @@ main :is(.hero-v2-stage, .company-principle, .product-card, .pr-card, .flow-card
   @keyframes pageUp { from { opacity: 0; transform: translateY(24px); } }
 }
 @media (max-height: 640px) { .mobile-drawer { padding-top: 8px; padding-bottom: 16px; } .mobile-drawer-links a { padding: 6px 4px; font-size: 22px; } .mobile-drawer-actions { margin-top: 8px; gap: 10px; } .mobile-drawer-meta { padding-top: 10px; } }
+/* Ecosystem: one tidy diagram card in the hero */
+[data-page="ecosystem"] .hero-v2-stage { width: 100%; box-sizing: border-box; }
+[data-page="ecosystem"] .eco-hero-visual { margin-top: 14px; padding: 0; border: 0; box-shadow: none; }
+[data-page="ecosystem"] .eco-stack-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+[data-page="ecosystem"] .eco-stack-row + .eco-stack-hub + .eco-stack-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+[data-page="ecosystem"] .eco-stack-row li { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 6px; line-height: 1.35; }
+/* Ecosystem: heading and intro read as one block */
+[data-page="ecosystem"] .eco-section-head { grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; margin-bottom: 24px !important; }
+[data-page="ecosystem"] .eco-section-head .section-heading { margin-bottom: 0; }
+[data-page="ecosystem"] .eco-section-lead { max-width: 70ch; }
+/* Ecosystem: the two app examples are separate cards */
+[data-page="ecosystem"] .autonomy-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; background: none; border: 0; }
+[data-page="ecosystem"] .autonomy-example { grid-template-columns: 36px minmax(0, 1fr); align-items: start; align-content: start; gap: 6px 12px; margin: 0; padding: 16px; background: #fff; border: 1px solid var(--color-border) !important; }
+[data-page="ecosystem"] .autonomy-example .text-link { grid-column: 2; justify-self: start; }
+@media (min-width: 961px) { [data-page="ecosystem"] .hero-v2-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); } }
+@media (max-width: 768px) {
+  [data-page="ecosystem"] .autonomy-examples { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  [data-page="ecosystem"] .eco-stack-row li { font-size: 12px; }
+  [data-page="ecosystem"] .eco-section-head { margin-bottom: 16px !important; }
+}
+/* Ecosystem architecture: tabs and layer items fill the width evenly */
+[data-page="ecosystem"] .eco-tabs:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; box-sizing: border-box; border-radius: 14px; }
+[data-page="ecosystem"] .eco-tabs button { border-radius: 10px; }
+[data-page="ecosystem"] .eco-layer-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+[data-page="ecosystem"] .eco-layer-chips .eco-node-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 64px; margin: 0; padding: 10px 8px; text-align: center; line-height: 1.35; }
+@media (max-width: 768px) {
+  [data-page="ecosystem"] .eco-layer-chips { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  [data-page="ecosystem"] .eco-layer-chips .eco-node-card { grid-column: auto !important; flex-direction: row; gap: 10px; min-height: 48px; }
+}
