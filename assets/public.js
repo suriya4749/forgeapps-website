@@ -120,7 +120,7 @@
         '</nav>' +
         '<div class="mobile-drawer-actions">' +
           '<a class="btn btn-primary" href="' + root + 'apps/" data-track="mobile-nav-explore">Explore Products</a>' +
-          '<div class="mobile-drawer-meta"><a data-email href="mailto:' + esc(F.email || 'support@forgeapps.in') + '">' + esc(F.email || 'support@forgeapps.in') + '</a><span>Made in India</span></div>' +
+          '<div class="mobile-drawer-meta"><a data-email href="mailto:' + esc(F.email || 'support@forgeapps.in') + '">' + esc(F.email || 'support@forgeapps.in') + '</a></div>' +
         '</div>' +
       '</div>';
   }
@@ -162,7 +162,25 @@
       }
     }
     toggle.addEventListener('click', function () { setMenu(!isOpen); });
-    drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    var going = 0;
+    var resetTap = function () {
+      clearTimeout(going);
+      drawer.classList.remove('is-going');
+      $$('.is-tapped', drawer).forEach(function (a) { a.classList.remove('is-tapped'); });
+    };
+    drawer.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+      // a page name grows while the others fade, then the page changes
+      if (reduce || !a.closest('.mobile-drawer-links') || a.getAttribute('aria-current') ||
+          e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { setMenu(false); return; }
+      e.preventDefault();
+      resetTap();
+      a.classList.add('is-tapped');
+      drawer.classList.add('is-going');
+      going = setTimeout(function () { location.href = a.href; }, 220);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { resetTap(); setMenu(false); } });
     if (header) header.addEventListener('click', function (e) { if (isOpen && e.target.closest('.brand-lockup')) setMenu(false); });
     document.addEventListener('click', function (e) {          // outside: the header strip next to the toggle
       if (isOpen && !drawer.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
